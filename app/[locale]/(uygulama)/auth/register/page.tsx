@@ -211,7 +211,7 @@ function RegisterPage() {
             <p className="text-xs text-rose-700 -mt-3">{t("mismatch")}</p>
           )}
 
-          <button type="button" onClick={() => setShowPass(!showPass)} className="text-xs text-slate-500 hover:text-slate-500 transition-colors">
+          <button type="button" onClick={() => setShowPass(!showPass)} className="min-h-11 text-xs text-slate-500 hover:text-slate-500 transition-colors">
             {showPass ? t("hidePasswords") : t("showPasswords")}
           </button>
 

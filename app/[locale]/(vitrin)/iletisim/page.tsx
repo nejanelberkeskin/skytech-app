@@ -58,13 +58,13 @@ export default async function IletisimPage({
     {
       Icon: PhoneIcon,
       title: t("contacts.phone.title"),
-      primary: "0850 308 2600",
+      primary: <a className="inline-flex min-h-11 items-center hover:underline" href="tel:+908503082600">0850 308 2600</a>,
       secondary: `+90 530 127 64 35\n${t("contacts.phone.secondary")}`,
     },
     {
       Icon: MailIcon,
       title: t("contacts.email.title"),
-      primary: "info@skytechgreen.com",
+      primary: <a className="inline-flex min-h-11 items-center [overflow-wrap:anywhere] hover:underline" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>,
       secondary: "",
     },
   ];
@@ -90,14 +90,14 @@ export default async function IletisimPage({
       <SectionWrapper variant="light">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto stagger-children">
           {CONTACTS.map((c) => (
-            <div key={c.title} className="vitrin-card p-7">
+            <div key={c.title} className="vitrin-card min-w-0 p-5 lg:p-7">
               <div className="w-12 h-12 rounded-lg bg-[#1B6B3A]/8 flex items-center justify-center mb-5">
                 <c.Icon className="w-5 h-5 text-[#1B6B3A]" />
               </div>
               <p className="text-xs uppercase tracking-wider text-[#6b8f6b] font-semibold mb-1.5">
                 {c.title}
               </p>
-              <p className="text-base font-bold text-[#14261a] mb-2">{c.primary}</p>
+              <p className="text-base md:max-lg:text-sm font-bold text-[#14261a] mb-2">{c.primary}</p>
               <p className="text-sm text-[#3d5a3d] leading-relaxed whitespace-pre-line">
                 {c.secondary}
               </p>

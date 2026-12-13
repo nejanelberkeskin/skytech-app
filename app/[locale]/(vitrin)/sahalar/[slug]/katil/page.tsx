@@ -65,7 +65,7 @@ export default async function ParticipatePage({ params }: Props) {
       dateLabels[day] = formatter.format(new Date(`${day}T12:00:00Z`));
   }
   return (
-    <div className="vitrin-container pb-12 pt-32 sm:pt-40">
+    <div className="vitrin-container pb-12 pt-6 sm:pt-10 lg:pt-16">
       <header className="mb-8 max-w-3xl">
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#1B6B3A]">
           {t(mode === "request" ? "requestMode" : "orderMode")}

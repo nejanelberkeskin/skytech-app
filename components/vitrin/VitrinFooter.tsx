@@ -49,13 +49,13 @@ export default async function VitrinFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-4">
-            <Link href="/" aria-label="Skytech Green" className="inline-flex items-center mb-5">
+            <Link href="/" aria-label="Skytech Green" className="inline-flex max-w-full items-center mb-5">
               <Image
                 src="/images/brand/logo-light.webp"
                 alt="Skytech Green"
                 width={384}
                 height={48}
-                className="h-12 w-auto"
+                className="h-auto w-96 max-w-full"
               />
             </Link>
             <p className="text-sm text-[#a7d4a7] leading-relaxed mb-6 max-w-sm">
@@ -72,12 +72,12 @@ export default async function VitrinFooter() {
           {/* Hizmetler */}
           <div className="lg:col-span-2">
             <p className="text-[12px] font-semibold text-white uppercase tracking-[0.16em] mb-4">{t("servicesTitle")}</p>
-            <ul className="space-y-2.5">
+            <ul className="lg:space-y-2.5">
               {HIZMETLER.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-[#a7d4a7] hover:text-white transition-colors inline-flex items-center gap-1.5 group"
+                    className="text-sm text-[#a7d4a7] hover:text-white transition-colors inline-flex min-h-11 lg:min-h-0 items-center gap-1.5 group"
                   >
                     <ArrowRightIcon className="w-3 h-3 text-[#a7d4a7]/60 group-hover:translate-x-0.5 transition-transform" />
                     {item.label}
@@ -90,12 +90,12 @@ export default async function VitrinFooter() {
           {/* Hızlı Linkler */}
           <div className="lg:col-span-2">
             <p className="text-[12px] font-semibold text-white uppercase tracking-[0.16em] mb-4">{t("quickLinksTitle")}</p>
-            <ul className="space-y-2.5">
+            <ul className="lg:space-y-2.5">
               {HIZLI_LINKLER.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-[#a7d4a7] hover:text-white transition-colors inline-flex items-center gap-1.5 group"
+                    className="text-sm text-[#a7d4a7] hover:text-white transition-colors inline-flex min-h-11 lg:min-h-0 items-center gap-1.5 group"
                   >
                     <ArrowRightIcon className="w-3 h-3 text-[#a7d4a7]/60 group-hover:translate-x-0.5 transition-transform" />
                     {item.label}
@@ -111,11 +111,14 @@ export default async function VitrinFooter() {
             <div className="space-y-2.5 text-sm text-[#a7d4a7]">
               <p className="flex items-start gap-2">
                 <MailIcon className="w-4 h-4 text-[#a7d4a7]/70 mt-0.5 shrink-0" />
-                <span>info@skytechgreen.com</span>
+                <a href="mailto:info@skytechgreen.com" className="inline-flex min-h-11 lg:min-h-0 hover:underline">info@skytechgreen.com</a>
               </p>
               <p className="flex items-start gap-2">
                 <PhoneIcon className="w-4 h-4 text-[#a7d4a7]/70 mt-0.5 shrink-0" />
-                <span>0850 308 2600<br />+90 530 127 64 35</span>
+                <span className="flex flex-col">
+                  <a href="tel:+908503082600" className="min-h-11 lg:min-h-0 hover:underline">0850 308 2600</a>
+                  <a href="tel:+905301276435" className="min-h-11 lg:min-h-0 hover:underline">+90 530 127 64 35</a>
+                </span>
               </p>
               <p className="flex items-start gap-2">
                 <PinIcon className="w-4 h-4 text-[#a7d4a7]/70 mt-0.5 shrink-0" />
@@ -130,21 +133,21 @@ export default async function VitrinFooter() {
           Sağdaki boşluk sabit "yukarı çık" düğmesi banda binmesin diye. */}
       <div className="relative border-t border-white/10">
         <div className="vitrin-container pt-6 pb-24 lg:pb-8">
-          <ul className="flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2 text-xs">
+          <ul className="flex flex-wrap justify-center lg:justify-start gap-x-5 lg:gap-y-2 text-xs max-lg:[&_a]:inline-flex max-lg:[&_a]:items-center max-lg:[&_a]:min-h-11 max-lg:[&_button]:min-h-11">
             {YASAL.map((item) => (
               <li key={item.label}>
-                <Link href={item.href} className="text-[#6b8f6b] hover:text-white transition-colors">
+                <Link href={item.href} className="text-[#a7c5ab] hover:text-white transition-colors">
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <CookiePreferencesLink label={t("legal.cookiePreferences")} />
+              <CookiePreferencesLink className="text-[#a7c5ab] hover:text-white transition-colors" label={t("legal.cookiePreferences")} />
             </li>
           </ul>
 
           <div className="mt-5 border-t border-white/10 pt-5 flex flex-col items-center gap-5 xl:flex-row xl:items-center xl:justify-between xl:gap-8 xl:pr-20">
-            <div className="flex items-start gap-2.5 text-xs text-[#6b8f6b] max-w-xl text-center xl:max-w-md xl:text-left">
+            <div className="flex items-start gap-2.5 text-xs text-[#a7c5ab] max-w-xl text-center xl:max-w-md xl:text-left">
               <Image
                 src="/images/brand/logo-mark-light.webp"
                 alt=""
@@ -158,7 +161,7 @@ export default async function VitrinFooter() {
                   &copy; {new Date().getFullYear()} {ORG_LEGAL_NAME} {t("rightsReserved")}
                 </p>
                 {/* Marka beyanı: Skytech Green bir marka, tüzel kişilik Skytech Havacılık A.Ş. */}
-                <p className="text-[11px] text-[#6b8f6b]">
+                <p className="text-[11px] text-[#a7c5ab]">
                   {t.rich("brandOf", {
                     company: ORG_LEGAL_NAME,
                     link: (chunks) => (
@@ -203,7 +206,7 @@ function SocialIcon({ href, aria, children }: { href: string; aria: string; chil
       aria-label={aria}
       target="_blank"
       rel="noopener noreferrer"
-      className="w-9 h-9 rounded-lg border border-white/15 flex items-center justify-center text-[#a7d4a7] hover:bg-[#1B6B3A] hover:text-white hover:border-[#1B6B3A] transition-colors"
+      className="size-11 lg:size-9 rounded-lg border border-white/15 flex items-center justify-center text-[#a7d4a7] hover:bg-[#1B6B3A] hover:text-white hover:border-[#1B6B3A] transition-colors"
     >
       {children}
     </a>

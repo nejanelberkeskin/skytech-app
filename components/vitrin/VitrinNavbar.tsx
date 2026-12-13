@@ -114,7 +114,7 @@ export default function VitrinNavbar() {
         className={`fixed top-0 left-0 right-0 z-50 transition-[padding,border-color] duration-300 ${
           scrolled
             ? "vitrin-navbar-scrolled py-3"
-            : "vitrin-navbar-top py-5"
+            : "vitrin-navbar-top py-[18px] xl:py-5"
         }`}
       >
         <div className="vitrin-container flex items-center justify-between">
@@ -222,7 +222,7 @@ export default function VitrinNavbar() {
           {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="xl:hidden shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-[#1a2e1a] hover:bg-[#1B6B3A]/8 transition-colors"
+            className="xl:hidden shrink-0 w-11 h-11 rounded-xl flex items-center justify-center text-[#1a2e1a] hover:bg-[#1B6B3A]/8 transition-colors"
             aria-label={tNav("menu")}
             aria-expanded={mobileOpen}
             aria-controls="vitrin-mobile-menu"
@@ -244,8 +244,8 @@ export default function VitrinNavbar() {
           style={{ colorScheme: "light" }}
         >
           <div onClick={() => setMobileOpen(false)} className="absolute inset-0 bg-[#0e2519]/40" />
-          <div className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white text-[#0e2519] shadow-xl animate-[menu-in_180ms_ease-out]">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3">
+          <div className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col overflow-y-auto overscroll-contain bg-white text-[#0e2519] shadow-xl animate-[menu-in_180ms_ease-out]">
+            <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-5 py-3">
               <Link href="/" aria-label="Skytech Green ana sayfa" onClick={() => setMobileOpen(false)}>
                 <Image src="/images/brand/logo.webp" alt="Skytech Green" width={256} height={32} className="h-5 w-auto" />
               </Link>
@@ -259,7 +259,7 @@ export default function VitrinNavbar() {
               </button>
             </div>
 
-            <nav aria-label={tNav("menu")} className="flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+            <nav aria-label={tNav("menu")} className="flex-1 overflow-y-auto overscroll-contain px-3 py-3 [@media(max-height:480px)]:flex-none [@media(max-height:480px)]:overflow-visible">
               <ul className="space-y-0.5">
                 {NAV_ITEMS.map((item) =>
                   item.children ? (
@@ -300,7 +300,7 @@ export default function VitrinNavbar() {
               </ul>
             </nav>
 
-            <div className="space-y-3 border-t border-slate-200 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+            <div className="shrink-0 space-y-3 border-t border-slate-200 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
               <div className="flex justify-center">
                 <LanguageSwitcher large />
               </div>

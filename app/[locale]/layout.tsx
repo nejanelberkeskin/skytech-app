@@ -23,6 +23,7 @@ import {
 } from "@/lib/seo";
 import { seoKeywords } from "@/lib/seo-keywords";
 import "../globals.css";
+import "../mobile.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

@@ -115,14 +115,29 @@ export default function HeroSection() {
         >
           <div className="relative aspect-[16/11] overflow-hidden rounded-xl bg-[#dfe3d6] lg:aspect-[4/5]">
             <motion.div className="absolute -inset-3" style={{ x: photoX, y: photoY }}>
-              <Image
-                src="/images/saha-arsivi/saraycik-sirtlar.webp"
-                alt={t("flightAlt")}
-                fill
-                priority
-                unoptimized
-                className="object-cover"
-              />
+              {/* Match the two frame ratios so object-cover doesn't download unused scenery. */}
+              <picture>
+                <source
+                  media="(min-width: 64rem)"
+                  type="image/avif"
+                  srcSet="/images/saha-arsivi/saraycik-sirtlar-640.avif 640w, /images/saha-arsivi/saraycik-sirtlar-920.avif 920w"
+                  sizes="(min-width: 80rem) 575px, 45vw"
+                />
+                <source
+                  type="image/avif"
+                  srcSet="/images/saha-arsivi/saraycik-sirtlar-800.avif 800w, /images/saha-arsivi/saraycik-sirtlar-1200.avif 1200w, /images/saha-arsivi/saraycik-sirtlar-1664.avif 1664w"
+                  sizes="calc(100vw - 24px)"
+                />
+                <Image
+                  src="/images/saha-arsivi/saraycik-sirtlar.webp"
+                  alt={t("flightAlt")}
+                  fill
+                  loading="eager"
+                  fetchPriority="high"
+                  unoptimized
+                  className="object-cover"
+                />
+              </picture>
             </motion.div>
           </div>
           <motion.p

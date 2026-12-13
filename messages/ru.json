@@ -42,7 +42,9 @@
     "trustCertificate": "Сертификат участия",
     "discover": "Смотреть",
     "backgroundAlt": "Лесной участок, на который дрон сбрасывает семена",
-    "ctaRequest": "Оставить заявку"
+    "ctaRequest": "Оставить заявку",
+    "flightAlt": "Seeding drone flying over the Saraycık ridges",
+    "flightCaption": "Saraycık, Çanakkale · December 2026"
   },
   "valueCards": {
     "badge": "Почему Skytech Green?",
@@ -199,7 +201,8 @@
       "projects": "Проекты",
       "info": "Получить информацию",
       "contact": "Контакты",
-      "sites": "Проектные участки"
+      "sites": "Проектные участки",
+      "press": "In the press"
     },
     "legal": {
       "documents": "Договоры и формы",
@@ -563,7 +566,7 @@
     "hero": {
       "title": "Наука, технологии и природа. Мы объединяем эти три начала.",
       "subtitle": "Skytech Green — Eco-Tech платформа нового поколения, объединяющая борьбу с климатическим кризисом с авиацией, лесным хозяйством и современным программным обеспечением.",
-      "imageAlt": "Полевая команда Skytech Green — операция с дроном"
+      "imageAlt": "The Skytech Green crew preparing the drone in Saraycık"
     },
     "story": {
       "badge": "Наша история",
@@ -1107,12 +1110,13 @@
       "description": "Наши проектные участки в Чанаккале, Измире и Бурсе. Интерактивная карта Турции и сведения об участках по провинциям."
     },
     "breadcrumbTitle": "Проектные участки",
-    "breadcrumbSubtitle": "На наших проектных участках в Чанаккале, Измире и Бурсе продолжаются работы.",
+    "breadcrumbSubtitle": "Seeding is complete in Aliağa, İzmir and Saraycık, Çanakkale. Explore the field records and the Dışkaya site in Bursa.",
     "breadcrumbSchemaName": "Проекты",
     "stats": {
       "pilotRegions": "Проектных участка",
       "provinces": "Провинции",
-      "legalCompliance": "Соответствие закону"
+      "legalCompliance": "Соответствие закону",
+      "completed": "Completed projects"
     },
     "map": {
       "badge": "Интерактивная карта",
@@ -1126,7 +1130,7 @@
       "badge": "Проектные участки",
       "titleLine": "Регионы, где мы",
       "titleAccent": "активно работаем",
-      "subtitle": "Сейчас работы идут в Чанаккале, Измире и Бурсе. Новые участки будут появляться здесь по мере добавления.",
+      "subtitle": "Seeding is complete in Aliağa, İzmir and Saraycık, Çanakkale. Explore the field records and the Dışkaya site in Bursa.",
       "sitesCta": "Посмотреть проектные участки"
     },
     "cta": {
@@ -1407,7 +1411,11 @@
       "drone": "Дрон над участком в Алиаге",
       "equipment": "Оборудование для сброса семян",
       "aerial": "Вид участка работ с воздуха",
-      "release": "Сброс семян с дрона"
+      "release": "Сброс семян с дрона",
+      "crew": "Preparing for flight in Saraycık",
+      "hopper": "Loading seeds into the drone hopper",
+      "flight": "Seeding flight over the Saraycık hillside",
+      "ridge": "Aerial view of the Saraycık ridges"
     },
     "estimatedSeeds": "Расчётное количество семян для сброса",
     "approximately": "Около {count}",
@@ -1415,7 +1423,9 @@
     "fireArea": "Площадь леса, пострадавшая от пожара: {hectares} га",
     "izmirFire": "25 июня 2025 · Алиага–Бозкёй / Фоча–Ылыпынар",
     "canakkaleFire": "8 августа 2025 · Пожар в Чанаккале, Меркез–Сарыджаэли",
-    "fireNote": "Это площадь регионального пожара по данным источника, а не границы работ Skytech Green."
+    "fireNote": "Это площадь регионального пожара по данным источника, а не границы работ Skytech Green.",
+    "fieldGallery": "{month} · Field photographs",
+    "flightCover": "Seeding drone in flight over {name}"
   },
   "seoContent": {
     "legalNotice": "Юридические документы публикуются на турецком языке. Выбор языка меняет навигацию; текст документа ниже остаётся на турецком.",
@@ -1460,7 +1470,10 @@
       "body": "Общий сезон сброса — ноябрь–март, мониторинга и отчётности — апрель–сентябрь. Перед заказом ознакомьтесь с графиком и сроками для выбранного участка. Опубликованные записи завершённых работ доступны на его странице; планируемые работы не считаются выполненными."
     },
     "sitesLink": "Посмотреть проектные участки",
-    "speciesLink": "Узнать о видах семян"
+    "speciesLink": "Узнать о видах семян",
+    "applicationPhoto": "Seaweed extract applied to seeds in Aliağa",
+    "mixturePhoto": "Preparing the mixture",
+    "texturePhoto": "A closer look at the seeds"
   },
   "accountPages": {
     "loading": "Загрузка…",
@@ -2899,5 +2912,14 @@
     "required": "Please accept both agreements.",
     "retry": "Your acceptance could not be saved. Please try again.",
     "continue": "Accept and continue"
+  },
+  "pressPage": {
+    "title": "In the press",
+    "intro": "Coverage of drone seeding in fire-affected forests. Articles are in Turkish.",
+    "all": "View all coverage",
+    "read": "Read article",
+    "archive": "Archive record",
+    "note": "Several outlets may carry the same agency story. Unavailable articles are listed as archive records.",
+    "count": "{count} publications"
   }
 }

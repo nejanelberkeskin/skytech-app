@@ -42,7 +42,9 @@
     "trustCertificate": "Katılım Sertifikası",
     "discover": "Keşfet",
     "backgroundAlt": "Dronla tohum ekilen orman sahası",
-    "ctaRequest": "Talep Oluştur"
+    "ctaRequest": "Talep Oluştur",
+    "flightAlt": "Saraycık sırtları üzerinde uçan tohum ekim dronu",
+    "flightCaption": "Çanakkale · Saraycık, Aralık 2026"
   },
   "valueCards": {
     "badge": "Neden Skytech Green?",
@@ -199,7 +201,8 @@
       "projects": "Projeler",
       "info": "Bilgi Al",
       "contact": "İletişim",
-      "sites": "Proje Uygulama Sahaları"
+      "sites": "Proje Uygulama Sahaları",
+      "press": "Basında Biz"
     },
     "legal": {
       "documents": "Sözleşmeler ve Formlar",
@@ -563,7 +566,7 @@
     "hero": {
       "title": "Bilim, Teknoloji ve Doğa. Üçünü Birleştiriyoruz.",
       "subtitle": "Skytech Green; iklim kriziyle mücadeleyi havacılık, ormancılık ve modern yazılımla birleştiren yeni nesil bir Eco-Tech platformudur.",
-      "imageAlt": "Skytech Green saha ekibi — dron operasyon"
+      "imageAlt": "Skytech Green ekibi Saraycık’ta dronu uçuşa hazırlıyor"
     },
     "story": {
       "badge": "Hikayemiz",
@@ -1107,12 +1110,13 @@
       "description": "Çanakkale, İzmir ve Bursa'daki Proje Uygulama Sahalarımız. Etkileşimli Türkiye haritası ve il bazında saha bilgileri."
     },
     "breadcrumbTitle": "Proje Uygulama Sahaları",
-    "breadcrumbSubtitle": "Çanakkale, İzmir ve Bursa'daki Proje Uygulama Sahalarımızda çalışmalarımız sürüyor.",
+    "breadcrumbSubtitle": "İzmir Aliağa ve Çanakkale Saraycık’ta ekimi tamamladık. Saha kayıtlarını ve Bursa Dışkaya’daki çalışma alanını inceleyin.",
     "breadcrumbSchemaName": "Projeler",
     "stats": {
       "pilotRegions": "Proje Sahası",
       "provinces": "İl",
-      "legalCompliance": "Yasal Uyum"
+      "legalCompliance": "Yasal Uyum",
+      "completed": "Tamamlanan proje"
     },
     "map": {
       "badge": "İnteraktif Harita",
@@ -1126,7 +1130,7 @@
       "badge": "Proje Uygulama Sahaları",
       "titleLine": "Sahada",
       "titleAccent": "Aktif Olduğumuz Bölgeler",
-      "subtitle": "Şu anda Çanakkale, İzmir ve Bursa'da çalışmalarımız sürüyor. Yeni sahalar eklendikçe burada listelenecek.",
+      "subtitle": "İzmir Aliağa ve Çanakkale Saraycık’ta ekimi tamamladık. Saha kayıtlarını ve Bursa Dışkaya’daki çalışma alanını inceleyin.",
       "sitesCta": "Sahaları İnceleyin"
     },
     "cta": {
@@ -1407,7 +1411,11 @@
       "drone": "Aliağa sahası üzerinde uygulama dronu",
       "equipment": "Tohum ekim ekipmanı",
       "aerial": "Uygulama sahasının havadan görünümü",
-      "release": "Dronla tohum ekim çalışması"
+      "release": "Dronla tohum ekim çalışması",
+      "crew": "Saraycık’ta uçuş öncesi hazırlık",
+      "hopper": "Tohumların dron haznesine aktarılması",
+      "flight": "Saraycık yamacı üzerinde ekim uçuşu",
+      "ridge": "Saraycık sırtlarının havadan görünümü"
     },
     "estimatedSeeds": "Tahmini ekilecek tohum sayısı",
     "approximately": "Yaklaşık {count}",
@@ -1415,7 +1423,9 @@
     "fireArea": "Yangından etkilenen orman alanı: {hectares} ha",
     "izmirFire": "25 Haziran 2025 · Aliağa–Bozköy / Foça–Ilıpınar",
     "canakkaleFire": "8 Ağustos 2025 · Çanakkale Merkez–Sarıcaeli yangını",
-    "fireNote": "Kaynakta belirtilen bölgesel yangın alanıdır; Skytech Green uygulama sahasının tamamını göstermez."
+    "fireNote": "Kaynakta belirtilen bölgesel yangın alanıdır; Skytech Green uygulama sahasının tamamını göstermez.",
+    "fieldGallery": "{month} · Sahadan görüntüler",
+    "flightCover": "{name} üzerinde uçan ekim dronu"
   },
   "seoContent": {
     "legalNotice": "Bu belgeler Türkçe yayımlanır. Dil seçimi gezinme arayüzünü değiştirir; aşağıdaki belge Türkçedir.",
@@ -1460,7 +1470,10 @@
       "body": "Genel ekim sezonu Kasım–Mart, izleme ve raporlama dönemi Nisan–Eylül’dür. Sahaya özel takvim ve teslim bilgileri sipariş öncesinde değerlendirilmelidir. Tamamlanan çalışma kayıtları yayımlandığında saha sayfasından izlenebilir; planlanan işler tamamlanmış sayılmaz."
     },
     "sitesLink": "Proje uygulama sahalarını inceleyin",
-    "speciesLink": "Tohum türlerini inceleyin"
+    "speciesLink": "Tohum türlerini inceleyin",
+    "applicationPhoto": "Aliağa’da tohumlara yosun ekstraktı uygulaması",
+    "mixturePhoto": "Karışımın hazırlanması",
+    "texturePhoto": "Tohumların yakından görünümü"
   },
   "accountPages": {
     "loading": "Yükleniyor…",
@@ -2899,5 +2912,14 @@
     "required": "Devam etmek için iki belgeyi de onaylayın.",
     "retry": "Onaylar kaydedilemedi. Lütfen yeniden deneyin.",
     "continue": "Onayla ve devam et"
+  },
+  "pressPage": {
+    "title": "Basında Biz",
+    "intro": "Yangından etkilenen ormanlarda dronla tohum ekimine ilişkin basında yer alan haberler.",
+    "all": "Tüm haberleri gör",
+    "read": "Haberi oku",
+    "archive": "Arşiv kaydı",
+    "note": "Aynı ajans haberi farklı yayınlarda yer alabilir. Erişilemeyen haberleri arşiv kaydı olarak listeliyoruz.",
+    "count": "{count} yayın"
   }
 }

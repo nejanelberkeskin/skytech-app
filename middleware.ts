@@ -64,6 +64,7 @@ const PUBLIC_PAGE_PATTERNS: RegExp[] = [
   /^\/tohumlarimiz(\/.*)?$/,
   /^\/dron-teknolojisi(\/.*)?$/,
   /^\/karbon-programi(\/.*)?$/,
+  /^\/basinda-biz$/,
   /^\/projeler(\/.*)?$/,
   /^\/sahalar(\/.*)?$/,
   /^\/kurumsal-cozumler(\/.*)?$/,

@@ -30,6 +30,7 @@ const VITRIN_PAGES: SitemapEntry[] = [
   { path: "/tohumlarimiz", changeFrequency: "monthly", priority: 0.85 },
   { path: "/dron-teknolojisi", changeFrequency: "monthly", priority: 0.9 },
   { path: "/karbon-programi", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/basinda-biz", changeFrequency: "monthly", priority: 0.65 },
   { path: "/projeler", changeFrequency: "weekly", priority: 0.85 },
   { path: "/kurumsal-cozumler", changeFrequency: "monthly", priority: 0.9 },
   { path: "/hakkimizda", changeFrequency: "monthly", priority: 0.7 },

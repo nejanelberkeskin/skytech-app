@@ -42,7 +42,9 @@
     "trustCertificate": "Certificate of Participation",
     "discover": "Explore",
     "backgroundAlt": "Forest site where seeds are released by drone",
-    "ctaRequest": "Submit a Request"
+    "ctaRequest": "Submit a Request",
+    "flightAlt": "Seeding drone flying over the Saraycık ridges",
+    "flightCaption": "Saraycık, Çanakkale · December 2026"
   },
   "valueCards": {
     "badge": "Why Skytech Green?",
@@ -199,7 +201,8 @@
       "projects": "Projects",
       "info": "Get Info",
       "contact": "Contact",
-      "sites": "Project Sites"
+      "sites": "Project Sites",
+      "press": "In the press"
     },
     "legal": {
       "documents": "Agreements and forms",
@@ -563,7 +566,7 @@
     "hero": {
       "title": "Science, Technology and Nature. We Bring the Three Together.",
       "subtitle": "Skytech Green is a new-generation Eco-Tech platform that combines the fight against the climate crisis with aviation, forestry and modern software.",
-      "imageAlt": "Skytech Green field team — drone operation"
+      "imageAlt": "The Skytech Green crew preparing the drone in Saraycık"
     },
     "story": {
       "badge": "Our Story",
@@ -1107,12 +1110,13 @@
       "description": "Our Project Sites in Çanakkale, İzmir and Bursa. An interactive map of Türkiye with site information by province."
     },
     "breadcrumbTitle": "Project Sites",
-    "breadcrumbSubtitle": "Work is under way on our Project Sites in Çanakkale, İzmir and Bursa.",
+    "breadcrumbSubtitle": "Seeding is complete in Aliağa, İzmir and Saraycık, Çanakkale. Explore the field records and the Dışkaya site in Bursa.",
     "breadcrumbSchemaName": "Projects",
     "stats": {
       "pilotRegions": "Project Sites",
       "provinces": "Provinces",
-      "legalCompliance": "Legal Compliance"
+      "legalCompliance": "Legal Compliance",
+      "completed": "Completed projects"
     },
     "map": {
       "badge": "Interactive Map",
@@ -1126,7 +1130,7 @@
       "badge": "Project Sites",
       "titleLine": "Regions Where We Are",
       "titleAccent": "Active in the Field",
-      "subtitle": "Work is currently under way in Çanakkale, İzmir and Bursa. New sites will be listed here as they are added.",
+      "subtitle": "Seeding is complete in Aliağa, İzmir and Saraycık, Çanakkale. Explore the field records and the Dışkaya site in Bursa.",
       "sitesCta": "View the Project Sites"
     },
     "cta": {
@@ -1407,7 +1411,11 @@
       "drone": "Application drone above the Aliağa site",
       "equipment": "Seed release equipment",
       "aerial": "Aerial view of the application site",
-      "release": "Drone seed release operation"
+      "release": "Drone seed release operation",
+      "crew": "Preparing for flight in Saraycık",
+      "hopper": "Loading seeds into the drone hopper",
+      "flight": "Seeding flight over the Saraycık hillside",
+      "ridge": "Aerial view of the Saraycık ridges"
     },
     "estimatedSeeds": "Estimated seed release target",
     "approximately": "Approximately {count}",
@@ -1415,7 +1423,9 @@
     "fireArea": "Forest area affected by fire: {hectares} ha",
     "izmirFire": "25 June 2025 · Aliağa–Bozköy / Foça–Ilıpınar",
     "canakkaleFire": "8 August 2025 · Çanakkale Merkez–Sarıcaeli fire",
-    "fireNote": "This is the regional fire area reported by the source, not the boundary of the Skytech Green operation."
+    "fireNote": "This is the regional fire area reported by the source, not the boundary of the Skytech Green operation.",
+    "fieldGallery": "{month} · Field photographs",
+    "flightCover": "Seeding drone in flight over {name}"
   },
   "seoContent": {
     "legalNotice": "These legal documents are published in Turkish. Your language choice changes the navigation; the document below remains in Turkish.",
@@ -1460,7 +1470,10 @@
       "body": "The general release season is November–March; monitoring and reporting are scheduled for April–September. Check the site-specific schedule and delivery information before ordering. Published records of completed work appear on the site page; planned work is not completed work."
     },
     "sitesLink": "Explore project sites",
-    "speciesLink": "Explore seed species"
+    "speciesLink": "Explore seed species",
+    "applicationPhoto": "Seaweed extract applied to seeds in Aliağa",
+    "mixturePhoto": "Preparing the mixture",
+    "texturePhoto": "A closer look at the seeds"
   },
   "accountPages": {
     "loading": "Loading…",
@@ -2899,5 +2912,14 @@
     "required": "Please accept both agreements.",
     "retry": "Your acceptance could not be saved. Please try again.",
     "continue": "Accept and continue"
+  },
+  "pressPage": {
+    "title": "In the press",
+    "intro": "Coverage of drone seeding in fire-affected forests. Articles are in Turkish.",
+    "all": "View all coverage",
+    "read": "Read article",
+    "archive": "Archive record",
+    "note": "Several outlets may carry the same agency story. Unavailable articles are listed as archive records.",
+    "count": "{count} publications"
   }
 }

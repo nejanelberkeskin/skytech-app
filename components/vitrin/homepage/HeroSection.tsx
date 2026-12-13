@@ -46,88 +46,90 @@ export default function HeroSection() {
   }, [mouseX, mouseY]);
 
   return (
-    <section ref={heroRef} className="relative overflow-hidden bg-[#f6f6f1] pt-10 pb-16 lg:pt-16 lg:pb-24">
-      <div className="vitrin-container grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
-        <div>
+    <section ref={heroRef} className="relative overflow-hidden bg-[#f6f6f1] pt-6 pb-12 lg:pt-16 lg:pb-24">
+      <div className="vitrin-container grid items-center gap-4 lg:gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+        <div className="contents lg:block">
           <motion.p
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-6 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#1B6B3A]"
+            className="lg:mb-6 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#1B6B3A]"
           >
             <span aria-hidden className="h-px w-8 bg-[#1B6B3A]" />
             {t("badge")}
           </motion.p>
 
-          <h1 className="display-headline mb-7 text-[2.6rem] font-bold text-[#14261a] sm:text-6xl xl:text-7xl">
+          <h1 className="display-headline lg:mb-7 text-[clamp(2rem,8.5vw,2.6rem)] font-bold text-[#14261a] sm:text-6xl xl:text-7xl">
             <WordReveal text={HEADLINE_LINE_1} delay={0.1} />
             <br />
             <WordReveal text={HEADLINE_LINE_2} className="text-[#1B6B3A]" delay={0.4} />
           </h1>
+          <div className="order-2 mt-4 lg:mt-0">
 
-          <motion.p
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-9 max-w-xl text-lg leading-relaxed text-[#3d5a3d] sm:text-xl"
-          >
-            {SUBTEXT}
-          </motion.p>
+            <motion.p
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="mb-5 lg:mb-9 max-w-xl text-base leading-relaxed text-[#3d5a3d] sm:text-xl"
+            >
+              {SUBTEXT}
+            </motion.p>
 
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-center"
-          >
-            <MagneticCTA href={orderCtaHref("hub")} variant="primary">
-              <span>{CTA_MODE === "order" ? t("ctaPrimary") : CTA_MODE === "request" ? t("ctaRequest") : tNav("comingSoon")}</span>
-              <svg className="h-5 w-5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25}>
-                <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </MagneticCTA>
-            <MagneticCTA href="/kurumsal-cozumler" variant="ghost">
-              {t("ctaSecondary")}
-            </MagneticCTA>
-          </motion.div>
+            <motion.div
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-center"
+            >
+              <MagneticCTA href={orderCtaHref("hub")} variant="primary">
+                <span>{CTA_MODE === "order" ? t("ctaPrimary") : CTA_MODE === "request" ? t("ctaRequest") : tNav("comingSoon")}</span>
+                <svg className="h-5 w-5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25}>
+                  <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </MagneticCTA>
+              <MagneticCTA href="/kurumsal-cozumler" variant="ghost">
+                {t("ctaSecondary")}
+              </MagneticCTA>
+            </motion.div>
 
-          <motion.ul
-            initial={false}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.1 }}
-            className="flex flex-col gap-2 border-t border-[#14261a]/10 pt-6 text-sm font-medium text-[#3d5a3d] sm:flex-row sm:flex-wrap sm:gap-x-7"
-          >
-            {TRUST_BADGES.map((badge) => (
-              <li key={badge}>
-                <TrustItem>{badge}</TrustItem>
-              </li>
-            ))}
-          </motion.ul>
+            <motion.ul
+              initial={false}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 1.1 }}
+              className="flex flex-col gap-2 border-t border-[#14261a]/10 pt-6 text-sm font-medium text-[#3d5a3d] sm:flex-row sm:flex-wrap sm:gap-x-7"
+            >
+              {TRUST_BADGES.map((badge) => (
+                <li key={badge}>
+                  <TrustItem>{badge}</TrustItem>
+                </li>
+              ))}
+            </motion.ul>
+          </div>
         </div>
 
         <motion.div
           initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative"
+          className="relative order-1"
         >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#dfe3d6] sm:aspect-[16/11] lg:aspect-[4/5]">
+          <div className="relative aspect-[16/11] overflow-hidden rounded-xl bg-[#dfe3d6] lg:aspect-[4/5]">
             <motion.div className="absolute -inset-3" style={{ x: photoX, y: photoY }}>
               <Image
-                src="/images/anasayfa/hero-bg.webp"
-                alt={t("backgroundAlt")}
+                src="/images/saha-arsivi/saraycik-sirtlar.webp"
+                alt={t("flightAlt")}
                 fill
                 priority
-                sizes="(min-width: 1024px) 46vw, 100vw"
+                unoptimized
                 className="object-cover"
               />
             </motion.div>
           </div>
           <motion.p
             style={{ x: noteX, y: noteY }}
-            className="absolute -bottom-4 left-4 right-4 rounded-lg border border-[#14261a]/10 bg-white px-4 py-3 text-sm font-medium text-[#14261a] sm:left-6 sm:right-auto sm:max-w-xs"
+            className="absolute -bottom-4 left-4 right-4 rounded-lg border border-[#14261a]/10 bg-white px-3 py-2 text-xs font-medium text-[#14261a] sm:px-4 sm:py-3 sm:text-sm sm:left-6 sm:right-auto sm:max-w-xs"
           >
-            {t("backgroundAlt")}
+            {t("flightCaption")}
           </motion.p>
         </motion.div>
       </div>

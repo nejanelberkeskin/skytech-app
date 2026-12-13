@@ -27,6 +27,7 @@ export default async function VitrinFooter() {
   const HIZLI_LINKLER = [
     { label: t("quickLinks.sites"), href: SITES_HREF },
     { label: t("quickLinks.about"), href: "/hakkimizda" },
+    { label: t("quickLinks.press"), href: "/basinda-biz" },
     { label: t("quickLinks.projects"), href: "/projeler" },
     { label: t("quickLinks.info"), href: "/bilgi-al" },
     { label: t("quickLinks.contact"), href: "/iletisim" },

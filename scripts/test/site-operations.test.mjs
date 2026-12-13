@@ -2,9 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { siteOperation, operationClosesParticipation, operationMonth, estimatedSeedTarget } from '../../lib/sites/operations.ts';
 
-test('completed İzmir closes participation; planned sites do not bypass database status', () => {
+test('completed İzmir and Çanakkale close participation; planned sites do not bypass database status', () => {
   assert.equal(operationClosesParticipation('izmir-proje-uygulama-sahasi'), true);
-  for (const slug of ['bursa-proje-uygulama-sahasi', 'canakkale-proje-uygulama-sahasi', 'unknown', '__proto__']) {
+  const canakkale = 'canakkale-proje-uygulama-sahasi';
+  assert.equal(operationClosesParticipation(canakkale), true);
+  assert.equal(siteOperation(canakkale).releaseMonth, '2026-12');
+  assert.ok(siteOperation(canakkale).filmPoster);
+  assert.ok(siteOperation('izmir-proje-uygulama-sahasi').filmPoster);
+  for (const slug of ['bursa-proje-uygulama-sahasi', 'unknown', '__proto__']) {
     assert.equal(operationClosesParticipation(slug), false);
   }
   assert.equal(siteOperation('__proto__'), null);

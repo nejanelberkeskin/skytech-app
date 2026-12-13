@@ -64,8 +64,8 @@ export default async function VitrinFooter() {
             <div className="flex items-center gap-3">
               <SocialIcon href={ORG_SOCIAL.linkedin} aria="LinkedIn"><LinkedInIcon /></SocialIcon>
               <SocialIcon href={ORG_SOCIAL.instagram} aria="Instagram"><InstagramIcon /></SocialIcon>
-              <SocialIcon aria="X"><XIcon /></SocialIcon>
-              <SocialIcon aria="YouTube"><YouTubeIcon /></SocialIcon>
+              <SocialIcon href={ORG_SOCIAL.x} aria="X"><XIcon /></SocialIcon>
+              <SocialIcon href={ORG_SOCIAL.youtube} aria="YouTube"><YouTubeIcon /></SocialIcon>
             </div>
           </div>
 
@@ -196,19 +196,7 @@ export default async function VitrinFooter() {
   );
 }
 
-/** href verilmezse hesap henüz açılmamış demektir — tıklanamaz, sessizce durur. */
-function SocialIcon({ href, aria, children }: { href?: string; aria: string; children: React.ReactNode }) {
-  if (!href) {
-    return (
-      <span
-        aria-label={aria}
-        aria-disabled="true"
-        className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-[#a7d4a7]/40 cursor-default"
-      >
-        {children}
-      </span>
-    );
-  }
+function SocialIcon({ href, aria, children }: { href: string; aria: string; children: React.ReactNode }) {
   return (
     <a
       href={href}

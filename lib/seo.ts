@@ -79,15 +79,11 @@ export const ORG_CONTACT = {
 export const ORG_SOCIAL = {
   instagram: "https://www.instagram.com/skytechgreen/",
   linkedin: "https://www.linkedin.com/company/skytechgreen",
+  x: "https://x.com/skytechgreen",
+  youtube: "https://www.youtube.com/@SkytechGreen",
 } as const;
 
-export const ORG_SAMEAS = [
-  ORG_SOCIAL.instagram,
-  ORG_SOCIAL.linkedin,
-  // Diğer platformlar hesap açılınca eklenecek:
-  // "https://twitter.com/skytechgreen",
-  // "https://www.youtube.com/@skytechgreen",
-];
+export const ORG_SAMEAS = Object.values(ORG_SOCIAL);
 
 export const DEFAULT_OG_IMAGE = {
   url: "/og.jpg",

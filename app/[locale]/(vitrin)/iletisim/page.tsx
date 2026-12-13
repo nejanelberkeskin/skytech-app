@@ -69,14 +69,11 @@ export default async function IletisimPage({
     },
   ];
 
-  // href yoksa hesap henuz acilmamis demektir; tiklanamaz durur.
-  // Onceki halinde dordune de href="#" verilmisti — tiklaninca hicbir sey
-  // olmayan olu linklerdi.
-  const SOCIAL: { name: string; href?: string; Icon: (p: { className?: string }) => React.ReactElement }[] = [
+  const SOCIAL: { name: string; href: string; Icon: (p: { className?: string }) => React.ReactElement }[] = [
     { name: "LinkedIn", href: ORG_SOCIAL.linkedin, Icon: LinkedInIcon },
     { name: "Instagram", href: ORG_SOCIAL.instagram, Icon: InstagramIcon },
-    { name: "X (Twitter)", Icon: XIcon },
-    { name: "YouTube", Icon: YouTubeIcon },
+    { name: "X (Twitter)", href: ORG_SOCIAL.x, Icon: XIcon },
+    { name: "YouTube", href: ORG_SOCIAL.youtube, Icon: YouTubeIcon },
   ];
 
   return (
@@ -162,29 +159,18 @@ export default async function IletisimPage({
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
-            {SOCIAL.map((s) =>
-              s.href ? (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex min-h-11 items-center gap-2.5 px-5 py-3 rounded-[10px] bg-white border border-[#14261a]/25 text-[#14261a] hover:border-[#1B6B3A] hover:text-[#1B6B3A] transition-colors"
-                >
-                  <s.Icon className="w-4 h-4" />
-                  <span className="text-sm font-semibold">{s.name}</span>
-                </a>
-              ) : (
-                <span
-                  key={s.name}
-                  aria-disabled="true"
-                  className="inline-flex min-h-11 items-center gap-2.5 px-5 py-3 rounded-[10px] bg-white border border-[#14261a]/10 text-[#14261a]/35 cursor-default"
-                >
-                  <s.Icon className="w-4 h-4" />
-                  <span className="text-sm font-semibold">{s.name}</span>
-                </span>
-              )
-            )}
+            {SOCIAL.map((s) => (
+              <a
+                key={s.name}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-11 items-center gap-2.5 px-5 py-3 rounded-[10px] bg-white border border-[#14261a]/25 text-[#14261a] hover:border-[#1B6B3A] hover:text-[#1B6B3A] transition-colors"
+              >
+                <s.Icon className="w-4 h-4" />
+                <span className="text-sm font-semibold">{s.name}</span>
+              </a>
+            ))}
           </div>
         </div>
       </SectionWrapper>

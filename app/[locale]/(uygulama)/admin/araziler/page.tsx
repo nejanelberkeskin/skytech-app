@@ -1,5 +1,6 @@
 "use client";
 
+import { operationClosesParticipation } from "@/lib/sites/operations";
 import { salesCapacity } from "@/lib/sites/sales-capacity";
 
 import { useAdmin } from "@/lib/admin-context";
@@ -207,6 +208,9 @@ function StatusBadge({ land }: { land: Land }) {
       </span>
     );
   }
+  if (land.status !== "closed" && land.status !== "monitoring" && operationClosesParticipation(land.slug ?? "")) {
+    return <span className="rounded-full bg-lime-50 px-2.5 py-1 text-xs font-medium text-lime-800">Ekim tamamlandı</span>;
+  }
   const tone: Record<LandStatus, string> = {
     open: "ring-emerald-500/40 bg-emerald-500/10 text-emerald-700",
     full: "ring-amber-500/40 bg-amber-500/10 text-amber-800",
@@ -289,7 +293,7 @@ function SahalarContent() {
   // ── Metrikler ─────────────────────────────────────────────────────────────
   const needsVerification = verificationRequired || (!blocked && data?.mfa.enforced && !data.mfa.satisfied && (data.capabilities.create || data.items.some(s => s.capabilities.publish || s.capabilities.capacity)));
   const published = lands.filter((l) => l.isPublic && l.status !== "closed");
-  const openCount = published.filter((l) => l.status === "open").length;
+  const openCount = published.filter((l) => l.status === "open" && !operationClosesParticipation(l.slug ?? "")).length;
   const totalHectares = published.reduce((s, l) => s + (hectares(l) ?? 0), 0);
   const totalFilled = lands.reduce((s, l) => s + l.capacity.filled, 0);
   const missingInfo = published.filter((l) => hectares(l) === null || !(l.speciesSlugs ?? []).length).length;
@@ -731,7 +735,7 @@ function SiteModal({
                 value={form.status}
                 onChange={(e) => set("status", e.target.value as LandStatus)}
                 error={fieldErrors.status}
-                helperText="Yalnız “Katılıma açık” sahalar talep alır."
+                helperText={operationClosesParticipation(original?.slug ?? "") ? "Bu projenin ekimi tamamlandı. Kayıt evresi açık olsa da sitede yeni katılım alınmaz." : "Yalnız “Katılıma açık” sahalar talep alır."}
               >
                 {LAND_STATUSES.map((s) => (
                   <option key={s} value={s} disabled={!!original && !statusAllowed(original, s)}>{LAND_STATUS_LABELS[s]}</option>
@@ -811,15 +815,15 @@ function SiteModal({
               value={form.cover_image}
               onChange={(e) => set("cover_image", e.target.value)}
               error={fieldErrors.cover_image}
-              helperText="Görsel dosyası siteye eklendikten sonra yolunu yazın. Boşsa marka dokulu yer tutucu gösterilir."
+              helperText="Görsel yüklendikten sonra yolunu yazın. Boşsa varsa saha uydu görüntüsü gösterilir."
             />
             <Input
-              label="Çalışma videosu (YouTube)"
+              label="Saha filmi (YouTube)"
               placeholder="https://www.youtube.com/watch?v=…"
               value={form.video_url}
               onChange={(e) => set("video_url", e.target.value)}
               error={fieldErrors.video_url}
-              helperText="Ekimden yaklaşık altı ay sonra yayımlanan herkese açık video."
+              helperText="Aliağa ve Saraycık’ta film sayfanın başında açılır. YouTube paylaşım bağlantısını girin ve videonun yerleştirmeye açık olduğundan emin olun. Boş bırakırsanız yalnız fotoğraf gösterilir."
             />
           </Section>
 

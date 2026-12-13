@@ -31,7 +31,7 @@ function useTabs(): Tab[] {
       bullets: t.raw("fire.bullets") as string[],
       stat: t("fire.stat"),
       statLabel: t("fire.statLabel"),
-      image: "/images/impact/yangin-sonrasi.webp",
+      image: "/images/saha-arsivi/saraycik-orman.webp",
     },
     {
       id: "maden",

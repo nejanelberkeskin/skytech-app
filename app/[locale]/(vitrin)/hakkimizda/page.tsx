@@ -1,3 +1,4 @@
+import PressStrip from "@/components/vitrin/PressStrip";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
@@ -23,7 +24,7 @@ export async function generateMetadata({
       description: t("meta.description"),
       path: "/hakkimizda",
       image: {
-        url: "/images/hakkimizda/saha.webp",
+        url: "/images/saha-arsivi/saraycik-ekip.webp",
         alt: t("hero.imageAlt"),
       },
     },
@@ -87,11 +88,11 @@ export default async function HakkimizdaPage({
 
           <div className="relative aspect-square rounded-xl overflow-hidden bg-[#dfe3d6]">
             <Image
-              src="/images/hakkimizda/saha.webp"
+              src="/images/saha-arsivi/saraycik-ekip.webp"
               alt={t("hero.imageAlt")}
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 1024px) 100vw, 90vw"
               className="object-cover"
             />
             <div className="absolute bottom-4 left-4 right-4 rounded-lg border border-[#14261a]/10 bg-white px-4 py-3 text-center">
@@ -147,6 +148,7 @@ export default async function HakkimizdaPage({
       </SectionWrapper>
 
       {/* CTA */}
+      <PressStrip />
       <SectionWrapper variant="light">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="display-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-[#14261a] mb-5">

@@ -11,8 +11,6 @@ export interface MapProject {
   province: string;
   region: string;
   status: ProjectStatus;
-  trees: number;
-  year: number;
 }
 
 interface Props {

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description: t("meta.description"),
       path: "/dron-teknolojisi",
       image: {
-        url: "/images/dron-teknolojisi/hero.webp",
+        url: "/images/saha-arsivi/saraycik-dron.webp",
         alt: t("meta.imageAlt"),
       },
     },
@@ -55,7 +55,7 @@ export default async function DronTeknolojisiPage({ params }: { params: Promise<
         description={t("schema.description")}
         serviceType="Drone-based aerial seeding for reforestation"
         path="/dron-teknolojisi"
-        image="/images/dron-teknolojisi/hero.webp"
+        image="/images/saha-arsivi/saraycik-dron.webp"
       />
       <BreadCrumb
         title={t("hero.title")}
@@ -88,11 +88,11 @@ export default async function DronTeknolojisiPage({ params }: { params: Promise<
 
           <div className="relative aspect-square rounded-xl overflow-hidden bg-[#dfe3d6]">
             <Image
-              src="/images/dron-teknolojisi/hero.webp"
+              src="/images/saha-arsivi/saraycik-dron.webp"
               alt={t("system.imageAlt")}
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              unoptimized
               className="object-cover"
             />
             <div className="absolute bottom-4 left-4 right-4 rounded-lg border border-[#14261a]/10 bg-white px-4 py-3">

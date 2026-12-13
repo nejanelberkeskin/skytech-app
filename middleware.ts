@@ -64,6 +64,7 @@ const PUBLIC_PAGE_PATTERNS: RegExp[] = [
   /^\/tohumlarimiz(\/.*)?$/,
   /^\/dron-teknolojisi(\/.*)?$/,
   /^\/karbon-programi(\/.*)?$/,
+  /^\/basinda-biz$/,
   /^\/projeler(\/.*)?$/,
   /^\/sahalar(\/.*)?$/,
   /^\/kurumsal-cozumler(\/.*)?$/,
@@ -316,6 +317,6 @@ export const config = {
     // aksi halde /tr/sitemap.xml'e yönlenip 404 döner. yandex_*.html: arama motoru
     // mülkiyet doğrulama dosyaları; [32-hex].txt: IndexNow key dosyası (kök dizinde
     // servis edilmeli, locale rewrite'sız).
-    "/((?!_next/static|_next/image|favicon\\.ico|sitemap\\.xml|robots\\.txt|manifest\\.webmanifest|llms\\.txt|yandex_[^/]+\\.html|[a-f0-9]{32}\\.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?|mp4|webm|mov|docx|pdf)$).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|sitemap\\.xml|robots\\.txt|manifest\\.webmanifest|llms\\.txt|yandex_[^/]+\\.html|[a-f0-9]{32}\\.txt|images/.*\\.avif$|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?|mp4|webm|mov|docx|pdf)$).*)",
   ],
 };

@@ -19,9 +19,9 @@ function useSteps(): Step[] {
   const t = useTranslations("howItWorks.steps");
   return [
     { num: "01", title: t("research.title"), description: t("research.description"), Icon: FlaskIcon, image: "/images/steps/01-arge.webp" },
-    { num: "02", title: t("analysis.title"), description: t("analysis.description"), Icon: MapIcon, image: "/images/steps/02-analiz.webp" },
-    { num: "03", title: t("distribution.title"), description: t("distribution.description"), Icon: DroneIcon, image: "/images/steps/03-dagitim.webp" },
-    { num: "04", title: t("monitoring.title"), description: t("monitoring.description"), Icon: SatelliteIcon, image: "/images/steps/04-izleme.webp" },
+    { num: "02", title: t("analysis.title"), description: t("analysis.description"), Icon: MapIcon, image: "/images/saha-arsivi/aliaga-ekip.webp" },
+    { num: "03", title: t("distribution.title"), description: t("distribution.description"), Icon: DroneIcon, image: "/images/saha-arsivi/saraycik-yamac.webp" },
+    { num: "04", title: t("monitoring.title"), description: t("monitoring.description"), Icon: SatelliteIcon, image: "/images/saha-arsivi/saraycik-kusbakisi.webp" },
   ];
 }
 

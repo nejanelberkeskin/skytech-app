@@ -1,3 +1,4 @@
+import PressStrip from "@/components/vitrin/PressStrip";
 import HeroSection from "@/components/vitrin/homepage/HeroSection";
 import MarqueeStrip from "@/components/vitrin/homepage/MarqueeStrip";
 import InstitutionLogos from "@/components/vitrin/homepage/InstitutionLogos";
@@ -24,8 +25,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "homeMeta" });
+  const hero = await getTranslations({ locale, namespace: "hero" });
   return buildPageMetadata(
-    { title: t("title"), description: t("description"), path: "/" },
+    { title: t("title"), description: t("description"), path: "/", image: { url: "/images/saha-arsivi/saraycik-sirtlar.webp", alt: hero("flightAlt"), width: 1920, height: 1080 } },
     locale
   );
 }
@@ -52,6 +54,7 @@ export default async function VitrinHomePage({
       <ComparisonTable />
       <BeforeAfter />
       <ServicePackages minQuantity={pricing.minQuantity} />
+      <PressStrip />
       <FAQSection minQuantity={pricing.minQuantity} />
       <FinalCTA />
     </>

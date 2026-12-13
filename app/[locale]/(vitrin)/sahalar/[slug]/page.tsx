@@ -1,3 +1,5 @@
+import YouTubeLite from "@/components/vitrin/shared/YouTubeLite";
+import { youtubeIdFrom } from "@/lib/sites/releases";
 import SiteSalesProgress from "@/components/vitrin/sahalar/SiteSalesProgress";
 import SiteOperation from "@/components/vitrin/sahalar/SiteOperation";
 import { siteOperation, operationMonth } from "@/lib/sites/operations";
@@ -37,11 +39,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const site = await getProjectSiteBySlug(slug, locale);
   if (!site) notFound();
   const t = await getTranslations({ locale, namespace: "siteDetail" });
+  const poster = siteOperation(site.slug)?.filmPoster;
   return buildPageMetadata(
     {
       title: site.name,
       description: t("meta", { name: site.name }),
       path: siteDetailHref(site),
+      image: poster ? { url: poster, alt: site.name } : undefined,
     },
     locale,
   );
@@ -77,6 +81,9 @@ export default async function SiteDetailPage({ params, searchParams }: Props) {
   const seo = await getTranslations({ locale, namespace: "seoContent" });
   const operation = siteOperation(site.slug);
   const operationT = await getTranslations({ locale, namespace: "siteOperation" });
+  const film = operation?.completed ? operation.filmPoster : undefined;
+  const filmId = film && youtubeIdFrom(site.videoUrl);
+  const videoText = await getTranslations({ locale, namespace: "siteReleases" });
   const location = [site.district, site.province].filter(Boolean).join(", ");
   const facts = [
     ...(location ? [{ label: t("location"), value: location }] : []),
@@ -98,14 +105,32 @@ export default async function SiteDetailPage({ params, searchParams }: Props) {
   return (
     <div className="[&_nav]:flex-wrap [&_nav>span]:min-w-0 [&_h1]:break-words [&_h1]:[overflow-wrap:anywhere]">
       <BreadcrumbSchema items={[{ name: shared("title"), path: SITES_HREF }, { name: site.name, path: siteDetailHref(site) }]} />
-      <BreadCrumb
+      {film && operation ? (
+        <header className="vitrin-container pt-6 sm:pt-9">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-[#1B6B3A]">
+            <Link href={SITES_HREF} className="hover:underline">← {shared("title")}</Link>
+            <span>{operationT("completed", {month: operationMonth(operation.releaseMonth, locale)})}</span>
+          </div>
+          <h1 className="display-headline mb-6 text-3xl font-semibold text-[#14261a] sm:text-5xl">{site.name}</h1>
+          {filmId ? (
+            <YouTubeLite key={filmId} youtubeId={filmId} poster={film} title={site.name}
+              playLabel={{text: operationT("play"), accessibleName: operationT("play") + " · " + site.name}}
+              note={videoText("consentNote")} />
+          ) : (
+            <div className="relative aspect-video overflow-hidden rounded-xl bg-[#10241a]">
+              <Image src={film} fill priority sizes="(min-width: 1280px) 1200px, 100vw"
+                className="object-cover" alt={operationT("flightCover", {name: site.name})} />
+            </div>
+          )}
+        </header>
+      ) : <BreadCrumb
         title={site.name}
         items={[
           { label: shared("title"), href: SITES_HREF },
           { label: site.name },
         ]}
-      />
-      <SectionWrapper>
+      />}
+      <SectionWrapper className={film ? "!pt-8" : ""}>
         <SiteBadges site={site} locale={locale} />
         {(site.phase === "open" || site.phase === "full") && <SiteSalesProgress percent={site.salesPercent} locale={locale} />}
         <dl className="my-8 grid grid-cols-1 gap-6 rounded-xl border border-[#14261a]/12 bg-[#f6f6f1] p-6 sm:grid-cols-2 lg:grid-cols-4 lg:p-8">
@@ -277,13 +302,13 @@ export default async function SiteDetailPage({ params, searchParams }: Props) {
             </figure>
           </section>
         )}
-        <SeasonTimeline
+        {!operation?.completed && <SeasonTimeline
           locale={locale}
           currentMonth={new Date().getUTCMonth()}
-        />
+        />}
         <SiteReleases releases={releases} dates={releaseDates} locale={locale} />
         <SiteMedia links={site.mediaLinks} locale={locale} />
-        {!releases.some((release) => release.video) &&
+        {!filmId && !releases.some((release) => release.video) &&
           site.videoUrl &&
           /^https:\/\//i.test(site.videoUrl) && (
             <a

@@ -5,13 +5,18 @@ import BreadCrumb from "@/components/vitrin/BreadCrumb";
 import SectionWrapper from "@/components/vitrin/SectionWrapper";
 import SectionHeading from "@/components/vitrin/SectionHeading";
 import ProjectsGrid from "@/components/vitrin/projeler/ProjectsGrid";
+import { isCompletedSite, projectMapEntries } from "@/lib/projects-data";
 import TurkeyMap from "@/components/vitrin/TurkeyMap";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
-import { PROJECTS } from "@/lib/projects-data";
+import { getProjectSites } from "@/lib/sites/data";
+import type { SiteLocale } from "@/lib/sites/types";
+
 import { buildPageMetadata } from "@/lib/seo";
 import { SITES_HREF } from "@/lib/sites/links";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+export const revalidate = 300;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "projectsPage" });
   return buildPageMetadata(
@@ -24,14 +29,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   );
 }
 
-export default async function ProjelerPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function ProjelerPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("projectsPage");
 
+  const sites = await getProjectSites(locale);
+  const completed = sites.filter(isCompletedSite);
+  const provinces = new Set(sites.map(site => site.province).filter(Boolean));
   const STATS = [
-    { value: "3", label: t("stats.pilotRegions") },
-    { value: "3", label: t("stats.provinces") },
+    { value: completed.length, label: t("stats.completed") },
+    { value: provinces.size, label: t("stats.provinces") },
   ];
 
   return (
@@ -43,23 +51,20 @@ export default async function ProjelerPage({ params }: { params: Promise<{ local
         items={[{ label: t("breadcrumbSchemaName") }]}
       />
 
-      {/* Stats */}
-      <SectionWrapper variant="light" className="!py-12">
-        {/* Dar ekranda (375 px) üç sütun sığsın: uzun RU etiketleri taşmadan kırılır. */}
-        <div className="grid grid-cols-2 gap-2 sm:gap-5 max-w-3xl mx-auto">
-          {STATS.map((s) => (
-            <div key={s.label} className="vitrin-card min-w-0 p-3 sm:p-6 text-center">
-              <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1B6B3A] mb-1 tabular-nums">
-                {s.value}
-              </p>
-              <p className="text-[11px] sm:text-xs uppercase tracking-normal sm:tracking-wider text-[#6b8f6b] font-semibold hyphens-auto wrap-break-word">
-                {s.label}
-              </p>
-            </div>
+      {sites.length > 0 ? <>
+      <SectionWrapper className="!pt-10">
+        <div className="mb-8 flex flex-wrap gap-x-8 gap-y-2 text-sm text-[#3d5a3d]">
+          {STATS.map(stat => (
+            <p key={stat.label} className="flex items-center gap-2">
+              <span className="text-3xl font-semibold text-[#1B6B3A]">{stat.value}</span>{stat.label}
+            </p>
           ))}
         </div>
+        <ProjectsGrid sites={sites} locale={locale} />
+        <div className="mt-10 text-center">
+          <Link href={SITES_HREF} className="vitrin-cta-primary">{t("list.sitesCta")}</Link>
+        </div>
       </SectionWrapper>
-
       {/* İnteraktif Türkiye Haritası */}
       <SectionWrapper variant="tinted">
         <SectionHeading
@@ -72,35 +77,12 @@ export default async function ProjelerPage({ params }: { params: Promise<{ local
           }
           subtitle={t("map.subtitle")}
         />
-        <TurkeyMap
-          projects={PROJECTS.map((p) => ({
-            id: p.id,
-            province: p.city,
-            region: t(`items.${p.id}.region`),
-            status: p.status,
-            trees: p.trees,
-            year: p.year,
-          }))}
-        />
+        <TurkeyMap projects={projectMapEntries(sites)} />
       </SectionWrapper>
 
-      {/* Pilot saha listesi */}
-      <SectionWrapper variant="light">
-        <SectionHeading
-          badge={t("list.badge")}
-          title={<>{t("list.titleLine")} <span className="text-[#1B6B3A]">{t("list.titleAccent")}</span></>}
-          subtitle={t("list.subtitle")}
-        />
-        <ProjectsGrid />
-        <div className="mt-10 text-center">
-          <Link href={SITES_HREF} className="vitrin-cta-primary">
-            {t("list.sitesCta")}
-          </Link>
-        </div>
-      </SectionWrapper>
-
+      </> : <SectionWrapper><Link className="vitrin-cta-primary" href={SITES_HREF}>{t("list.sitesCta")}</Link></SectionWrapper>}
       {/* CTA */}
-      <SectionWrapper variant="tinted">
+      <SectionWrapper variant="light">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="display-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-[#14261a] mb-5">
             {t("cta.titleLine")} <span className="text-[#1B6B3A]">{t("cta.titleAccent")}</span> {t("cta.titleTail")}

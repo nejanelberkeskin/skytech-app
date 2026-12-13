@@ -1151,7 +1151,7 @@ export default function OrderWizard({
           {actions(false)}
         </aside>
       </div>
-      <div className="fixed inset-x-0 bottom-0 z-40 max-h-[45svh] overflow-y-auto border-t border-[#14261a]/12 bg-white px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
+      <div data-order-actions className="fixed inset-x-0 bottom-0 z-40 max-h-[45svh] overflow-y-auto border-t border-[#14261a]/12 bg-white px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
         {showPrice && (
           <p className="mb-2 flex flex-wrap items-baseline justify-between gap-2 text-sm text-[#3d5a3d]">
             <span>

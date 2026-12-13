@@ -43,7 +43,7 @@ export default function LanguageSwitcher({ dark = false, large = false }: { dark
             onClick={() => onChange(loc)}
             disabled={pending}
             aria-pressed={active}
-            className={`${large ? "min-h-11 min-w-14 px-4" : "px-2.5 py-1"} rounded-md uppercase tracking-widest transition-colors ${
+            className={`${large ? "min-h-11 min-w-14 px-4" : "px-2.5 py-1 max-lg:min-h-11 max-lg:min-w-11"} rounded-md uppercase tracking-widest transition-colors ${
               active
                 ? dark
                   ? "bg-white/20 text-white"

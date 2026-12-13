@@ -112,7 +112,7 @@ function LoginPage() {
           <div>
             <div className="flex items-center justify-between mb-2">
               <label htmlFor="password" className="text-sm font-medium text-slate-500">{t("password")}</label>
-              <Link href="/auth/sifremi-unuttum" className="text-xs text-emerald-700 hover:text-emerald-700 transition-colors">
+              <Link href="/auth/sifremi-unuttum" className="inline-flex min-h-11 items-center text-xs text-emerald-700 hover:text-emerald-700 transition-colors">
                 {t("forgotLink")}</Link>
             </div>
             <div className="relative">
@@ -128,7 +128,7 @@ function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPass(!showPass)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-slate-500 transition-colors"
+                className="absolute right-1 top-1/2 min-h-11 min-w-14 -translate-y-1/2 text-xs text-slate-500 hover:text-slate-500 transition-colors"
               >
                 {showPass ? t("hide") : t("show")}
               </button>

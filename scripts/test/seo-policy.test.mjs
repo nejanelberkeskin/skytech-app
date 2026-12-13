@@ -29,10 +29,10 @@ for (const locale of ['tr', 'en', 'ru']) {
 }
 
 test('normal translated pages keep self canonicals and reciprocal alternatives', () => {
-  for (const locale of ['tr', 'en', 'ru']) {
+  for (const locale of ['tr', 'en']) {
     const meta = buildPageMetadata({ title: 'Product', description: 'Service', path: '/kaplamali-tohum' }, locale);
     assert.equal(meta.alternates.canonical, localeUrl('/kaplamali-tohum', locale));
-    assert.deepEqual(Object.keys(meta.alternates.languages), ['tr', 'en', 'ru', 'x-default']);
+    assert.deepEqual(Object.keys(meta.alternates.languages), ['tr', 'en', 'x-default']);
     assert.equal(meta.robots.index, true);
   }
 });

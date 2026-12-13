@@ -11,8 +11,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return buildPageMetadata(
     {
-      title: TITLE,
-      description: "Skytech Green bıraktırma hizmetine ilişkin Mesafeli Hizmet Sözleşmesi'nin örnek metni: taraflar, bedel, ifa takvimi, 14 günlük cayma hakkı ve iade koşulları.",
+      title: locale === "en" ? "Distance Service Agreement" : TITLE,
+      description: locale === "en" ? "Skytech Green · Distance Service Agreement" : "Skytech Green ekim hizmetine ilişkin Mesafeli Hizmet Sözleşmesi'nin örnek metni: taraflar, bedel, ifa takvimi, 14 günlük cayma hakkı ve iade koşulları.",
       path: PATH,
       // Taslak metin arama motorlarına verilmez.
       noindex: isDraftLegalVersion(),

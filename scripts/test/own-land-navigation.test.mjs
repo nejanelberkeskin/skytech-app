@@ -79,14 +79,15 @@ test('eski başvuru adresi kalıcı olarak yeni sayfaya yönlenir; komşu adresl
   assert.equal(siteConfig.retiredPageRedirect('/bireysel/x'), '/sahalar', 'mevcut kalıcı yönlendirmeler bozulmadı');
 });
 
-test('talep akışı açıkken /kendi-arazim askıda değil ve sitemapte üç dilde; eski adres sitemapte yok', async () => {
+test('talep akışı açıkken /kendi-arazim askıda değil ve sitemapte iki dilde; eski adres sitemapte yok', async () => {
   assert.equal(siteConfig.isSuspendedRoute('/kendi-arazim'), false);
   const urls = await sitemapUrls(siteConfig, links);
-  for (const url of ['https://ornek.test/kendi-arazim', 'https://ornek.test/en/kendi-arazim', 'https://ornek.test/ru/kendi-arazim']) {
+  assert.ok(!urls.includes("https://ornek.test/ru/kendi-arazim"));
+  for (const url of ['https://ornek.test/kendi-arazim', 'https://ornek.test/en/kendi-arazim']) {
     assert.ok(urls.includes(url), url);
   }
   assert.equal(urls.filter((url) => url.includes('arazime-ekim')).length, 0);
-  assert.equal(urls.filter((url) => url.endsWith('/kendi-arazim')).length, 3, 'her dilde bir kez');
+  assert.equal(urls.filter((url) => url.endsWith('/kendi-arazim')).length, 2, 'her dilde bir kez');
 });
 
 test('talep akışı kapalıyken /kendi-arazim askıya alınır ve sitemapten çıkar; eski adres yine önce yeni adrese gider', () => {

@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { supabase } from "@/lib/supabase/browser";
 
 export default function ProfilPage() {
   const t = useTranslations("accountPages.profile");
   const tPages = useTranslations("accountPages");
+  const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -15,31 +17,23 @@ export default function ProfilPage() {
   const [passwordForm, setPasswordForm] = useState({ current: "", new: "", confirm: "" });
   const [passwordMsg, setPasswordMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
-  useEffect(() => {
-    const load = async () => {
-      const { data: session } = await supabase.auth.getSession();
-      if (!session.session) return;
-
+  const load = useCallback(async () => {
+    setLoading(true); setLoadError(false);
+    try {
+      const { data: session, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError || !session.session) throw new Error("session");
       const user = session.session.user;
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", user.id)
-        .single();
-
-      setForm({
-        fullName: profile?.full_name ?? user.user_metadata?.full_name ?? "",
-        email: user.email ?? "",
-        phone: profile?.phone ?? "",
-        address: profile?.address ?? "",
-        city: profile?.city ?? "",
-      });
-      setLoading(false);
-    };
-    load();
+      const { data: profile, error } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+      if (error || !profile) throw new Error("profile");
+      setForm({ fullName: profile.full_name ?? user.user_metadata?.full_name ?? "", email: user.email ?? "", phone: profile.phone ?? "", address: profile.address ?? "", city: profile.city ?? "" });
+    } catch { setLoadError(true); }
+    finally { setLoading(false); }
   }, []);
+  useEffect(() => { void load(); }, [load]);
 
   const handleSave = async () => {
+    if (loading || loadError || saving) return;
+    try {
     setSaving(true);
     setSaved(false);
     setSaveError(false);
@@ -67,6 +61,8 @@ export default function ProfilPage() {
     }
     setSaved(true);
     setTimeout(() => setSaved(false), 3000);
+    } catch { setSaveError(true); }
+    finally { setSaving(false); }
   };
 
   const handlePasswordChange = async () => {
@@ -104,10 +100,13 @@ export default function ProfilPage() {
     );
   }
 
+  if (loadError) return <div className="p-6 lg:p-8 space-y-3"><p role="alert">{t("loadError")}</p><button type="button" onClick={() => void load()} className="min-h-11 underline">{t("retry")}</button></div>;
+
   return (
     <div className="p-6 lg:p-8 space-y-8 max-w-2xl">
       <div>
         <h1 className="text-2xl font-bold text-slate-900">{t("title")}</h1>
+        <Link href="/sozlesmeler/uyelik-sozlesmesi" className="text-sm underline">{t("membershipAgreement")}</Link>
         <p className="text-sm text-slate-500 mt-1">{t("subtitle")}</p>
       </div>
 

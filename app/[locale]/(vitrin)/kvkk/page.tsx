@@ -1,3 +1,5 @@
+import DataRequestDownloads from "@/components/vitrin/DataRequestDownloads";
+import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import LegalBlocks from "@/components/vitrin/LegalBlocks";
@@ -48,6 +50,13 @@ export default async function KvkkPage({
           </a>
           <span className="text-xs text-[#6b8f6b]">Belge sürümü: {LEGAL_DOCUMENTS_VERSION}</span>
         </div>
+        <nav className="flex flex-col gap-3 font-semibold underline">
+          <Link href="/sozlesmeler/ilgili-kisi-basvuru-formu">{locale === "en" ? "Data subject application form" : "İlgili kişi başvuru formu"}</Link>
+          <Link href="/sozlesmeler/saklama-ve-imha">{locale === "en" ? "Retention and destruction policy" : "Kişisel Veri Saklama ve İmha Politikası"}</Link>
+          <Link href="/sozlesmeler/acik-riza">{locale === "en" ? "Explicit consent form" : "Açık Rıza Metni"}</Link>
+          <Link href="/sozlesmeler/ticari-elektronik-ileti">{locale === "en" ? "Commercial communications consent" : "Ticari Elektronik İleti Onay Metni"}</Link>
+        </nav>
+        <DataRequestDownloads locale={locale} />
       </LegalLayout>
     );
 }

@@ -16,7 +16,6 @@ const KEYWORDS: KeywordMap = {
     tr: [
       "drone ağaçlandırma",
       "tohum topu",
-      "karbon nötrleme",
       "ESG",
       "kurumsal ormanlaştırma",
       "kurumsal sürdürülebilirlik",
@@ -26,7 +25,6 @@ const KEYWORDS: KeywordMap = {
     en: [
       "drone reforestation",
       "seed balls",
-      "carbon neutralization",
       "ESG solutions",
       "corporate afforestation",
       "corporate sustainability",
@@ -36,7 +34,6 @@ const KEYWORDS: KeywordMap = {
     ru: [
       "лесовосстановление дронами",
       "семенные шары",
-      "углеродная нейтрализация",
       "ESG решения",
       "корпоративное лесонасаждение",
       "корпоративная устойчивость",
@@ -124,21 +121,18 @@ const KEYWORDS: KeywordMap = {
   },
   "/karbon-programi": {
     tr: [
-      "karbon nötrleme programı",
       "kurumsal karbon ayak izi",
       "karbon sertifikası",
       "ESG raporlama",
       "karbon dengeleme Türkiye",
     ],
     en: [
-      "carbon neutralization program",
       "corporate carbon footprint",
       "carbon certificate",
       "ESG reporting",
       "carbon offset Türkiye",
     ],
     ru: [
-      "программа углеродной нейтрализации",
       "корпоративный углеродный след",
       "углеродный сертификат",
       "ESG отчётность",

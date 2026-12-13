@@ -1,6 +1,6 @@
+import { providerPurposes, transferSafeguard } from "./providers";
 import { COMPANY, companyAddressLine } from "@/lib/company";
 import type { LegalBlock } from "../types";
-import { draftNotes } from "./shared";
 const company = () => `${COMPANY.legalName} — ${companyAddressLine()} · ${COMPANY.email}${COMPANY.phone ? ` · ${COMPANY.phone}` : ""}.`;
 export function privacyPolicyBlocks(): LegalBlock[] { return [
 { type: "heading", text: "1. Kapsam ve veri sorumlusu" },
@@ -20,11 +20,11 @@ export function privacyPolicyBlocks(): LegalBlock[] { return [
 { type: "paragraph", text: "Çerez tercihleri sayfa altındaki bağlantıdan değiştirilebilir. İzin geri alındığında yeni ölçüm durdurulur; önceden yüklenmiş araçları kaldırmak için sayfa yenilenebilir. Analitik rızası pazarlama iletisi veya ad yayımlama izni değildir." },
 { type: "paragraph", text: "Harici video oynatılmadan YouTube içeriği yüklenmez. Harita ve sosyal medya bağlantısına tıklamak ilgili sağlayıcının sitesini açar. Bu sağlayıcılar IP adresi ve cihaz bilgisi gibi verileri kendi hizmetleri kapsamında işleyebilir." },
 { type: "heading", text: "5. Alıcılar ve yurt dışı aktarım" },
-{ type: "paragraph", text: "Barındırma, veri tabanı, işlem e-postası, Google Workspace üzerinden şirket yazışmaları, ödeme, muhasebe, analitik ve destek hizmetlerinde kullanılan alıcılar ile kamu kurumlarına yapılan aktarımlar KVKK metninde açıklanır. Veri işleyen ile kendi amaçları için hareket eden veri sorumlusu rolleri her hizmet için ayrı belirlenir." },
-{ type: "paragraph", text: "Yurt dışına aktarım, KVKK m.9’daki koşullara uygun olarak yapılır; ayrıntılar KVKK Aydınlatma Metni’ndedir." },
+{ type: "list", items: providerPurposes },
+{ type: "paragraph", text: transferSafeguard },
 { type: "paragraph", text: "Kişisel veriler, bağımsız üçüncü kişilere kendi pazarlama faaliyetlerinde kullanmaları için satılmaz veya kiralanmaz." },
 { type: "heading", text: "6. Saklama, güvenlik ve silme" },
-{ type: "paragraph", text: "Saklama süreleri veri ve işlem kategorisine göre belirlenir. Muhasebe belgesinin kanuni saklama süresi, tüm tarayıcı ve sunucu kayıtlarını aynı süre tutmayı haklı kılmaz. Üyeliğin kapatılması da saklanması zorunlu sipariş belgelerinin hemen silinmesini gerektirmez." },
+{ type: "paragraph", text: "Saklama süreleri veri ve işlem kategorisine göre belirlenir. Muhasebe belgesinin kanuni saklama süresi, tüm tarayıcı ve sunucu kayıtlarını aynı süre tutmayı haklı kılmaz. Üyelik hesap bilgilerinin saklama süresi üyeliğin sona ermesinden itibaren 2 yıldır. Sipariş sözleşmesi kayıtları sözleşmenin sona ermesinden itibaren 10 yıl saklanır. Başvuru ve itirazlar ayrıca değerlendirilir." },
 { type: "paragraph", text: "Yetki sınırları, erişim kontrolü, güvenli iletişim, yedekleme ve olay müdahalesi riskle orantılı uygulanır. Mutlak veya kesintisiz güvenlik garantisi verilmez; bu durum şirketin KVKK m.12 kapsamındaki yükümlülüğünü azaltmaz. İşleme şartları sona erdiğinde silme, yok etme veya anonimleştirme uygulanır." },
 { type: "paragraph", text: "Veri kategorilerine göre süreler KVKK Aydınlatma Metni’nde belirtilir." },
 { type: "heading", text: "7. Başvuru ve değişiklikler" },
@@ -35,9 +35,10 @@ export function siteTermsBlocks(): LegalBlock[] { return [
 { type: "heading", text: "1. İşleten, kapsam ve sözleşmelerle ilişki" },
 { type: "paragraph", text: company() },
 { type: "paragraph", text: "Bu koşullar skytechgreen.com üzerindeki içerik ve işlevlerin kullanım çerçevesini açıklar. Yalnız siteyi gezmek ücretli sözleşme, pazarlama izni veya veri işleme rızası oluşturmaz. Siparişin konusu, fiyatı ve takvimi ödeme öncesi Ön Bilgilendirme Formu ve Mesafeli Hizmet Sözleşmesi ile kararlaştırılır." },
+{ type: "paragraph", text: "Hesap oluşturmak için Kullanım Koşulları ve Üyelik Sözleşmesi ayrı ayrı onaylanır. Üye güncel ve doğru bilgiler verir, oturum bilgilerini korur ve yetkisiz kullanım şüphesini şirkete bildirir. Üyeliğin sonlandırılması daha önce kurulan siparişlerden doğan hakları ortadan kaldırmaz." },
 { type: "paragraph", text: "Zorunlu hukuk kuralları saklıdır. Bu sayfa, alıcıya özel kabul edilen sözleşmenin veya tüketiciye tanınan hakların yerine geçmez; sonradan yapılan site değişikliği kurulmuş siparişi değiştirmez." },
 { type: "heading", text: "2. Hizmetin gerçek kapsamı" },
-{ type: "paragraph", text: "Hizmet, siparişte belirtilen Proje Uygulama Sahasına belirli adette kaplamalı tohumun ya da tohum topunun dronla bırakılması, Katılım Sertifikası ve kararlaştırılan izleme içeriğinin sunulmasıdır. Alıcıya fiziksel mal gönderimi, arazi payı veya mülkiyet hakkı verilmez. Ödeme bağış olarak tahsil edilmez." },
+{ type: "paragraph", text: "Hizmet, siparişte belirtilen Proje Uygulama Sahasına belirli adette kaplamalı tohumun ya da tohum topunun dronla ekilmesi, Katılım Sertifikası ve kararlaştırılan izleme içeriğinin sunulmasıdır. Alıcıya fiziksel mal gönderimi, arazi payı veya mülkiyet hakkı verilmez. Ödeme bağış olarak tahsil edilmez." },
 { type: "paragraph", text: "Çimlenme, belirli sayıda fidan veya ağaç, orman oluşumu, belirli karbon giderimi, karbon kredisi ya da vergi avantajı taahhüt edilmez. Saha ve bilimsel bilgiler; kaynağı, yöntemi ve sınırlarıyla değerlendirilir. Bu açıklamalar şirketin özen, doğru bilgilendirme ve sözleşmeye uygun ifa yükümlülüğünü ortadan kaldırmaz." },
 { type: "heading", text: "3. Sipariş ve kullanım güvenliği" },
 { type: "paragraph", text: "Sipariş adımlarında bilgiler gözden geçirilip düzeltilebilir. Ödeme yükümlülüğü, son onaydan hemen önce açıkça gösterilir. Onaylanan belge sürümü siparişle saklanır ve kalıcı veri saklayıcısıyla iletilir. Sözleşme dili Türkçedir; başka dilde arayüz gösterilmesi Türkçe metni anlaşılabilir sunma yükümlülüğünü kaldırmaz." },

@@ -202,6 +202,7 @@
       "sites": "Project Sites"
     },
     "legal": {
+      "documents": "Agreements and forms",
       "privacy": "Privacy Policy",
       "terms": "Terms of Use",
       "kvkk": "KVKK",
@@ -304,7 +305,7 @@
         "description": "Drone release aims to reduce the need for ground access when delivering seeds to target locations. Site preparation and monitoring needs are assessed separately."
       },
       "transparency": {
-        "title": "Full Transparency",
+        "title": "Site records",
         "description": "Seed species, origin and sourcing information are considered alongside site and work records. Published information is available on the relevant site page."
       },
       "monitoring": {
@@ -445,7 +446,7 @@
       },
       "withdrawal": {
         "question": "Can I withdraw from my order?",
-        "answer": "Yes. You may withdraw within 14 days of the date your payment is approved, without giving any reason. Simply send the notice through the withdrawal form on the site or by e-mail; the full amount you paid is refunded within 14 days, in a single payment, to the payment method you used. Seeds are not released before the withdrawal period ends."
+        "answer": "Yes. You may withdraw within 14 days from the day the contract is concluded, without giving any reason. Simply send the notice through the withdrawal form on the site or by e-mail; the full amount you paid is refunded within 14 days, in a single payment, to the payment method you used. Seeds are not released before the withdrawal period ends."
       },
       "invoice": {
         "question": "When will I receive my invoice?",
@@ -1313,6 +1314,109 @@
       "backToSites": "Back to Project Sites"
     }
   },
+  "employeeCertificates": {
+    "title": "Employee certificates",
+    "intro": "Distribute your corporate allocation for completed release work among employees. Add up to 200 people per import.",
+    "privacy": "Employee names appear only on private downloads and, if selected, emails to the recipients. Names are hidden on public verification pages.",
+    "kvkk": "Privacy notice",
+    "pool": "Completed release",
+    "choose": "Choose a release",
+    "empty": "No release is ready for distribution yet. Your paid corporate order will appear after the release is completed and linked by the team.",
+    "capacity": "Total allocation",
+    "allocated": "Distributed",
+    "remaining": "Remaining",
+    "addTitle": "Add employees",
+    "name": "Full name",
+    "email": "Email",
+    "quantity": "Quantity",
+    "add": "Add to list",
+    "csv": "Add from CSV",
+    "csvHelp": "UTF-8 CSV with header name,email,quantity. Commas, semicolons or tabs are accepted. Maximum 100 KB; each email can appear once per release. Imported rows are added to the current list.",
+    "actions": "Actions",
+    "remove": "Remove",
+    "summary": "{people} people · {quantity} units in total",
+    "review": "Review distribution",
+    "authority": "I am authorized to share these employee details for certificate issuance and have informed the individuals about this use of their data.",
+    "sendEmail": "Also email certificates to the employees at the addresses provided.",
+    "emailNote": "Without email delivery, download certificates from this panel. This does not grant marketing consent. Recipients and quantities cannot be edited after confirmation; review the list first.",
+    "edit": "Edit list",
+    "confirm": "Create certificates",
+    "working": "Processing…",
+    "success": "Certificates created. If you selected email delivery, track its status below.",
+    "unknown": "No response received; records may have been created. Check this same operation before starting another distribution. Your list is preserved.",
+    "resolve": "Safely check this operation",
+    "records": "Created certificates",
+    "noRecords": "No employee certificates for this release yet.",
+    "refresh": "Refresh statuses",
+    "deliveryNote": "Sent means the email provider accepted the message, not that the recipient read it. Records requiring review are checked by the team.",
+    "recordQuantity": "{quantity} units",
+    "dikey": "Download portrait",
+    "yatay": "Download landscape",
+    "exportPage": "Download this page as CSV",
+    "pagination": "Certificate pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "{page} / {total}",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "unavailable": "Unable to load information. Check your session and connection, then try again.",
+    "invalid_input": "Check the name, valid email, positive whole quantity and required confirmation.",
+    "not_found": "Release not found or you do not have access.",
+    "not_eligible": "This release is not currently eligible. Payment or release records may have changed; contact the team.",
+    "capacity_exceeded": "The total exceeds your remaining allocation. Reduce the list and check again.",
+    "duplicate_recipient": "This email already appears in the list or a previous distribution for this release.",
+    "idempotency_conflict": "This operation was recorded with different details. Refresh the statuses.",
+    "csvTooLarge": "Add at most 200 employees and a file up to 100 KB.",
+    "csvInvalid": "Check the CSV header and three-column rows.",
+    "csvRow": "CSV row {row} is invalid. Correct the name, email or quantity.",
+    "states": {
+      "not_requested": "Email not requested",
+      "pending": "Awaiting delivery",
+      "leased": "Processing delivery",
+      "sent": "Sent",
+      "needs_review": "Team review required",
+      "dismissed": "Email delivery stopped"
+    }
+  },
+  "siteOperation": {
+    "title": "Work at this site",
+    "completed": "{month} — seed release completed",
+    "planned": "{month} — planned seed release",
+    "closed": "Sales and participation for this period are closed.",
+    "releasedSeeds": "Seeds released",
+    "seedNote": "This is the number of seeds released, not the number of germinated seeds or established trees.",
+    "certificates": "Participation certificates",
+    "delivered": "Delivered",
+    "monitoring": "First monitoring visit",
+    "monitoringPlan": "{from} – {through} · Upcoming",
+    "monitoringNote": "The first site recording is planned to assess germination. No germination rate has been published yet.",
+    "schedule": "Work schedule",
+    "planNote": "This date describes the site work plan. Order-specific delivery terms are provided separately during checkout.",
+    "video": "Aliağa operation video",
+    "play": "Play video",
+    "gallery": "Images from the November 2026 operation",
+    "galleryNote": "These images show site inspection, seed preparation and aerial seed release. They are not presented as evidence of germination.",
+    "totalArea": "Total site area",
+    "plannedArea": "Area to be seeded in {month}",
+    "releasedArea": "Area seeded in {month}",
+    "photos": {
+      "inspection": "Pre-operation inspection at the Aliağa site",
+      "team": "Site team and operation planning",
+      "drying": "Drying seeds before the operation",
+      "preparation": "Preparing the seed mixture",
+      "drone": "Application drone above the Aliağa site",
+      "equipment": "Seed release equipment",
+      "aerial": "Aerial view of the application site",
+      "release": "Drone seed release operation"
+    },
+    "estimatedSeeds": "Estimated seed release target",
+    "approximately": "Approximately {count}",
+    "estimateNote": "Planning assumption: 7 kg per hectare and an average of 20,000 seeds per kilogram. This is not a sales count, seed ball count or germination result.",
+    "fireArea": "Forest area affected by fire: {hectares} ha",
+    "izmirFire": "25 June 2025 · Aliağa–Bozköy / Foça–Ilıpınar",
+    "canakkaleFire": "8 August 2025 · Çanakkale Merkez–Sarıcaeli fire",
+    "fireNote": "This is the regional fire area reported by the source, not the boundary of the Skytech Green operation."
+  },
   "seoContent": {
     "legalNotice": "These legal documents are published in Turkish. Your language choice changes the navigation; the document below remains in Turkish.",
     "demo": "Example screen — illustrative data, not actual operational results.",
@@ -1382,7 +1486,8 @@
       "resend": {
         "send": "Resend",
         "sending": "Sending…",
-        "sent": "Sent ✓"
+        "sent": "Sent ✓",
+        "error": "The verification email could not be sent. Please try again later."
       },
       "title": "My account",
       "home": "Home",
@@ -1449,7 +1554,7 @@
       },
       "hints": {
         "paid": "Your order is placed; the 14-day withdrawal period is running.",
-        "confirmed": "The withdrawal period has ended; your order can be added to the release plan.",
+        "confirmed": "The withdrawal period has ended; your order can be added to the sowing plan.",
         "scheduled": "Your order has been assigned to a release operation.",
         "released": "Your seeds have been released on the site; your Certificate of Participation has been issued.",
         "monitoring": "The site is being inspected, monitored and reported on.",
@@ -1475,6 +1580,7 @@
       "shareText": "🌱 Certificate in the name of {name}: {count, plural, one {# seed} other {# seeds}}. View the certificate: {url}"
     },
     "profile": {
+      "membershipAgreement": "Membership Agreement",
       "title": "Profile & Settings",
       "subtitle": "Manage your personal details and address.",
       "personal": "Personal Details",
@@ -1500,7 +1606,9 @@
       "passwordMismatch": "The passwords do not match.",
       "passwordSame": "Your new password must differ from your old password.",
       "passwordWeak": "This password is weak or has appeared in a data breach. Choose a different password.",
-      "passwordError": "Your password could not be updated. Please try again."
+      "passwordError": "Your password could not be updated. Please try again.",
+      "loadError": "Your profile could not be loaded. Changes cannot be saved until it loads.",
+      "retry": "Try again"
     }
   },
   "corporatePages": {
@@ -1649,7 +1757,9 @@
       "reviewShort": "🎬 Review",
       "payShort": "Pay",
       "paySoon": "Corporate payment opens very soon. Our team will contact you about your quote.",
-      "newQuote": "+ Request a new quote"
+      "newQuote": "+ Request a new quote",
+      "loadError": "Quotes could not be loaded. Try again to see their current status.",
+      "retry": "Try again"
     },
     "employees": {
       "title": "👥 Employee Seed Allocation",
@@ -1824,7 +1934,7 @@
       "signedIn": "You are applying with {email}.",
       "fields": {
         "companyTitle": "Company name",
-        "taxId": "Tax ID (VKN, or TCKN for sole proprietors)",
+        "taxId": "Tax identification number (VKN, including sole proprietors)",
         "taxOffice": "Tax office",
         "address": "Billing address",
         "authorizedPerson": "Authorised person",
@@ -1845,8 +1955,8 @@
       },
       "errors": {
         "companyTitleRequired": "Enter the company name.",
-        "taxIdRequired": "Enter a tax ID.",
-        "taxIdInvalid": "VKN must be 10 digits, TCKN 11 digits, and valid.",
+        "taxIdRequired": "Enter your registered tax number.",
+        "taxIdInvalid": "Enter the 10-digit company tax number. For a sole trader, tick the box and enter the number on your tax registration.",
         "taxOfficeRequired": "Enter the tax office.",
         "addressShort": "Enter the full billing address (at least 10 characters).",
         "authorizedPersonRequired": "Enter the authorised person's name.",
@@ -1862,8 +1972,10 @@
         "emailExists": "An account with this email already exists. Sign in first, then apply from this page.",
         "alreadyApplied": "This account already has an application. You can see its status in the corporate panel.",
         "rateLimited": "Too many attempts. Try again in a few minutes.",
-        "generic": "The application could not be sent. Please try again."
-      }
+        "generic": "The application could not be sent. Please try again.",
+        "agreementRequired": "Please read the document and tick this box."
+      },
+      "soleTrader": "I am applying as a sole trader"
     },
     "gate": {
       "loading": "Loading",
@@ -1884,6 +1996,11 @@
         "title": "Status unavailable",
         "body": "Please refresh the page."
       }
+    },
+    "certificateAvailability": {
+      "title": "Corporate certificates",
+      "description": "Bulk certificate distribution to employees is not available yet. You can track existing quotes and orders in the corporate dashboard.",
+      "back": "Back to dashboard"
     }
   },
   "ownLandPage": {
@@ -1981,7 +2098,7 @@
     "validEmail": "Enter a valid email address.",
     "minPassword": "Use at least 8 characters for your password.",
     "mismatch": "Passwords do not match.",
-    "termsRequired": "Accept the terms of use and read the privacy notices to continue.",
+    "termsRequired": "Please accept both the Terms of Use and the Membership Agreement.",
     "registered": "This email is already registered. Try signing in or resetting your password.",
     "weakPassword": "This password is weak or has appeared in a data breach. Choose a different password.",
     "registerError": "Unable to create your account. Please try again.",
@@ -2028,7 +2145,8 @@
     "confirmNew": "Confirm new password",
     "updatePassword": "Update password",
     "saving": "Saving…",
-    "termsNotice": "I accept the <terms>Terms of Use</terms> and have read the <privacy>Privacy Policy</privacy> and <notice>Personal Data Notice</notice>."
+    "termsNotice": "I accept the <terms>Terms of Use</terms> and have read the <privacy>Privacy Policy</privacy> and <notice>Personal Data Notice</notice>.",
+    "privacyLinks": "<privacy>Privacy Policy</privacy> and <notice>Personal Data Notice</notice>"
   },
   "siteReleases": {
     "title": "Work at this site",
@@ -2045,7 +2163,7 @@
   },
   "orderStatusPage": {
     "title": "Your order",
-    "description": "View your order status, seed ball release schedule, documents and refund information.",
+    "description": "View your order status, seed ball sowing schedule, documents and refund information.",
     "copy": "Copy order number",
     "copied": "Order number copied.",
     "copyFailed": "Could not copy. You can select and copy the order number.",
@@ -2078,7 +2196,7 @@
       },
       "confirmed": {
         "title": "Withdrawal period ended",
-        "description": "Your order can now be included in the release plan."
+        "description": "Your order can now be included in the sowing plan."
       },
       "scheduled": {
         "title": "Release scheduled",
@@ -2135,7 +2253,7 @@
     "documents": {
       "title": "Order documents",
       "kinds": {
-        "pre_info": "Pre-contract Information Form",
+        "pre_info": "Preliminary Information Form",
         "contract": "Distance Service Agreement",
         "withdrawal_form": "Withdrawal Form"
       },
@@ -2145,7 +2263,7 @@
       "viewNamed": "View {title}",
       "pdfNamed": "Download {title} as PDF",
       "pending": "Your documents are being prepared.",
-      "languageNote": "The documents are issued in Turkish."
+      "languageNote": "The agreement and preliminary information form are available in English. The Turkish text prevails in case of discrepancies."
     },
     "certificate": {
       "title": "Certificate of Participation",
@@ -2189,11 +2307,11 @@
   },
   "withdrawalPage": {
     "title": "Withdrawal notice",
-    "description": "You may withdraw without giving a reason within 14 days of payment. The full amount will be refunded within 14 days of your notice, to the same payment method, in one payment and at no cost to you.",
+    "description": "You may withdraw without giving a reason within 14 days from the day the contract is concluded. The full amount will be refunded within 14 days of your notice, to the same payment method, in one payment and at no cost to you.",
     "form": {
       "title": "Notice details",
       "orderNo": "Order number",
-      "orderNoHint": "You can find it in your order confirmation email.",
+      "orderNoHint": "If you do not know your order number, send your full name and withdrawal notice to <email>info@skytechgreen.com</email> from the email address used for the order. You may also request your order number there.",
       "email": "Email used for the order",
       "note": "Your note",
       "noteHint": "You do not need to give a reason.",
@@ -2363,6 +2481,8 @@
     }
   },
   "sitesPage": {
+    "salesProgress": "Sales progress",
+    "salesPercent": "{value}% sold",
     "title": "Project Sites",
     "intro": "Take part in the recovery of fire-affected forests. Choose a site and have seeds released there on your behalf.",
     "description": "Explore the area, work type and species of each project site below.",
@@ -2390,7 +2510,7 @@
     }
   },
   "siteDetail": {
-    "meta": "Explore the area, species and release schedule for {name}.",
+    "meta": "Explore the area, species and sowing schedule for {name}.",
     "location": "Location",
     "area": "Area",
     "workType": "Work type",
@@ -2647,7 +2767,7 @@
       "monitoringDeadline": "Monitoring content is shared by {date} at the latest.",
       "rolled": "The preparation window for this season has closed, so your order is scheduled for the {season} season.",
       "withdrawalTitle": "Right of withdrawal",
-      "withdrawal": "You may withdraw without giving a reason within 14 days of payment. The full amount will be refunded to your original payment method within 14 days of your notice. The release will not take place before the withdrawal period ends.",
+      "withdrawal": "You may withdraw without giving a reason within 14 days from the day the contract is concluded. The full amount will be refunded to your original payment method within 14 days of your notice. The release will not take place before the withdrawal period ends.",
       "loading": "Preparing total and documents…",
       "retryNote": "Try again to load the summary. Your details have been retained.",
       "pay": "Confirm Order and Pay ({total})",
@@ -2656,12 +2776,14 @@
     },
     "consents": {
       "title": "Documents and declarations",
-      "preInfo": "I have read the Pre-contract Information Form and confirm its contents.",
+      "preInfo": "I have read and approve the Preliminary Information Form.",
       "contract": "I have read and accept the Distance Service Agreement.",
       "corporateAuthority": "I declare that I am authorized to place this order on behalf of the organization named in the invoice details.",
       "marketing": "I optionally agree to Skytech Green processing my email address and emailing me offers and promotions. I can withdraw this permission free of charge at info@skytechgreen.com or using the unsubscribe link.",
       "certificatePublication": "I explicitly consent to publishing my own name with the site, quantity and dates on the certificate page accessible to anyone with its link. This is optional; I can withdraw consent free of charge on the order page or via info@skytechgreen.com.",
-      "thirdPartyName": "Publication permission can only be given when your own name is on the certificate."
+      "thirdPartyName": "Publication permission can only be given when your own name is on the certificate.",
+      "marketingWhatsapp": "I agree to Skytech Green using my phone number to send me offers via WhatsApp. I can withdraw this permission at info@skytechgreen.com.",
+      "nextSeason": "I agree to sowing in the next season shown in the order summary."
     },
     "privacyNotice": "The information in this form is processed to create your order, conclude the contract and provide the service. Details are in the <kvkk>Personal Data Privacy Notice</kvkk>.",
     "documents": {
@@ -2671,7 +2793,7 @@
       "close": "Close",
       "readNamed": "Read {title}",
       "downloadNamed": "Download {title}",
-      "languageNote": "The documents are issued in Turkish."
+      "languageNote": "The agreement and preliminary information form are available in English. The Turkish text prevails in case of discrepancies."
     },
     "request": {
       "submit": "Send Request",
@@ -2711,7 +2833,7 @@
       "authorizedPersonRequired": "Authorized person is required.",
       "mersisInvalid": "MERSİS number must contain 16 digits.",
       "kepInvalid": "Enter a valid registered email (KEP).",
-      "preInfoRequired": "Confirm the Pre-contract Information Form to continue.",
+      "preInfoRequired": "Confirm the Preliminary Information Form to continue.",
       "contractRequired": "Accept the agreement to continue.",
       "corporateAuthorityRequired": "Confirm your authority to continue.",
       "certificatePublicationSelfOnly": "You can give publication consent only for your own name.",
@@ -2722,7 +2844,8 @@
       "certificateNameLong": "The name on the certificate can be at most {max} characters.",
       "certificateNameInvalid": "The name on the certificate may contain only letters, digits and basic punctuation.",
       "certificateNameThirdParty": "Only your own name, your company name or the no-name option can appear on the certificate.",
-      "certificateCompanyRequiresCorporate": "The company name can only be chosen with corporate invoice details."
+      "certificateCompanyRequiresCorporate": "The company name can only be chosen with corporate invoice details.",
+      "nextSeasonRequired": "Please confirm the next sowing season to proceed."
     },
     "pausedNotice": "Online ordering is temporarily paused. You can leave your details; no payment is taken and our team will contact you when ordering reopens.",
     "preorder": {
@@ -2744,7 +2867,10 @@
       "body": "No account is needed to buy. If you have one, sign in to fill in your details automatically.",
       "login": "Sign in",
       "register": "Create account"
-    }
+    },
+    "giftTerms": "Gift Certificate Terms and Conditions",
+    "marketingDetails": "Commercial communications consent notice",
+    "consentDetails": "Explicit consent form"
   },
   "institutionLogos": {
     "label": "Institution logos",
@@ -2764,5 +2890,14 @@
       "short": "Seed balls prepared with clay and nutrients, released on site by drone.",
       "unitSingular": "seed ball"
     }
+  },
+  "accountAgreements": {
+    "terms": "I have read and accept the <doc>Terms of Use</doc>.",
+    "membership": "I have read and accept the <doc>Membership Agreement</doc>.",
+    "notice": "I have read the <doc>Personal Data Notice</doc>.",
+    "heading": "Membership agreements",
+    "required": "Please accept both agreements.",
+    "retry": "Your acceptance could not be saved. Please try again.",
+    "continue": "Accept and continue"
   }
 }

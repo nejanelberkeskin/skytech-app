@@ -55,8 +55,8 @@ export function serviceTable(ctx: LegalContext): LegalBlock {
     ["Alan", s.area],
     ["Saha niteliği", s.fire],
     ["Çalışma türü", s.workType],
-    ["Bırakılacak ürün", s.product.name],
-    ["Sahaya bırakılan tür(ler)", s.species.length ? s.species.join(", ") : null],
+    ["Ekilecek ürün", s.product.name],
+    ["Sahaya ekilen tür(ler)", s.species.length ? s.species.join(", ") : null],
     [`${s.product.unit.charAt(0).toUpperCase()}${s.product.unit.slice(1)} adedi`, `${count(ctx.quantity)} adet`],
     ["Sertifikada yer alacak ad", ctx.certificateName],
   ];
@@ -68,6 +68,7 @@ export function priceTable(ctx: LegalContext): LegalBlock {
     type: "table",
     rows: [
       ["Birim bedel (KDV dâhil)", `${money(ctx.unitPriceKurus)} / ${ctx.site.product.unit}`],
+      ...(ctx.minQuantity === undefined ? [] : [["Asgari sipariş miktarı", count(ctx.minQuantity) + " adet"] as [string, string]]),
       ["Adet", count(ctx.quantity)],
       ["Toplam bedel (tüm vergiler dâhil)", money(ctx.totalKurus)],
       [`Toplamın içindeki KDV (%${ctx.vatRate})`, money(ctx.vatKurus)],
@@ -90,9 +91,9 @@ export function scheduleTable(ctx: LegalContext): LegalBlock {
   return {
     type: "table",
     rows: [
-      ["Bırakma sezonu", `${trLongDate(season.startsOn)} – ${trLongDate(season.endsOn)}`],
-      ["En erken bırakma tarihi", trLongDate(earliestReleaseOn)],
-      ["Bırakma son tarihi (kesin süre)", trLongDate(performanceDeadline)],
+      ["Ekim sezonu", `${trLongDate(season.startsOn)} – ${trLongDate(season.endsOn)}`],
+      ["En erken ekim tarihi", trLongDate(earliestReleaseOn)],
+      ["Ekim son tarihi (kesin süre)", trLongDate(performanceDeadline)],
       ["Katılım Sertifikası teslim ayı (kesin son tarih)", deliveryText(ctx.deliveries.certificate)],
       ["İzleme içeriği teslim ayı (kesin son tarih)", deliveryText(ctx.deliveries.monitoring)],
     ],
@@ -109,31 +110,31 @@ export const isCorporate = (ctx: LegalContext) => ctx.buyer.type === "corporate"
 /* ── İki belgede de birebir geçen cümleler ────────────────────────────────── */
 
 const TEXT_WITHDRAWAL_GENERAL =
-  "ALICI, sözleşmenin kurulduğu tarihten itibaren 14 (on dört) gün içinde, hiçbir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayma hakkına sahiptir.";
+  "ALICI, sözleşmenin kurulduğu günden itibaren 14 (on dört) gün içinde, hiçbir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayma hakkına sahiptir.";
 
 export const TEXT = {
   serviceDefinition: (p: ProductWords) =>
-    `Sözleşme konusu hizmet; SATICI'nın, aşağıda belirtilen Proje Uygulama Sahasına, aşağıda belirtilen adette ${p.acc} insansız hava aracı (dron) ile bırakması, bırakma işlemi tamamlandığında ALICI adına bir Katılım Sertifikası düzenlemesi ve izleme döneminde çalışmaya ilişkin görüntüleri ALICI ile paylaşmasıdır.`,
+    `Sözleşme konusu hizmet; SATICI'nın, aşağıda belirtilen Proje Uygulama Sahasına, aşağıda belirtilen adette ${p.acc} insansız hava aracı (dron) ile ekmesi, ekim işlemi tamamlandığında ALICI adına bir Katılım Sertifikası düzenlemesi ve izleme döneminde çalışmaya ilişkin görüntüleri ALICI ile paylaşmasıdır.`,
 
   speciesBySeller:
-    "Sahaya bırakılacak tür, sahanın iklim ve toprak koşullarına göre SATICI tarafından belirlenir; ALICI tür seçimi yapmaz.",
+    "Sahaya ekilecek tür, sahanın iklim ve toprak koşullarına göre SATICI tarafından belirlenir; ALICI tür seçimi yapmaz.",
 
   noResultGuarantee: (p: ProductWords) =>
-    `Hizmet; kararlaştırılan ${p.pluralGen} hazırlanmasını ve sahaya bırakılmasını, Katılım Sertifikası ile izleme içeriğinin sunulmasını kapsar. Çimlenme, fidan gelişimi, orman oluşumu veya belirli bir karbon giderimi garanti edilmez. Bu açıklama, SATICI’nın mesleki özen, sözleşmeye uygun ifa ve ayıplı hizmetten doğan sorumluluğunu kaldırmaz.`,
+    `Hizmet; kararlaştırılan ${p.pluralGen} hazırlanmasını ve sahaya ekilmesini, Katılım Sertifikası ile izleme içeriğinin sunulmasını kapsar. Çimlenme, fidan gelişimi, orman oluşumu veya belirli bir karbon giderimi garanti edilmez. Bu açıklama, SATICI’nın mesleki özen, sözleşmeye uygun ifa ve ayıplı hizmetten doğan sorumluluğunu kaldırmaz.`,
 
   notADonation:
-    "Bu işlem bir hizmet satın alımıdır; bağış, yardım veya yatırım değildir. ALICI’ya saha, ağaç veya ürün üzerinde mülkiyet, kullanım, tahsis ya da adlandırma hakkı; karbon kredisi veya denkleştirme hakkı vermez. Katılım Sertifikası bağış makbuzu, resmî fatura, karbon kredisi veya bağımsız çevresel uygunluk belgesi değildir; şirketin gerçekleştirdiği bırakma çalışmasına katılımı gösterir. Vergisel sonuçlar alıcının durumu ve ilgili mevzuata göre belirlenir; vergi indirimi taahhüt edilmez.",
+    "Bu işlem bir hizmet satın alımıdır; bağış, yardım veya yatırım değildir. ALICI’ya saha, ağaç veya ürün üzerinde mülkiyet, kullanım, tahsis ya da adlandırma hakkı; karbon kredisi veya denkleştirme hakkı vermez. Katılım Sertifikası bağış makbuzu, resmî fatura, karbon kredisi veya bağımsız çevresel uygunluk belgesi değildir; şirketin gerçekleştirdiği ekim çalışmasına katılımı gösterir. Vergisel sonuçlar alıcının durumu ve ilgili mevzuata göre belirlenir; vergi indirimi taahhüt edilmez.",
 
   noExtraCommunicationCost: "Uzaktan iletişim aracının kullanılması nedeniyle ALICI'ya ek bir maliyet yansıtılmaz.",
 
   invoice:
-    "Bırakma, Katılım Sertifikası ve izleme, tek hizmet bedeli kapsamında sunulur. Siparişte alınan bedel, bırakma öncesinde avans niteliğinde izlenir. Fatura, bırakmanın tamamlandığı tarihten itibaren yasal süre içinde, kural olarak en geç yedi gün içinde düzenlenir. Vergiyi doğuran olayın daha önce oluştuğu veya daha kısa belge düzenleme süresi gerektiren bir durum bulunduğu hâllerde emredici vergi kuralları uygulanır. e-Fatura sistemine kayıtlı alıcıya e-Fatura, diğer alıcılara e-Arşiv Fatura düzenlenir. Siteden indirilen Sipariş Özeti resmî fatura yerine geçmez; resmî fatura ayrıca iletilir. Faturanın düzenlenmesi, sertifika ve izleme yükümlülüklerini sona erdirmez. Muhasebe ve fatura işlemleri, cayma ve iadenin ön şartı değildir.",
+    "Ekim, Katılım Sertifikası ve izleme, tek hizmet bedeli kapsamında sunulur. Siparişte alınan bedel, ekim öncesinde avans niteliğinde izlenir. Fatura, ekimin tamamlandığı tarihten itibaren yasal süre içinde, kural olarak en geç yedi gün içinde düzenlenir. Vergiyi doğuran olayın daha önce oluştuğu veya daha kısa belge düzenleme süresi gerektiren bir durum bulunduğu hâllerde emredici vergi kuralları uygulanır. e-Fatura sistemine kayıtlı alıcıya e-Fatura, diğer alıcılara e-Arşiv Fatura düzenlenir. Siteden indirilen Sipariş Özeti resmî fatura yerine geçmez; resmî fatura ayrıca iletilir. Faturanın düzenlenmesi, sertifika ve izleme yükümlülüklerini sona erdirmez. Muhasebe ve fatura işlemleri, cayma ve iadenin ön şartı değildir.",
 
   calendar:
-    "Bırakma işlemleri Kasım–Mart döneminde yapılır; Nisan–Eylül döneminde sahalar incelenir, izlenir ve raporlanır. Bırakma işlemi, cayma süresi dolmadan yapılmaz.",
+    "Ekim işlemleri Kasım–Mart döneminde yapılır; Nisan–Eylül döneminde sahalar incelenir, izlenir ve raporlanır. Ekim işlemi, cayma süresi dolmadan yapılmaz.",
 
   completionNotice:
-    "Bırakma tamamlandığında ALICI’ya e-posta ile bilgi verilir. Katılım Sertifikası ve izleme içeriği, sipariş belgelerinde kendileri için ayrı ayrı belirtilen teslim ayının son gününe kadar e-posta veya kalıcı veri saklayıcısıyla sunulur. Teslim ayları her Proje Uygulama Sahası için sipariş öncesinde belirlenir; sipariş belgesine yazıldıktan sonra ALICI aleyhine değiştirilmez. Bırakmanın tamamlanması, henüz teslim edilmemiş bu edimleri sona erdirmez.",
+    "Ekim tamamlandığında ALICI’ya e-posta ile bilgi verilir. Katılım Sertifikası ekimden itibaren en geç 30 gün içinde gönderilir. Sertifika ve izleme içeriği için sipariş belgelerinde belirtilen son tarihler de aşılmaz. Teslim ayları her Proje Uygulama Sahası için sipariş öncesinde belirlenir; sipariş belgesine yazıldıktan sonra ALICI aleyhine değiştirilmez. Ekimin tamamlanması, henüz teslim edilmemiş bu edimleri sona erdirmez.",
 
   lateOrImpossible:
     "SATICI, kararlaştırılan ifa süresine uymakla yükümlüdür. Süresinde ifa edilmezse ALICI sözleşmeyi feshedebilir; tahsil edilen tüm bedel, fesih bildiriminin ulaşmasından itibaren 14 (on dört) gün içinde yasal faiziyle birlikte iade edilir. İfanın imkânsızlaşması hâlinde SATICI, durumu öğrendiği tarihten itibaren 3 (üç) gün içinde yazılı olarak veya kalıcı veri saklayıcısıyla bildirir ve tahsil edilen tüm bedeli bildirim tarihinden itibaren en geç 14 (on dört) gün içinde iade eder. Başka saha, tür veya sezon önerisi iadeyi durdurmaz ve süresini uzatmaz. Yeni bir hizmet ancak kapsamı, bedeli ve takvimi ayrıca açıklanıp ALICI’nın açık kabulü alınarak kararlaştırılır; sessizlik kabul değildir. Her hava veya izin sorunu kendiliğinden imkânsızlık sayılmaz; olayın gerçek etkisi ve SATICI’nın sorumluluğu değerlendirilir.",
@@ -154,7 +155,7 @@ export const TEXT = {
     "Cayma bildiriminin SATICI’ya ulaştığı tarihten itibaren en geç 14 (on dört) gün içinde tahsil edilen bedelin tamamı, ALICI’nın ödemede kullandığı araca uygun şekilde, tek seferde ve ALICI’ya hiçbir masraf veya yükümlülük getirmeden iade edilir. Alındı teyidi ya da iç onay sürecinin gecikmesi iade süresini yeniden başlatmaz. SATICI’ya usulünce yöneltilmiş süresindeki beyanın geçerliliği, bildirimin daha sonra işleme alınması nedeniyle ortadan kalkmaz. Fatura iptali veya banka işlemleri kanuni iade yükümlülüğünü kaldırmaz.",
 
   noEarlyPerformance:
-    "SATICI, bırakma işlemini cayma süresi dolmadan yapmaz; ALICI’dan bu süre içinde ifaya başlama veya cayma hakkından vazgeçme onayı alınmaz. Sertifikanın kişiye özel hazırlanması, bu hizmette tanınan cayma hakkını tek başına ortadan kaldırmaz. Cayma süresinin dolması ayıplı, geç veya hiç ifa edilmeyen hizmete ilişkin hakları ve diğer kanuni talepleri kaldırmaz.",
+    "SATICI, ekim işlemini cayma süresi dolmadan yapmaz; ALICI’dan bu süre içinde ifaya başlama veya cayma hakkından vazgeçme onayı alınmaz. Sertifikanın kişiye özel hazırlanması, bu hizmette tanınan cayma hakkını tek başına ortadan kaldırmaz. Cayma süresinin dolması ayıplı, geç veya hiç ifa edilmeyen hizmete ilişkin hakları ve diğer kanuni talepleri kaldırmaz.",
 
   corporateWithdrawal:
     "ALICI'nın tüketici sıfatı taşımadığı hâllerde de SATICI, bu bölümdeki cayma ve iade koşullarını ALICI'ya sözleşmesel olarak aynen tanır.",

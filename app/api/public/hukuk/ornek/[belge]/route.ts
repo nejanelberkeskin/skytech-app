@@ -39,7 +39,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ belg
   const limited = rateLimit(`hukuk-pdf:${getClientIP(req)}`, 20, 10 * 60_000);
   if (limited) return limited;
 
-  const document = build(sampleLegalContext(new Date(), await getPublicSalesSettings()));
+  const document = build({ ...sampleLegalContext(new Date(), await getPublicSalesSettings()), language: req.nextUrl.searchParams.get("lang") === "en" ? "en" : "tr" });
   const pdf = renderLegalPdf(document, { sha256: sha256Hex(renderLegalHtml(document)) });
 
   return new Response(new Uint8Array(pdf), {

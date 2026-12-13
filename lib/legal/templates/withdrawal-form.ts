@@ -16,7 +16,7 @@ export function withdrawalFormDocument(ctx: LegalContext): LegalDocument {
   return {
     kind: "withdrawal_form",
     title: "Cayma Formu",
-    meta: metaLines(ctx),
+    meta: ctx.sample ? [`Belge sürümü · ${ctx.version}`] : metaLines(ctx),
     version: ctx.version,
     blocks: [
       {
@@ -33,22 +33,22 @@ export function withdrawalFormDocument(ctx: LegalContext): LegalDocument {
       {
         type: "table",
         rows: [
-          ["Sipariş no", ctx.orderNo ?? ORDER_NO_PENDING],
-          ["Sipariş tarihi", trLongDate(ctx.orderDate)],
+          ["Sipariş no (biliniyorsa)", ctx.sample ? "__________________" : ctx.orderNo ?? ORDER_NO_PENDING],
+          ["Sipariş tarihi", ctx.sample ? "____ / ____ / ________" : trLongDate(ctx.orderDate)],
           [
             "Hizmet",
-            `${ctx.site.name} adlı Proje Uygulama Sahasına ${count(ctx.quantity)} adet ${ctx.site.product.gen} dronla bırakılması`,
+            ctx.sample ? "Dron ile tohum ekimi · Saha __________________" : `${ctx.site.name} adlı Proje Uygulama Sahasına ${count(ctx.quantity)} adet ${ctx.site.product.gen} dronla ekilmesi`,
           ],
-          ["Ödenen toplam bedel", money(ctx.totalKurus)],
+          ["Ödenen toplam bedel", ctx.sample ? "__________________" : money(ctx.totalKurus)],
         ],
       },
       {
         type: "fields",
-        labels: ["Adı soyadı / unvanı", "Adresi", "Tarih", "İmza (yalnızca kâğıt üzerinde gönderilmesi hâlinde)"],
+        labels: ["Adı soyadı / unvanı", "Siparişte kullanılan e-posta adresi", "Adresi", "Tarih", "İmza (yalnızca kâğıt üzerinde gönderilmesi hâlinde)"],
       },
       {
         type: "note",
-        text: `${TEXT.withdrawalRight(withdrawalLastDay(ctx))} Dilerseniz ${site}/cayma adresindeki formu da kullanabilirsiniz; bildiriminizin ulaştığı size derhal e-posta ile teyit edilir. Ödediğiniz bedelin tamamı, bildiriminizin ulaştığı tarihten itibaren 14 (on dört) gün içinde ödemede kullandığınız araca iade edilir.`,
+        text: `${ctx.sample ? TEXT.withdrawalRightGeneral : TEXT.withdrawalRight(withdrawalLastDay(ctx))} Sipariş numarası bilinmiyorsa ad soyad ve siparişte kullanılan e-posta adresi ile bildirim yapılabilir. Dilerseniz ${site}/cayma adresindeki formu da kullanabilirsiniz; bildiriminizin ulaştığı size derhal e-posta ile teyit edilir. Ödediğiniz bedelin tamamı, bildiriminizin ulaştığı tarihten itibaren 14 (on dört) gün içinde ödemede kullandığınız araca iade edilir.`,
       },
     ],
   };

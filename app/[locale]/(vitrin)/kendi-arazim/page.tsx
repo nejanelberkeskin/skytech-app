@@ -76,6 +76,7 @@ export default async function OwnLandPage({ params }: Props) {
       </section>
       <section id="basvuru" tabIndex={-1} aria-labelledby="application-title" className="scroll-mt-28 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#1B6B3A]">
         <h2 id="application-title" className={`${heading} mb-4`}>{t("formTitle")}</h2><p className="mb-8 text-[#3d5a3d]">{t("free")}</p>
+        <Link href="/sozlesmeler/arazi-sahibi-sozlesmesi" className="mb-4 inline-block font-semibold underline">{locale === "tr" ? "Arazi sahibi için örnek hizmet sözleşmesi" : "Sample landowner service agreement"}</Link>
         <LandApplicationForm />
       </section>
       <section aria-labelledby="faq-title" className="max-w-4xl">

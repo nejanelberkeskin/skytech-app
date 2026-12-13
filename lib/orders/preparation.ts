@@ -60,7 +60,8 @@ export async function isOrderPrepared(
       const sources = snapshot.documents.filter((source: unknown) => record(source) && source.kind === kind);
       if (copies.length !== 1 || sources.length !== 1) return false;
       const doc = copies[0], source = sources[0];
-      if (!record(source) || doc.template_version !== order.documents_version || doc.locale !== "tr"
+      if (!record(source) || doc.template_version !== order.documents_version || doc.locale !== (source.language ?? "tr")
+        || (doc.locale !== "tr" && !(doc.locale === "en" && (kind === "pre_info" || kind === "contract")))
         || typeof doc.title !== "string" || !doc.title || source.title !== doc.title
         || typeof doc.html !== "string" || !doc.html || typeof doc.sha256 !== "string" || !/^[0-9a-f]{64}$/.test(doc.sha256)
         || createHash("sha256").update(doc.html, "utf8").digest("hex") !== doc.sha256 || source.sha256 !== doc.sha256

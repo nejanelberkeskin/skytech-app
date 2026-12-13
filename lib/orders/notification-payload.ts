@@ -13,6 +13,7 @@ import { isOrderPrepared } from "./preparation";
 import type { DocumentKind, ReleaseOrderRow } from "./types";
 import type { NotificationJob } from "./notification-outbox";
 interface StoredDocument {
+    language?: LegalDocument["language"];
     kind: DocumentKind;
     title: string;
     sha256: string;
@@ -47,7 +48,7 @@ export async function loadStoredDocuments(supabase: SupabaseClient, orderId: str
     return payload.documents?.length ? { version: payload.version ?? "", documents: payload.documents } : null;
 }
 export function storedDocumentToPdf(doc: StoredDocument, version: string, createdAt: Date): Buffer {
-    const legal: LegalDocument = { kind: doc.kind, title: doc.title, meta: doc.meta, version, blocks: doc.blocks };
+    const legal: LegalDocument = { kind: doc.kind, language: doc.language, title: doc.title, meta: doc.meta, version, blocks: doc.blocks };
     return renderLegalPdf(legal, { sha256: doc.sha256, createdAt });
 }
 export const documentFileName = (kind: string, orderNo: string, ext: "pdf" | "html") => `${FILE_NAMES[kind] ?? kind}-${orderNo}.${ext}`;

@@ -1,0 +1,303 @@
+{
+  "title": "Personal Data Retention and Destruction Policy",
+  "blocks": [
+    {
+      "text": "This English version is a translation provided for information purposes. In the event of any discrepancy between the Turkish and English versions, the Turkish text shall prevail."
+    },
+    {
+      "text": "1. PURPOSE AND SCOPE",
+      "heading": true
+    },
+    {
+      "text": "1.1. This Policy has been prepared pursuant to Article 7 of the Law No. 6698 on the Protection of Personal Data (\"KVKK\") and the Regulation on the Erasure, Destruction or Anonymisation of Personal Data (the \"Regulation\") in order to set out the procedures and principles governing the retention and destruction of personal data processed by SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET A.Ş. (the \"Company\") in the course of its activities conducted under the \"Skytech Green\" brand."
+    },
+    {
+      "text": "1.2. This Policy covers all personal data of customers, gift certificate recipients, members, sponsors and employees of corporate customers, landowners, website visitors, contact form users, employees of suppliers and business partners, job applicants and employees, processed by automated means or by non-automated means provided that they form part of a data filing system."
+    },
+    {
+      "text": "1.3. The Company may process special categories of personal data relating to its employees, such as health data (pre-employment and periodic medical examination results, medical reports) and, where necessary, data relating to criminal convictions and security measures. The additional measures for special categories of data set out in Article 5 shall apply to such data."
+    },
+    {
+      "text": "2. DEFINITIONS",
+      "heading": true
+    },
+    {
+      "text": "Disposal: The erasure, destruction or anonymisation of personal data."
+    },
+    {
+      "text": "Erasure: Rendering personal data inaccessible and non-reusable in any way for the relevant users."
+    },
+    {
+      "text": "Destruction: Rendering personal data inaccessible, irretrievable and non-reusable by anyone in any way."
+    },
+    {
+      "text": "Anonymisation: Rendering personal data incapable of being associated with an identified or identifiable natural person, even when matched with other data."
+    },
+    {
+      "text": "Periodic disposal: The disposal process to be carried out ex officio at recurring intervals specified in this Policy where all of the processing conditions set out in the Law have ceased to exist."
+    },
+    {
+      "text": "3. RECORDING MEDIA",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Medium",
+          "Description"
+        ],
+        [
+          "Electronic – Cloud",
+          "Hosting (Vercel), database and membership (Supabase), transactional e-mail (Resend), corporate e-mail and files (Google Workspace), payment records (iyzico panel), e-invoice system"
+        ],
+        [
+          "Electronic – Local",
+          "Company computers, external drives, drone flight recording devices and image archives"
+        ],
+        [
+          "Physical",
+          "Contracts, sponsor files, landowner documents, personnel files, locked cabinets and archive room"
+        ]
+      ]
+    },
+    {
+      "text": "4. REASONS REQUIRING RETENTION AND DESTRUCTION",
+      "heading": true
+    },
+    {
+      "text": "4.1. Personal data shall be retained where at least one of the processing conditions listed in Articles 5 and 6 of the KVKK exists and for the period required by the purpose of processing. In determining retention periods, the periods prescribed by the relevant legislation (10 years under Article 82 of the Turkish Commercial Code No. 6102 (\"TCC\"), 5 years under Article 253 of the Tax Procedure Law No. 213 (\"TPL\"), the general statute of limitations under Article 146 of the Turkish Code of Obligations No. 6098 (\"TCO\"), the Occupational Health and Safety Law No. 6331 and the Regulation on Occupational Health and Safety Services, Law No. 6502 and the Distance Contracts Regulation, Law No. 6563 and the related regulations, Law No. 5651, etc.) and statutes of limitation shall be taken into account."
+    },
+    {
+      "text": "4.2. Personal data shall be destroyed by the Company ex officio or upon the request of the data subject in the following cases: amendment or repeal of the legislative provision on which the processing is based; cessation of the purpose of processing; withdrawal of explicit consent; acceptance by the Company of the data subject's application under Article 11 of the KVKK; or expiry of the maximum retention period."
+    },
+    {
+      "text": "5. TECHNICAL AND ORGANISATIONAL MEASURES",
+      "heading": true
+    },
+    {
+      "text": "Technical measures: Access authorisation and a role-based authorisation matrix; two-factor authentication; TLS encryption in transit; database row-level security (RLS); card data not stored by the Company (payments processed via iyzico); maintenance of log records; regular backups and encryption of backups; monitoring of security updates."
+    },
+    {
+      "text": "Organisational measures: KVKK training for employees; confidentiality undertakings; agreements with data processors containing the provisions of Article 12 of the KVKK; standard contracts for cross-border transfers and their notification to the Personal Data Protection Authority; periodic internal audits; data breach response procedure (notification to the Board within 72 hours)."
+    },
+    {
+      "text": "Additional measures for special categories of personal data: The following measures shall be taken pursuant to the Personal Data Protection Board's decision dated 31.01.2018 and numbered 2018/10 on \"Adequate Measures to be Taken by Data Controllers in the Processing of Special Categories of Personal Data\":"
+    },
+    {
+      "text": "A separate policy and procedure shall be established for the processing of special categories of data."
+    },
+    {
+      "text": "Employees accessing such data shall receive regular training and shall sign confidentiality agreements."
+    },
+    {
+      "text": "The scope and duration of the authority of users with access rights shall be clearly defined, periodic authorisation checks shall be carried out and authorisations shall be revoked immediately upon a change of duties."
+    },
+    {
+      "text": "In electronic media, the data shall be stored using cryptographic methods, cryptographic keys shall be kept in separate media and access operations shall be logged."
+    },
+    {
+      "text": "If the data are to be transferred by e-mail, they shall be transferred in encrypted form and via KEP; if transferred by portable memory devices, they shall be encrypted."
+    },
+    {
+      "text": "Data in physical media (e.g. personal health files) shall be kept in locked environments closed to unauthorised entry and protected by appropriate security measures."
+    },
+    {
+      "text": "Personal health files shall be kept inaccessible to persons other than the workplace physician or authorised health personnel."
+    },
+    {
+      "text": "6. METHODS OF DESTRUCTION",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Medium",
+          "Method"
+        ],
+        [
+          "Cloud and database records",
+          "Permanent deletion command by an authorised user; deletion from backups at the end of the backup cycle; anonymisation where necessary (for order data used for statistical purposes)"
+        ],
+        [
+          "E-mail inboxes",
+          "Permanent deletion and emptying of the trash folder"
+        ],
+        [
+          "Local drives and drone recording cards",
+          "Overwriting by secure deletion software; physical destruction of defective devices"
+        ],
+        [
+          "Paper documents",
+          "Shredding by a document shredder or destruction through an authorised destruction company (a record shall be drawn up)"
+        ],
+        [
+          "Drone imagery",
+          "Blurring (anonymisation) of persons, licence plates and similar elements incidentally appearing in the imagery, or deletion of the relevant records"
+        ]
+      ]
+    },
+    {
+      "text": "7. RETENTION AND DESTRUCTION PERIODS",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Data Category / Process",
+          "Retention Period",
+          "Destruction Period"
+        ],
+        [
+          "Distance service agreement, preliminary information form, order and payment records",
+          "10 years from the expiry or termination of the agreement (Art. 82 of the TCC and the general statute of limitations under Art. 146 of the TCO; for tax purposes, a minimum of 5 years under Art. 253 of the TPL)",
+          "At the first periodic destruction following the end of the retention period"
+        ],
+        [
+          "Information and documents relating to distance contracts (under the Regulation)",
+          "A minimum of 3 years (retention takes place within the 10-year period above)",
+          "Same"
+        ],
+        [
+          "Invoices and accounting records",
+          "10 years (Art. 82 of the TCC; a minimum of 5 years from the following calendar year under Art. 253 of the TPL)",
+          "Same"
+        ],
+        [
+          "Certificate records (name, certificate number, verification code)",
+          "For the duration of the certificate verification service and in any event 10 years from issuance",
+          "Same"
+        ],
+        [
+          "Name-surname and e-mail address of the gift certificate recipient",
+          "For the duration of certificate delivery and the verification service, up to a maximum of 10 years",
+          "Same"
+        ],
+        [
+          "Membership account information",
+          "For the duration of membership; 2 years from its termination (without prejudice to contractual records)",
+          "Same"
+        ],
+        [
+          "Sponsorship and corporate agreements, information of authorised/contact persons",
+          "10 years from the expiry or termination of the agreement",
+          "Same"
+        ],
+        [
+          "Individual certificate data of employees of corporate customers",
+          "Period agreed with the Sponsor",
+          "Upon the Sponsor's request or at the end of the period"
+        ],
+        [
+          "Landowner application and agreement information",
+          "1 year if the application is not concluded; if an agreement is concluded, 10 years from its expiry or termination",
+          "Same"
+        ],
+        [
+          "\"Get Information\" / contact form records",
+          "2 years from the conclusion of the request",
+          "Same"
+        ],
+        [
+          "Customer complaints and withdrawal notices",
+          "10 years",
+          "Same"
+        ],
+        [
+          "Commercial electronic communication consent records",
+          "3 years from the expiry of the validity of the consent (Art. 13/2 of the Regulation on Commercial Communications and Commercial Electronic Communications)",
+          "Same"
+        ],
+        [
+          "Other records relating to commercial electronic communications",
+          "3 years from the date of the record (Art. 13/2 of the same Regulation)",
+          "Same"
+        ],
+        [
+          "Analytics cookie data",
+          "For the duration of consent, within the periods specified in the Cookie Policy (e.g. _ga 2 years)",
+          "Automatically at the end of the period"
+        ],
+        [
+          "Website server and application log records (Vercel, Supabase)",
+          "The retention period offered by the hosting and database service provider",
+          "Automatically at the end of the period"
+        ],
+        [
+          "Workplace internet access records (as a mass use provider under Law No. 5651, if applicable)",
+          "2 years",
+          "Same"
+        ],
+        [
+          "KVKK applications and responses",
+          "10 years",
+          "Same"
+        ],
+        [
+          "Employee personnel files",
+          "10 years from the termination of the employment relationship",
+          "Same"
+        ],
+        [
+          "Employees' personal health files and occupational health and safety records",
+          "At least 15 years from the date of termination of employment (Art. 7/1-b of the Regulation on Occupational Health and Safety Services)",
+          "At the first periodic destruction following the end of the retention period"
+        ],
+        [
+          "CVs of job applicants",
+          "1 year from the application (2 years with explicit consent)",
+          "Same"
+        ],
+        [
+          "Data subject to disputes",
+          "Until the dispute is finally resolved + the statute of limitations period",
+          "Same"
+        ]
+      ]
+    },
+    {
+      "text": "8. PERIODIC DESTRUCTION INTERVAL",
+      "heading": true
+    },
+    {
+      "text": "Pursuant to Article 11 of the Regulation, the Company has set the periodic destruction interval at 6 (six) months. Periodic destruction operations shall be carried out in June and December of each year. A data subject's request for destruction shall be concluded within 30 days at the latest."
+    },
+    {
+      "text": "9. DUTIES AND RESPONSIBILITIES",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Title / Department",
+          "Duty"
+        ],
+        [
+          "General Manager",
+          "Approval of the Policy and supervision of its implementation"
+        ],
+        [
+          "KVKK Officer / Contact Person",
+          "Updating the Policy, coordination of periodic destruction, VERBIS (Data Controllers Registry) filings"
+        ],
+        [
+          "Software / Information Technology",
+          "Implementation of technical measures and destruction in electronic media"
+        ],
+        [
+          "Accounting / Administrative Affairs",
+          "Retention and destruction of physical documents"
+        ]
+      ]
+    },
+    {
+      "text": "All destruction operations shall be recorded and such records shall be retained for at least 3 years, save for other legal obligations."
+    },
+    {
+      "text": "10. ENTRY INTO FORCE AND UPDATES",
+      "heading": true
+    },
+    {
+      "text": "The Policy shall be updated as necessary; the current version shall be kept accessible to the relevant employees within the Company. Where the Policy is updated, each superseded version shall be retained for 5 years from the date on which it was superseded."
+    }
+  ]
+}

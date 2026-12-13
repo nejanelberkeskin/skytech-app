@@ -1,0 +1,412 @@
+{
+  "title": "Drone Seed Sowing Service Agreement for Landowners",
+  "blocks": [
+    {
+      "text": "ARTICLE 1 – PARTIES",
+      "heading": true
+    },
+    {
+      "text": "Service Provider (\"Skytech\"): SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET ANONİM ŞİRKETİ – Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara, Türkiye – MERSIS: 0772166121800001 – OSTİM Tax Office 7721661218 – KEP: skytechhavacilik@hs01.kep.tr – E-mail: info@skytechgreen.com"
+    },
+    {
+      "text": "Landowner / Authorised Person (the \"Customer\"): [Name Surname / Trade Name] – Turkish ID No / Tax ID No: [________] – Address: [________] – Telephone: [________] – E-mail: [________] – KEP (if any): [________]"
+    },
+    {
+      "text": "ARTICLE 2 – SUBJECT MATTER",
+      "heading": true
+    },
+    {
+      "text": "2.1. The subject matter of this Agreement is the carrying out of Drone Sowing by Skytech on the land specified in Article 3 (the \"Land\"). This Agreement sets out the terms of the related preliminary assessment, planning, Sowing and monitoring services (the \"Service\") and the rights and obligations of the Parties."
+    },
+    {
+      "text": "2.2. For the purposes of this Agreement:"
+    },
+    {
+      "text": "Sowing: has the meaning given to it in the afforestation and regeneration circulars and technical principles of the General Directorate of Forestry and means the method of establishing or regenerating a forest directly by the use of seed, as distinct from the planting of saplings. Sowing is preferred in particular on land where the soil depth is shallow or which is unsuitable for sapling planting due to its stony or karstic structure. Its cost is lower than that of sapling planting, and the root system of a plant developing from seed grows naturally."
+    },
+    {
+      "text": "Drone Sowing (Aerial Sowing): means the application of the Sowing method by means of an unmanned aerial vehicle (drone). Seeds are released aerially onto the Land along pre-planned, GPS-guided flight routes, from a designated altitude and in a designated quantity (broadcast sowing). It does not include tillage of the soil, burying of the seed in the soil or placement of seeds individually by hand. Seed coated with a seaweed extract mixture or seed balls containing clay and nutrients are used in order to ensure contact of the seed with the soil and its protection. Unless otherwise stated, the term \"Sowing\" in this Agreement shall mean Drone Sowing."
+    },
+    {
+      "text": "Sowing Season: means the period between 1 November of each year and 31 March of the following year; Sowing Date: means the day or days on which the Sowing is actually carried out on the Land."
+    },
+    {
+      "text": "ARTICLE 3 – LAND INFORMATION",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Province / District / Neighbourhood-Village",
+          "[________]"
+        ],
+        [
+          "Block / Parcel",
+          "[________]"
+        ],
+        [
+          "Surface area / Area to be sown",
+          "[________] m² / [________] hectares"
+        ],
+        [
+          "Classification (per title deed record)",
+          "[Field / Unimproved land / ________]"
+        ],
+        [
+          "Condition of the Land",
+          "[Burned area / Mining-quarry site / Eroded area / Idle land / Other]"
+        ],
+        [
+          "Coordinates / map",
+          "Annex-1"
+        ],
+        [
+          "Legal status of the Customer",
+          "[Owner / Co-owner (shared ownership) / Joint owner (e.g. heir) / Lessee or usufructuary / Public institution or municipality / Cooperative / Legal entity owner]"
+        ]
+      ]
+    },
+    {
+      "text": "ARTICLE 4 – REPRESENTATIONS AND UNDERTAKINGS OF THE CUSTOMER",
+      "heading": true
+    },
+    {
+      "text": "4.1. The Customer represents that it is the owner of the Land or is authorised to have Sowing carried out on the Land. The Customer shall submit the documents evidencing such authority as an annex to this Agreement (Annex-2). Such documents may be a title deed record, a lease or usufruct agreement, a co-owners' consent letter or a resolution of an institution/governing body. If the Land is subject to shared ownership or joint ownership, the Customer shall be responsible for obtaining the necessary consents in accordance with the provisions of the Turkish Civil Code (\"TCivC\"). In joint ownership (e.g. undivided inheritance), the unanimity of all joint owners is, as a rule, required (TCivC Art. 702). In shared ownership, works constituting a change in the manner of use of the land require the majority or unanimity of the co-owners as required under TCivC Arts. 691–692."
+    },
+    {
+      "text": "4.2. Administrative permits and legal status of the Land: Determining the legal status of the Land and obtaining the permits, approvals and resolutions required for the Sowing shall be the sole responsibility of the Customer. In determining such status, the following characteristics shall in particular be assessed: agricultural land (within the scope of the Soil Conservation and Land Use Law No. 5403), forest, pasture, coastal area, protected site, and coverage by a zoning plan. The Customer acknowledges that:"
+    },
+    {
+      "text": "Sowing forest tree species on land registered in the title deed as a \"field\" or under any other agricultural classification may give rise to certain risks: being deemed a non-agricultural use of agricultural land under Law No. 5403, administrative fines, loss of agricultural subsidies and incentives, and effects on the tax or zoning status of the land."
+    },
+    {
+      "text": "The assessment of such risks and the obtaining of the necessary permits shall rest with the Customer."
+    },
+    {
+      "text": "Skytech does not provide legal advice on the legal status of the Land and makes no undertaking in this respect."
+    },
+    {
+      "text": "The Customer shall indemnify, defend and hold Skytech harmless from any administrative sanctions and third-party claims that may be directed against Skytech due to the lack of permits or use contrary to the status of the Land, and shall reimburse Skytech for any amounts Skytech is required to pay for such reasons upon Skytech's first written demand."
+    },
+    {
+      "text": "The Parties may agree in Annex-1 that Skytech shall provide only technical information and documentary support in the permit processes. Such support shall not transfer the responsibility for permits to Skytech."
+    },
+    {
+      "text": "4.3. The Customer permits Skytech's personnel and equipment to enter the Land and to operate drones over the Land for the purposes of preliminary assessment, Sowing and monitoring. This permission shall remain valid for the term of this Agreement and the monitoring period."
+    },
+    {
+      "text": "4.4. Flight and site safety representations: The Customer shall notify Skytech in writing, prior to the preliminary assessment, of the following matters which it knows or could ascertain with reasonable care:"
+    },
+    {
+      "text": "high-voltage lines, pylons, telecommunication towers and wind turbines on or near the Land;"
+    },
+    {
+      "text": "underground or above-ground pipelines and other infrastructure facilities;"
+    },
+    {
+      "text": "beehives, animals, barns, greenhouses, cultivated areas and dwellings on the Land or on neighbouring parcels;"
+    },
+    {
+      "text": "persons working or present on the Land, and hunting and shooting areas;"
+    },
+    {
+      "text": "known boundary disputes concerning the Land or rights of third parties over the Land."
+    },
+    {
+      "text": "The Customer shall take the reasonable measures notified by Skytech to ensure that no persons or animals are present on or near the Land on the Sowing Date."
+    },
+    {
+      "text": "4.5. Neighbouring parcels: The Parties acknowledge that, in Drone Sowing, it is technically impossible to entirely prevent a small quantity of seed from falling outside the boundaries of the Land due to wind and terrain conditions. Skytech shall exercise the necessary care to mitigate this risk by leaving a boundary buffer in the application plan and by flying in suitable weather conditions. The Customer shall take care to inform the owners of neighbouring parcels of the operation in advance. As between the Parties, liability for claims arising from seeds falling onto neighbouring parcels due to wind or terrain conditions, notwithstanding Skytech's compliance with the application plan and due technical care, shall rest with the Customer unless Skytech is at fault. This provision shall not affect the statutory rights of the owners of neighbouring parcels."
+    },
+    {
+      "text": "4.6. The Customer shall be liable for administrative fines, third-party claims and damages that Skytech may incur as a result of the Customer's representations being untrue or incomplete."
+    },
+    {
+      "text": "ARTICLE 5 – SCOPE AND STAGES OF THE SERVICE",
+      "heading": true
+    },
+    {
+      "text": "5.1. Preliminary assessment: Skytech shall examine the Land on site and/or by remote sensing. It shall determine the suitable species and method according to the soil, slope, aspect, climate and existing vegetation cover."
+    },
+    {
+      "text": "5.2. Planning: Skytech shall submit the application plan (Annex-1) to the Customer. The plan shall include: species selection, seed type (seaweed-extract coated seed / seed ball), seed quantity per hectare, boundary buffers and the release schedule."
+    },
+    {
+      "text": "5.3. Sowing: The Sowing shall be carried out within the Sowing Season, on a date on which the weather and Land conditions are suitable. The date shall be notified to the Customer at least [7] days in advance."
+    },
+    {
+      "text": "5.4. Monitoring and reporting: During the Monitoring Period following the Sowing (April – September), Skytech shall capture drone imagery of the Land [once / ________ times] and submit an application and monitoring report to the Customer. Any additional monitoring service shall be charged separately."
+    },
+    {
+      "text": "5.5. The species selection and application method shall be determined by Skytech on the basis of good forestry practice and ecological suitability. Invasive species or species unsuitable for the region shall not be used."
+    },
+    {
+      "text": "5.6. Skytech may use subcontractors in the performance of the Service. Skytech shall be liable to the Customer for the acts of its subcontractors as if they were its own acts."
+    },
+    {
+      "text": "ARTICLE 6 – FEE, INVOICING AND PAYMENT",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Service fee (excluding VAT)",
+          "TRY [________] ([TRY ________ per hectare] / [lump sum])"
+        ],
+        [
+          "VAT (20%)",
+          "TRY [________]"
+        ],
+        [
+          "Preliminary assessment fee",
+          "[Included in the fee / TRY ________] (A preliminary assessment fee payable even if no agreement is concluded may only be agreed by a separately executed Preliminary Assessment Request Form.)"
+        ],
+        [
+          "Payment plan",
+          "[________]% upon execution, [________]% upon completion of the Sowing"
+        ],
+        [
+          "Bank / IBAN",
+          "[________]"
+        ]
+      ]
+    },
+    {
+      "text": "6.1. Skytech shall issue the invoice for each payment in electronic form within the period prescribed by tax legislation."
+    },
+    {
+      "text": "6.2. If payment is not made when due, Skytech may, by written notice to the Customer, postpone the Sowing until payment is made. Missing the season for this reason shall not constitute default by Skytech. Overdue amounts shall bear interest at the advance rate under Article 2/2 of Law No. 3095 (or, where the relevant conditions are met, default interest determined under Article 1530 of the Turkish Commercial Code No. 6102) if the Customer is a merchant, and statutory default interest in all other cases."
+    },
+    {
+      "text": "6.3. Stamp duty arising from this Agreement shall be borne [equally by the Parties / by the Customer]."
+    },
+    {
+      "text": "ARTICLE 7 – NO GUARANTEE OF RESULTS",
+      "heading": true
+    },
+    {
+      "text": "The Customer acknowledges that the germination and development of seeds depend on climate, precipitation, soil, wildlife, grazing and other natural factors. Skytech does not guarantee any particular rate of germination, survival or afforestation. Skytech's obligation is to perform the Service with due care in accordance with good forestry practice and the application plan."
+    },
+    {
+      "text": "ARTICLE 8 – PROTECTION OF THE LAND",
+      "heading": true
+    },
+    {
+      "text": "8.1. Following the Sowing, the protection of the sown area shall be the responsibility of the Customer. In this context, activities such as grazing, ploughing, burning, construction and use of chemicals should be avoided. Skytech shall communicate its protection recommendations in the application report."
+    },
+    {
+      "text": "8.2. If the Customer intends to make any change on the Land during the monitoring period that would adversely affect the Sowing, it shall notify Skytech in advance."
+    },
+    {
+      "text": "ARTICLE 9 – OBLIGATIONS AND LIABILITY OF SKYTECH",
+      "heading": true
+    },
+    {
+      "text": "9.1. Skytech shall conduct flights in compliance with the unmanned aerial vehicle legislation of the Directorate General of Civil Aviation, with licensed pilots and upon obtaining the necessary flight permits. Skytech shall maintain, valid throughout the term of this Agreement, the third-party liability insurance that is compulsory under the applicable legislation. Upon the Customer's request, Skytech shall provide a copy of the insurance policy."
+    },
+    {
+      "text": "9.2. Skytech shall be liable in accordance with the general provisions for damage caused through its fault, in the course of performing the Service, to the Land, to property on the Land or on neighbouring parcels, or to persons. Pursuant to Article 115 of the Turkish Code of Obligations No. 6098 (\"TCO\"), Skytech's liability, including for slight negligence, in flight activities constituting a specialised service subject to licensing cannot be limited or excluded in advance. If the Customer is a consumer, the provisions of Law No. 6502 on unfair terms shall be reserved. The mandatory provisions of the Turkish Civil Aviation Law No. 2920 on the liability of the operator of a civil aircraft towards third parties shall be reserved."
+    },
+    {
+      "text": "9.3. Neither Party shall be liable to the other for indirect damages and loss of profit. This provision shall not apply in the following cases:"
+    },
+    {
+      "text": "wilful misconduct and gross negligence;"
+    },
+    {
+      "text": "liability for slight negligence that cannot be limited under TCO Art. 115/3;"
+    },
+    {
+      "text": "damage to the life or health of persons."
+    },
+    {
+      "text": "9.4. Upon the Customer's request and payment of the related fee, Skytech may issue [________] participation certificates in the name of the Customer. The certificate evidences that Drone Sowing has been carried out on the specified area. The certificate is issued solely in electronic form. It is not a carbon credit, carbon offset or carbon neutrality certificate, or a donation receipt."
+    },
+    {
+      "text": "9.5. The Customer shall not make any untrue, exaggerated or misleading environmental claims in its public communications concerning the Service. Examples of such claims are: \"we planted X trees\", \"we have become carbon neutral\", \"we have offset our emissions\". The Customer shall be liable for the consequences of any breach of this obligation."
+    },
+    {
+      "text": "ARTICLE 10 – USE OF IMAGERY AND DATA",
+      "heading": true
+    },
+    {
+      "text": "10.1. Drone imagery, orthophotos and flight data obtained by Skytech over the Land belong to Skytech. The Customer may freely use the reports and imagery delivered to it for its own purposes."
+    },
+    {
+      "text": "10.2. Skytech may use imagery of the Land and project information for reference and promotional purposes. In such use, the identity of the Customer shall not be disclosed, nor shall block/parcel information be provided. Use of the Customer's name or trade name shall be subject to written consent."
+    },
+    {
+      "text": "10.3. Persons, vehicle licence plates and similar personal data incidentally appearing in the imagery shall be blurred before the imagery is published."
+    },
+    {
+      "text": "ARTICLE 11 – TERM",
+      "heading": true
+    },
+    {
+      "text": "This Agreement shall enter into force on the date of execution. It shall expire upon delivery of the monitoring report or, if an additional monitoring service has been agreed, upon delivery of the final monitoring report."
+    },
+    {
+      "text": "ARTICLE 12 – FORCE MAJEURE AND POSTPONEMENT",
+      "heading": true
+    },
+    {
+      "text": "12.1. Certain events shall constitute force majeure: extraordinary weather conditions, forest fires, disasters, flight bans, decisions of competent authorities and similar events beyond the control of the Parties. If the Sowing cannot be carried out in the relevant season due to force majeure, it shall be postponed to the following season. Instead of postponement, the Customer may request a refund of the fee relating to the unperformed service. In such case, the refund shall be made within [30] days of the request."
+    },
+    {
+      "text": "12.2. If force majeure prevents performance of the Service for more than [12] months, either Party may terminate this Agreement. In such case, the fee relating to the unperformed portion shall be refunded within [30] days, after set-off of the preliminary assessment fee and the cost of work actually performed."
+    },
+    {
+      "text": "ARTICLE 13 – TERMINATION",
+      "heading": true
+    },
+    {
+      "text": "13.1. Termination by the Customer: The Customer may terminate this Agreement by written notice before the Sowing Date. In such case, the remaining amount shall be refunded within [30] days of the notice of termination, after set-off of the following from the fee:"
+    },
+    {
+      "text": "the preliminary assessment fee;"
+    },
+    {
+      "text": "the cost of work actually performed up to that date;"
+    },
+    {
+      "text": "the documented cost of seeds procured or prepared specifically for the Customer."
+    },
+    {
+      "text": "In the case of termination less than [15] days before the scheduled Sowing date, operational preparation costs shall also be set off in addition to the foregoing. No refund shall be made in the case of termination after the Sowing has taken place. If the Customer is a consumer, the statutory right of withdrawal shall be reserved."
+    },
+    {
+      "text": "13.2. Termination by Skytech: Skytech may terminate this Agreement in the following cases: the Customer's representations under Article 4 proving to be untrue, failure to obtain the necessary permits, or failure to secure access to the Land for reasons attributable to the Customer. In such case, the work performed and documented expenses incurred up to that date shall be set off against the fee."
+    },
+    {
+      "text": "13.3. If either Party breaches a material obligation and fails to remedy such breach within [15] days despite written notice, the other Party may terminate this Agreement."
+    },
+    {
+      "text": "ARTICLE 14 – CONFIDENTIALITY",
+      "heading": true
+    },
+    {
+      "text": "Subject to Article 10.2, each Party shall keep confidential the commercial and technical information of the other Party obtained during the negotiation and performance of this Agreement. Such information includes prices, the application plan, flight data and the Customer's land and personal information. The Parties shall not use such information for any purpose other than the performance of this Agreement, save where disclosure is required by law. This obligation shall survive for [3] years following the expiry or termination of this Agreement."
+    },
+    {
+      "text": "ARTICLE 15 – PERSONAL DATA",
+      "heading": true
+    },
+    {
+      "text": "Personal data shall be processed in accordance with Skytech's Privacy Notice available at skytechgreen.com/kvkk. Such data are the data of the Customer, the co-owners and the persons appearing in the land registry records. The data are processed for the purposes of the conclusion and performance of this Agreement and the fulfilment of legal obligations. The privacy notice for co-owners and right holders is set out in Annex-2."
+    },
+    {
+      "text": "ARTICLE 16 – ASSIGNMENT",
+      "heading": true
+    },
+    {
+      "text": "Neither Party may assign its rights and obligations under this Agreement without the prior written consent of the other Party. This provision shall not affect Skytech's right to use subcontractors under Article 5.6. In the event of a transfer of the Land during the term of this Agreement, the Customer shall inform the new owner of this Agreement and shall endeavour to secure Skytech's access to the Land for monitoring activities. If the new owner does not permit entry onto the Land for monitoring purposes, Skytech's remaining monitoring obligation shall terminate and no refund of the service fee shall be made on that ground; however, the unperformed portion of any fee separately paid for additional monitoring services shall be refunded."
+    },
+    {
+      "text": "ARTICLE 17 – NOTICES AND EVIDENCE",
+      "heading": true
+    },
+    {
+      "text": "17.1. The Parties accept their addresses specified in Article 1 as their addresses for service. Unless a change of address is notified in writing, notices served to the former address shall be deemed valid. Operational notices may be given by e-mail. Notices of termination and default shall be served via notary public, registered mail with return receipt or KEP."
+    },
+    {
+      "text": "17.2. The Parties agree that, in disputes arising from this Agreement, certain records shall constitute evidence pursuant to Article 193 of the Code of Civil Procedure No. 6100: the records of the Parties, e-mail correspondence and Skytech's flight logs, GPS data and image records. Such records constitute evidence subject to proof to the contrary and shall not preclude the use of other evidence."
+    },
+    {
+      "text": "ARTICLE 18 – MISCELLANEOUS",
+      "heading": true
+    },
+    {
+      "text": "18.1. Any amendment to this Agreement shall be valid only if agreed in writing by the Parties."
+    },
+    {
+      "text": "18.2. The invalidity of any provision of this Agreement shall not affect the validity of the remaining provisions. The invalid provision shall be replaced by the valid provision that comes closest to the intention of the Parties."
+    },
+    {
+      "text": "18.3. This Agreement, including its Annexes, has been drawn up in Turkish and English. In the event of any discrepancy or conflict of interpretation between the two versions, the Turkish text shall prevail."
+    },
+    {
+      "text": "ARTICLE 19 – GOVERNING LAW AND JURISDICTION",
+      "heading": true
+    },
+    {
+      "text": "19.1. This Agreement shall be governed by the laws of the Republic of Türkiye."
+    },
+    {
+      "text": "19.2. If the Customer is a consumer, the Consumer Arbitration Committees and Consumer Courts shall have jurisdiction over disputes pursuant to Law No. 6502. If the Customer is a merchant or a public legal entity, the Courts and Enforcement Offices of Ankara (Central) shall have jurisdiction pursuant to Article 17 of the Code of Civil Procedure No. 6100, without prejudice to the provisions on mandatory mediation as a precondition to filing a lawsuit. In all other cases, the competent court shall be determined in accordance with the general provisions."
+    },
+    {
+      "text": "19.3. This Agreement consists of 19 articles and 2 annexes. It has been executed by the Parties in electronic form by secure electronic signature on [________]. [If secure electronic signature cannot be used: has been executed with wet signatures in [2] counterparts.]"
+    },
+    {
+      "text": "Annexes:"
+    },
+    {
+      "text": "Annex-1: Application Plan and Land Map/Coordinates"
+    },
+    {
+      "text": "Annex-2: Ownership/Authority Documents and Co-owners' Consent Letter"
+    },
+    {
+      "rows": [
+        [
+          "SKYTECH SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET A.Ş. Name Surname / Title: [________] Signature / Company Stamp:",
+          "CUSTOMER [________] Signature:"
+        ]
+      ]
+    },
+    {
+      "text": "ANNEX-2 TEMPLATE: OWNER / CO-OWNER CONSENT LETTER",
+      "heading": true
+    },
+    {
+      "text": "Warning: If the immovable property is subject to shared ownership, the co-owners must reach the majority or unanimity required under TCivC Arts. 691–692 for works that change the manner of use. If the immovable property is subject to joint ownership (e.g. undivided inheritance), the signatures of all joint owners must be obtained (TCivC Art. 702). If the owner is a legal entity, a resolution of the authorised body and the signature circular must be attached. Each person giving the consent must be made aware of the privacy notice below."
+    },
+    {
+      "text": "As the [owner / co-owner / joint owner] of the immovable property registered as Block [________], Parcel [________], located in [Neighbourhood/Village], [District] District, [Province] Province, I hereby consent to:"
+    },
+    {
+      "text": "the engagement by [Customer Name Surname / Trade Name] of SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET A.Ş. to carry out drone seed sowing services on the said immovable property;"
+    },
+    {
+      "text": "the entry of the Company's personnel and equipment onto the immovable property for this purpose;"
+    },
+    {
+      "text": "the operation of drone flights over the immovable property."
+    },
+    {
+      "rows": [
+        [
+          "Name Surname / Trade Name",
+          "Turkish ID No / Tax ID No",
+          "Type of ownership and share ratio",
+          "Date",
+          "Signature"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "text": "Privacy notice concerning personal data: Your name-surname, Turkish ID number, share information and signature contained in this consent letter are processed by the data controller, SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET A.Ş. The data are processed for the purposes of documenting that the seed sowing service is carried out on the immovable property with the permission of the authorised persons and protecting rights in the event of potential disputes. The legal bases are Article 5/2-(c) (conclusion and performance of a contract) and Article 5/2-(e) (establishment, exercise or protection of a right) of the KVKK. The data are transferred to competent public authorities and legal advisers only in the event of legal obligations or disputes. The data are retained for 10 years from the termination of the agreement. To exercise your rights under Article 11 of the KVKK, you may apply to info@skytechgreen.com or to the Company's address. Detailed information is available at skytechgreen.com/kvkk."
+    }
+  ]
+}

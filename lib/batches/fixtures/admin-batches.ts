@@ -13,7 +13,7 @@ const summary: BatchSummary = {
   landId: SITE_A,
   landName: "Antalya Proje Uygulama Sahası",
   seasonLabel: "2026-2027",
-  title: "Kasım bırakması",
+  title: "Kasım ekimi",
   plannedOn: "2026-11-15",
   releasedOn: null,
   videoUrl: null,

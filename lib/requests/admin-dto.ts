@@ -6,10 +6,11 @@
  * `hasAccount` bayrağına çevrilir). `handled_by` atama değildir:
  * "son işlem yapan" (`lastHandled`) olarak döner.
  */
+import {followUpSchema,type FollowUp} from "./notices";
 import type { RecordScope } from "@/lib/admin/record-scope";
 import { invoiceRowsOf } from "./invoice-rows";
 
-export type RequestType = "seed_purchase" | "land_application" | "open_land_seeding";
+export type RequestType = "withdrawal_notice" | "monitoring_quote" | "monitoring_cancel" | "seed_purchase" | "land_application" | "open_land_seeding";
 export type RequestStatus = "new" | "contacted" | "quoted" | "converted" | "closed" | "spam";
 export type RequestGroup = "request" | "contact";
 
@@ -48,6 +49,8 @@ export interface RequestItem {
   totalSeeds: number | null;
   seedItems: { slug: string; name: string; quantity: number }[];
   details: RequestDetails;
+  followUp?: FollowUp;
+  retentionDue?: string | null;
   adminNote: string | null;
   /** Son işlem yapan — atama DEĞİL (29 §2). */
   lastHandled: { adminId: string | null; at: string | null };
@@ -80,7 +83,7 @@ export const REQUEST_BASE_COLUMNS = [
   "detail_area_value:details->>areaValue", "detail_area_unit:details->>areaUnit",
   "detail_conditions:details->conditions", "detail_ownership:details->>ownership",
   "detail_timing:details->>timing", "detail_quantity:details->>quantity",
-  "admin_note", "handled_by", "handled_at", "created_at", "updated_at",
+  "follow_up", "retention_due_at", "admin_note", "handled_by", "handled_at", "created_at", "updated_at",
 ];
 
 /** İletişim grubu kolonları: yalnız grup kapsamındaki kayıtlar için ayrı sorguyla. */
@@ -152,6 +155,8 @@ export function requestItemOf(row: Row, site: SiteLabel | null, canUpdate: boole
       return { slug: textOr(r.slug), name: textOr(r.name), quantity: num(r.quantity) ?? 0 };
     }),
     details: detailsOf(row),
+    ...(row.type==="monitoring_quote" ? {followUp:followUpSchema.safeParse(row.follow_up).data}:{}),
+    ...(row.retention_due_at?{retentionDue:text(row.retention_due_at)}:{}),
     adminNote: text(row.admin_note),
     lastHandled: { adminId: text(row.handled_by), at: text(row.handled_at) },
     canUpdate,

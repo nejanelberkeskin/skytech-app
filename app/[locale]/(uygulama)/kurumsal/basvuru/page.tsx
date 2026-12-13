@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AgreementCheck, type Agreement } from "@/components/auth/AgreementCheck";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
@@ -29,6 +30,8 @@ export default function CorporateApplication() {
   const t = useTranslations("corporatePages.apply");
   const tc = useTranslations("corporatePages");
   const [form, setForm] = useState<Fields>(EMPTY);
+  const [agreements, setAgreements] = useState({ terms: false, membership: false });
+  const [soleTrader, setSoleTrader] = useState(false);
   const [authority, setAuthority] = useState(false);
   const [website, setWebsite] = useState("");
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
@@ -68,6 +71,9 @@ export default function CorporateApplication() {
       if (form.password.length < PASSWORD_MIN) local.password = "passwordShort";
       else if (form.password !== form.passwordConfirm) local.passwordConfirm = "passwordMismatch";
     }
+    for (const [key, checked] of Object.entries(agreements)) {
+      if (!checked) local[key] = "agreementRequired";
+    }
     if (!authority) local.authority = "authorityRequired";
     if (Object.keys(local).length) {
       setErrors(local);
@@ -80,14 +86,15 @@ export default function CorporateApplication() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           companyTitle: form.companyTitle,
-          taxId: form.taxId,
+          taxId: form.taxId, soleTrader,
           taxOffice: form.taxOffice,
           address: form.address,
           authorizedPerson: form.authorizedPerson,
           email: form.email,
           phone: form.phone,
           ...(signedInEmail ? {} : { password: form.password }),
-          authority: true,
+          authority,
+          ...agreements,
           website,
         }),
       });
@@ -177,6 +184,7 @@ export default function CorporateApplication() {
                 {signedInEmail && <p className="text-sm text-slate-500">{t("signedIn", { email: signedInEmail })}</p>}
                 {field("companyTitle", { autoComplete: "organization" })}
                 <div className="grid gap-5 sm:grid-cols-2">
+                  <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={soleTrader} onChange={e=>{ setSoleTrader(e.target.checked); set("taxId",""); }} />{t("soleTrader")}</label>
                   {field("taxId", { inputMode: "numeric" })}
                   {field("taxOffice")}
                 </div>
@@ -200,9 +208,13 @@ export default function CorporateApplication() {
                   <span>{t("authority")}</span>
                 </label>
                 {errText("authority") && <p className="-mt-3 text-xs text-rose-700">{errText("authority")}</p>}
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  {t.rich("privacy", { kvkk: (c) => <Link href="/kvkk" target="_blank" className="text-emerald-700 underline">{c}</Link> })}
-                </p>
+                <p className="text-sm leading-relaxed">{t.rich("privacy", { kvkk: text => <Link href="/kvkk" target="_blank" className="font-semibold underline">{text}</Link> })}</p>
+                {(Object.keys(agreements) as Agreement[]).map((kind) =>
+                  <AgreementCheck key={kind} kind={kind} checked={agreements[kind]} error={errText(kind)} onChange={(value) => {
+                    setAgreements((v) => ({ ...v, [kind]: value }));
+                    setErrors((v) => ({ ...v, [kind]: "" }));
+                  }} />
+                )}
                 {formError && <div role="alert" className="bg-rose-500/10 border border-rose-500/20 text-rose-700 text-sm px-4 py-3 rounded-lg">{formError}</div>}
                 <button type="submit" disabled={sending} className="w-full py-3.5 bg-[#1B6B3A] hover:bg-[#165c31] rounded-lg text-white font-medium transition-all disabled:opacity-50">
                   {sending ? t("sending") : t("submit")}

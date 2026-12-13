@@ -206,7 +206,7 @@ export async function POST(request: NextRequest, { params }: Ctx) {
     const warnings = await auditLog(db, { admin: guard.admin, action: "UPDATE", entity: "release_batch", entityId: id, details: { action: "publish_video", ...published }, ip });
     if (!published.ok) {
       if (published.error === "invalid_url") return fail(400, "invalid_url", "Video: YouTube bağlantısı olmalı.");
-      if (published.error === "invalid_state") return fail(409, "invalid_state", "Video yalnız bırakılmış partiye eklenir.");
+      if (published.error === "invalid_state") return fail(409, "invalid_state", "Video yalnız ekilmiş partiye eklenir.");
       return published.error === "not_found" ? fail(404, "not_found", "Parti bulunamadı.") : unavailable();
     }
     // İlk yayımda müşterilere bildirim gider (kalanını zamanlanmış iş tamamlar).

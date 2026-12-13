@@ -202,6 +202,7 @@ test('27 §3: belge — eksik iletişim ve vergi izinlerinin ikisi de listelenir
 });
 
 // ── Talep uçları (29) ─────────────────────────────────────────────────────────
+const notices = await import('../../lib/requests/notices.ts');
 const schema = await import('../../lib/requests/schema.ts');
 const scopeMod = load('lib/admin/record-scope.ts', { '@/lib/admin/permissions': permissionKeys });
 function requestRoute(db, who, { role = 'NONE' } = {}) {
@@ -219,7 +220,7 @@ function requestRoute(db, who, { role = 'NONE' } = {}) {
       sanitizeRequestSearch: (q) => q,
       updateRequest: async () => { calls.push('güncelleme'); return { ok: false, error: 'unavailable' }; },
     },
-    '@/lib/requests/schema': schema,
+    '@/lib/requests/schema': schema, '@/lib/requests/notices':notices,
   });
   const url = 'https://skytechgreen.com/api/admin/requests';
   return { calls, list: () => route.GET(request({ url })), patch: (body) => route.PATCH(request({ url, body })) };

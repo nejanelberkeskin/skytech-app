@@ -7,7 +7,7 @@ import type { LegalBlock } from "@/lib/legal/types";
  */
 export default function LegalBlocks({ blocks }: { blocks: LegalBlock[] }) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 [overflow-wrap:anywhere]">
       {blocks.map((block, i) => {
         switch (block.type) {
           case "heading":
@@ -48,7 +48,7 @@ export default function LegalBlocks({ blocks }: { blocks: LegalBlock[] }) {
           case "table":
             return (
               <div key={i} className="overflow-hidden rounded-lg border border-[#14261a]/12">
-                <table className="w-full text-base">
+                <table className="w-full table-fixed text-base">
                   <tbody>
                     {block.rows.map(([label, value], j) => (
                       <tr key={j} className="border-b border-[#14261a]/10 last:border-0 align-top">
@@ -67,7 +67,7 @@ export default function LegalBlocks({ blocks }: { blocks: LegalBlock[] }) {
               <div key={i} className="space-y-5 pt-2">
                 {block.labels.map((label, j) => (
                   <p key={j} className="flex items-end gap-3 text-base text-[#3d5a3d]">
-                    <span className="whitespace-nowrap">{label}:</span>
+                    <span className="max-w-[80%]">{label}:</span>
                     <span className="flex-1 border-b border-[#6b8f6b]/60 h-5" aria-hidden="true" />
                   </p>
                 ))}

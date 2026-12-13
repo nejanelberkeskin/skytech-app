@@ -21,7 +21,7 @@ import { CERTIFICATE_NAME } from "@/lib/certificates/types";
  * kaldırıldı: yeni kayıt kabul edilmez, yalnız eski kayıtlar okunabilsin diye
  * listede durur. Yeni talep alınan türler: `ACTIVE_REQUEST_TYPES`.
  */
-export const REQUEST_TYPES = ["seed_purchase", "land_application", "open_land_seeding"] as const;
+export const REQUEST_TYPES = ["withdrawal_notice", "monitoring_quote", "monitoring_cancel", "seed_purchase", "land_application", "open_land_seeding"] as const;
 export const ACTIVE_REQUEST_TYPES = ["open_land_seeding", "land_application"] as const;
 export const REQUEST_STATUSES = ["new", "contacted", "quoted", "converted", "closed", "spam"] as const;
 export const LOCALES = ["tr", "en", "ru"] as const;

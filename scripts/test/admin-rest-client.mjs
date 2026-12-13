@@ -55,7 +55,7 @@ export function adminClient(db, { failTables = [], failWhen = null, log = [], wr
     }).join(', ');
     const where = () => (st.where.length ? ` WHERE ${st.where.join(' AND ')}` : '');
     const cmp = (c, op, v) => {
-      st.where.push(typeof v === 'string' && ISO_TS.test(v) ? `${col(c)} ${op} ${P(v)}::timestamptz` : `${col(c)}::text ${op} ${P(String(v))}::text`);
+      st.where.push(c === 'area_hectares' ? `${col(c)} ${op} ${P(v)}::numeric` : typeof v === 'string' && ISO_TS.test(v) ? `${col(c)} ${op} ${P(v)}::timestamptz` : `${col(c)}::text ${op} ${P(String(v))}::text`);
       return q;
     };
     const run = async () => {

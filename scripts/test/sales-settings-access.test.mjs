@@ -23,6 +23,7 @@ const scopeMod = load('lib/admin/record-scope.ts', { '@/lib/admin/permissions': 
 
 async function salesDb() {
   const db = await createDb();
+  await db.exec("UPDATE sales_settings SET seed_ball_unit_price_kurus=unit_price_kurus");
   const sql = await readFile(new URL('../../supabase/migrations/014_service_requests.sql', import.meta.url), 'utf8');
   await db.exec(sql.slice(sql.indexOf('CREATE TABLE IF NOT EXISTS public.email_logs'), sql.indexOf('-- ── 3.')));
   return db;
@@ -144,7 +145,7 @@ test('32: durdurma yetkisi — yalnız durdurur; fiyatı ya da yeniden açmayı 
     const p = api(db, USERS.scoped);
     const v = await version(db);
     const values = await current(db);
-    const mixed = await p.put({ settings: { ...values, ordersPaused: true, unitPriceKurus: 1200 }, expectedUpdatedAt: v });
+    const mixed = await p.put({ settings: { ...values, ordersPaused: true, unitPriceKurus: 1200, seedBallUnitPriceKurus: 1200 }, expectedUpdatedAt: v });
     assert.equal(mixed.status, 403);
     assert.deepEqual(mixed.body.error.details, { reason: 'missing_permission', permissions: ['sales.pricing.manage'] });
     assert.deepEqual(p.writes, []); assert.deepEqual(p.audits, []); assert.deepEqual(p.revalidated, []);
@@ -194,10 +195,10 @@ test('32: MFA — yeniden açma ve fiyat taze aal2 ister; acil durdurma istemez'
 
       const values = await current(db);
       const priceAal1 = api(db, USERS.noter);
-      const denied = await priceAal1.put({ settings: { ...values, unitPriceKurus: 1100 }, expectedUpdatedAt: await version(db) });
+      const denied = await priceAal1.put({ settings: { ...values, unitPriceKurus: 1100, seedBallUnitPriceKurus: 1100 }, expectedUpdatedAt: await version(db) });
       assert.equal(denied.body.error.code, 'mfa_required');
       assert.deepEqual(priceAal1.writes, []);
-      const price = await api(db, USERS.noter, { assurance: aal2(1) }).put({ settings: { ...values, unitPriceKurus: 1100 }, expectedUpdatedAt: await version(db) });
+      const price = await api(db, USERS.noter, { assurance: aal2(1) }).put({ settings: { ...values, unitPriceKurus: 1100, seedBallUnitPriceKurus: 1100 }, expectedUpdatedAt: await version(db) });
       assert.equal(price.status, 200, JSON.stringify(price.body));
       assert.equal(price.body.data.quoteChanged, true);
       assert.equal(price.body.data.settings.values.unitPriceKurus, 1100);

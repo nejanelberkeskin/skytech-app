@@ -191,6 +191,7 @@ function loadMiddleware(intlCalls) {
     'next/server': server,
     'next-intl/middleware': { __esModule: true, default: () => (req) => { intlCalls.push(req.nextUrl.pathname); return server.NextResponse.next(); } },
     '@/i18n/routing': { routing: {} },
+    '@/lib/legal/account-version': loadSource('lib/legal/account-version.ts'),
     '@/lib/seo-policy': loadSource('lib/seo-policy.ts'),
     '@/lib/supabase/middleware': { updateSession: async () => ({ user: null, response: server.NextResponse.next() }) },
     '@/lib/site-config': SiteConfig,

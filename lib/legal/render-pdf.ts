@@ -189,7 +189,7 @@ export function renderLegalPdf(document: LegalDocument, options: PdfOptions = {}
 
   if (options.sha256) {
     y += 6;
-    flow(`Belge özeti (SHA-256): ${options.sha256}`, PAGE.left, CONTENT_WIDTH, SIZE.footer, "normal", COLOR.muted);
+    flow(`${document.language === "en" ? "Document hash" : "Belge özeti"} (SHA-256): ${options.sha256}`, PAGE.left, CONTENT_WIDTH, SIZE.footer, "normal", COLOR.muted);
   }
 
   // Alt bilgi: belge adı + sayfa numarası
@@ -201,7 +201,7 @@ export function renderLegalPdf(document: LegalDocument, options: PdfOptions = {}
     doc.setDrawColor(COLOR.rule);
     doc.line(PAGE.left, footerY - 8, PAGE.left + CONTENT_WIDTH, footerY - 8);
     doc.text(`${COMPANY.brand} · ${document.title}`, PAGE.left, footerY, { baseline: "top" });
-    const label = `Sayfa ${i} / ${pages}`;
+    const label = `${document.language === "en" ? "Page" : "Sayfa"} ${i} / ${pages}`;
     doc.text(label, PAGE.left + CONTENT_WIDTH - doc.getTextWidth(label), footerY, { baseline: "top" });
   }
 

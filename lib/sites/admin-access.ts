@@ -70,6 +70,7 @@ export function requiredSitePermissions(before: Row, changes: SiteChanges): Perm
     if (column === "is_public" || column === "product_type" || column === "certificate_month" || column === "monitoring_month" ||
         column === "permit_status" || column === "permit_verified_by" || column === "permit_verified_at") need.add("sites.publish");
     else if (column === "capacity_seeds") need.add("sites.capacity.manage");
+    else if (column === "area_hectares") { need.add("sites.edit"); need.add("sites.capacity.manage"); }
     else if (column === "status") {
       // Durum geçişi mevcut yayın durumuyla değerlendirilir; `is_public` de değişiyorsa o ayrıca publish ister.
       const was = siteVisibility(before.is_public, before.status);

@@ -1,0 +1,1 @@
+export const ACCOUNT_TERMS_VERSION = "2026-12.2";

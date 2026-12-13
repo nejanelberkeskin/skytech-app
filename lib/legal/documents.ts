@@ -63,6 +63,7 @@ export function legalBuyerFrom(input: Pick<OrderPreviewPayload, "buyer" | "invoi
 
 export interface LegalContextInput {
   input: OrderPreviewPayload;
+  minQuantity?: number;
   site: SiteSnapshot;
   totals: { unitPriceKurus: number; totalKurus: number; vatRate: number; vatKurus: number };
   schedule: OrderSchedule;
@@ -74,11 +75,13 @@ export interface LegalContextInput {
 export function buildLegalContext(p: LegalContextInput): LegalContext {
   return {
     version: LEGAL_DOCUMENTS_VERSION,
+    language: p.input.locale === "en" ? "en" : "tr",
     orderNo: p.orderNo ?? null,
     orderDate: p.orderDate,
     buyer: legalBuyerFrom(p.input),
     site: legalSiteFrom(p.site),
     quantity: p.input.quantity,
+    minQuantity: p.minQuantity,
     unitPriceKurus: p.totals.unitPriceKurus,
     totalKurus: p.totals.totalKurus,
     vatRate: p.totals.vatRate,

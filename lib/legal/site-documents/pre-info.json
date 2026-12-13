@@ -1,0 +1,132 @@
+{
+  "title": "Ön Bilgilendirme Formu",
+  "blocks": [
+    {
+      "text": "Bu form, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, sözleşme kurulmadan ve ödeme yükümlülüğü doğmadan önce tüketiciyi bilgilendirmek amacıyla düzenlenmiştir. Siparişin onaylanması halinde Mesafeli Hizmet Sözleşmesi kurulur."
+    },
+    {
+      "text": "1. Hizmet Sağlayıcı Bilgileri",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Unvan",
+          "SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET ANONİM ŞİRKETİ (\"Skytech Green\")"
+        ],
+        [
+          "Adres",
+          "Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara"
+        ],
+        [
+          "MERSİS No",
+          "0772166121800001"
+        ],
+        [
+          "Vergi Dairesi / No",
+          "OSTİM V.D. / 7721661218"
+        ],
+        [
+          "Telefon",
+          "0850 308 2600 – +90 530 127 64 35 (hafta içi 09:00–18:00)"
+        ],
+        [
+          "E-posta / KEP",
+          "info@skytechgreen.com / skytechhavacilik@hs01.kep.tr"
+        ]
+      ]
+    },
+    {
+      "text": "2. Tüketici Bilgileri",
+      "heading": true
+    },
+    {
+      "slot": "buyer"
+    },
+    {
+      "text": "3. Hizmetin Temel Nitelikleri",
+      "heading": true
+    },
+    {
+      "text": "3.1. Hizmet: Seçilen miktarda Tohumun, sipariş sırasında seçilen ormanlaştırma veya gençleştirme sahasına Dron ile Ekim yöntemiyle ekilmesine sponsor olunması; buna ilişkin elektronik Sertifika ve izleme görüntülerinin teslimi."
+    },
+    {
+      "text": "3.2. Ekim ne demektir: Ekim, Orman Genel Müdürlüğünün teknik esaslarındaki anlamıyla, fidan dikiminden farklı olarak doğrudan tohum kullanılarak orman kurma veya gençleştirme yöntemidir. Özellikle toprağı sığ, taşlı veya karstik olan ve fidan dikimine elverişli olmayan arazilerde tercih edilir. Skytech Green bu yöntemi dron ile uygular: kaplamalı tohumlar veya tohum topları, GPS ile yönlendirilen uçuş rotalarından sahaya havadan bırakılır (serpme ekim). Toprak işlenmez, tohumlar toprağa gömülmez veya tek tek yerleştirilmez."
+    },
+    {
+      "text": "3.3. Sipariş özeti:"
+    },
+    {
+      "slot": "scope"
+    },
+    {
+      "text": "3.4. Önemli bilgiler: Tohumların çimlenmesi ve ağaca dönüşmesi doğa koşullarına bağlıdır ve garanti edilmez. Sertifika sembolik bir katılım belgesidir; karbon kredisi, karbon nötr belgesi veya bağış makbuzu değildir. Basılı sertifika veya kargo ile gönderilen ürün yoktur; tüm belgeler elektronik ortamda teslim edilir."
+    },
+    {
+      "text": "4. Fiyat ve Ödeme",
+      "heading": true
+    },
+    {
+      "slot": "pricing"
+    },
+    {
+      "text": "5. İfa Takvimi ve Teslim",
+      "heading": true
+    },
+    {
+      "text": "5.1. Ekim, cayma süresi (14 gün) dolmadan yapılmaz. Ekim, cayma süresinin bitiminden sonra {{season}} Ekim Sezonu içinde yapılır."
+    },
+    {
+      "text": "5.2. Sipariş onayı ve sözleşme nüshası sipariş sonrasında derhal; Sertifika Ekimden itibaren en geç 30 gün içinde; izleme görüntüleri Ekimi izleyen Nisan–Eylül aylarında e-posta ile veya hesabınız üzerinden gönderilir."
+    },
+    {
+      "text": "5.3. Dönemlik Takip seçildiyse, Ekim Tarihinden itibaren 3 yıl boyunca her yıl ilkbahar (Mart–Mayıs) ve sonbahar (Eylül–Kasım) aylarında olmak üzere toplam 6 takip yapılır. Her takipten itibaren en geç 30 gün içinde rapor e-posta ile gönderilir. Canlı yayın veya eş zamanlı takip sunulmaz. Dönemlik Takibi dilediğiniz zaman e-posta ile bildirerek sona erdirebilirsiniz; bu durumda henüz yapılmamış takiplere ilişkin bedel, toplam takip sayısı (6) esas alınarak oransal olarak 14 gün içinde iade edilir. Saha protokolünün sona ermesi veya sahada yangın gibi nedenlerle takibin sürdürülememesi halinde de yapılamayan takiplerin bedeli aynı şekilde 14 gün içinde iade edilir."
+    },
+    {
+      "text": "5.4. Ekimin sezon içinde yapılamayacağının anlaşılması halinde Skytech Green bunu öğrendiği tarihten itibaren 3 gün içinde size e-posta ile bildirir. Bildirimden itibaren en geç 14 gün içinde ödediğiniz bedelin tamamı iade edilir. İade yerine sezon ertelemesi veya başka bir saha ancak sizin açık kabulünüzle uygulanır."
+    },
+    {
+      "text": "6. Cayma Hakkı",
+      "heading": true
+    },
+    {
+      "text": "6.1. Sözleşmenin kurulduğu günden itibaren 14 gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayabilirsiniz."
+    },
+    {
+      "text": "6.2. Cayma bildirimini skytechgreen.com/cayma formu, info@skytechgreen.com adresine e-posta, skytechhavacilik@hs01.kep.tr KEP adresi veya Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara adresine yazılı bildirimle yapabilirsiniz. Sözleşme ekindeki Cayma Formunu da kullanabilirsiniz."
+    },
+    {
+      "text": "6.3. Cayma bildiriminiz bize ulaştıktan sonra en geç 14 gün içinde ödediğiniz tutarın tamamı, ödemede kullandığınız ödeme aracına iade edilir. İade için sizden herhangi bir masraf alınmaz."
+    },
+    {
+      "text": "6.4. Ekim cayma süresi dolmadan başlatılmadığından, cayma hakkınızın kullanılamadığı veya kaybedildiği bir durum bulunmamaktadır."
+    },
+    {
+      "text": "7. Şikâyet ve Uyuşmazlık Çözümü",
+      "heading": true
+    },
+    {
+      "text": "7.1. Şikâyetlerinizi 1. bölümdeki iletişim kanallarından iletebilirsiniz."
+    },
+    {
+      "text": "7.2. Uyuşmazlıklarda, Ticaret Bakanlığınca her yıl ilan edilen parasal sınırlar dahilinde yerleşim yerinizdeki veya işlemin yapıldığı yerdeki Tüketici Hakem Heyetlerine başvurabilirsiniz. Bu sınırları aşan uyuşmazlıklarda, dava şartı arabuluculuk hükümleri saklı kalmak üzere Tüketici Mahkemeleri yetkilidir."
+    },
+    {
+      "text": "8. Kişisel Veriler",
+      "heading": true
+    },
+    {
+      "text": "Kişisel verileriniz skytechgreen.com/kvkk adresindeki KVKK Aydınlatma Metni çerçevesinde işlenir."
+    },
+    {
+      "text": "9. Teyit",
+      "heading": true
+    },
+    {
+      "text": "Tüketici, bu Ön Bilgilendirme Formunu ödeme yükümlülüğü altına girmeden önce okuduğunu ve elektronik ortamda teyit ettiğini kabul eder. Bu formun bir nüshası sipariş sonrasında tüketicinin e-posta adresine gönderilir. Bu form Türkçe ve İngilizce olarak düzenlenebilir; iki metin arasında çelişki halinde Türkçe metin esas alınır."
+    },
+    {
+      "slot": "confirmation"
+    }
+  ]
+}

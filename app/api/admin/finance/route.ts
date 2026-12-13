@@ -66,7 +66,7 @@ export async function GET(request: NextRequest) {
         customer: o.buyer_email,
         seeds: o.quantity,
         amount: Number(o.total_kurus) / 100,
-        type: "Bırakma hizmeti",
+        type: "Ekim hizmeti",
         status: o.status === "refunded" ? "refunded" : o.paid_at ? "success" : o.status === "expired" ? "expired" : "pending",
       })),
       ...b2b.map((p) => ({

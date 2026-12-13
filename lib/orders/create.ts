@@ -16,7 +16,7 @@ import { productTypeOf } from "@/lib/products";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { buildLegalContext, buildOrderDocuments } from "@/lib/legal/documents";
 import { LEGAL_DOCUMENTS_VERSION } from "@/lib/legal/version";
-import { MARKETING_CONSENT_ENABLED } from "@/lib/site-config";
+import { MARKETING_CONSENT_ENABLED, WHATSAPP_CONSENT_ENABLED } from "@/lib/site-config";
 import { generateOrderNo } from "./identifiers";
 import { checkSite, offerVersion, siteTermsProblem } from "./preview";
 import { scheduleFor, trToday } from "./schedule";
@@ -69,11 +69,13 @@ function consentRecords(payload: OrderPayload, at: string): OrderConsents {
   const rec = (granted: boolean) => ({ granted, at, version: LEGAL_DOCUMENTS_VERSION });
   return {
     preInfo: rec(payload.consents.preInfo),
+    ...(payload.consents.nextSeason ? { nextSeason: rec(true) } : {}),
     contract: rec(payload.consents.contract),
     // Aydınlatma bildirimi: gösterilen sürüm ve an (rıza kaydı değil).
     kvkkNotice: { shownAt: at, version: LEGAL_DOCUMENTS_VERSION },
     // İYS kurulmadan ticari ileti izni kaydedilmez (MARKETING_CONSENT_ENABLED kapalıysa false).
     marketing: rec(MARKETING_CONSENT_ENABLED && payload.consents.marketing),
+    marketingWhatsapp: rec(WHATSAPP_CONSENT_ENABLED && payload.consents.marketingWhatsapp),
     certificatePublication: { ...rec(payload.consents.certificatePublication), subjectName: resolveCertificateName(payload) },
     ...(payload.invoice.type === "corporate" ? { corporateAuthority: rec(payload.consents.corporateAuthority) } : {}),
   };
@@ -109,6 +111,8 @@ export async function createOrder(payload: OrderPayload, meta: CreateOrderMeta, 
   // Saha koşulları (teslim ayları, doğrulanmış izin) ve müşterinin onayladığı teklifle aynı sezon/aylar.
   if (siteTermsProblem(site.site, schedule)) return { ok: false, error: "site_unavailable" };
   if (payload.documentsVersion !== offerVersion(settings, site.site, schedule)) return { ok: false, error: "documents_stale" };
+
+  if (schedule.rolledToNextSeason && !payload.consents.nextSeason) return { ok: false, error: "documents_stale" };
 
   // 4 · Kapasiteyi satır kilidiyle ayır
   const reserved = await supabase.rpc("reserve_release_capacity", { p_land_id: payload.landId, p_quantity: payload.quantity });
@@ -178,6 +182,7 @@ export async function createOrder(payload: OrderPayload, meta: CreateOrderMeta, 
   // 6 · Siparişe özel belgeler (değişmez kopya + özet) ve denetim izi
   const context = buildLegalContext({
     input: payload,
+    minQuantity: settings.minQuantity,
     site: site.site,
     totals,
     schedule,
@@ -190,7 +195,7 @@ export async function createOrder(payload: OrderPayload, meta: CreateOrderMeta, 
       order_id: order.id,
       kind: d.kind,
       template_version: d.version,
-      locale: "tr",
+      locale: d.document.language ?? "tr",
       title: d.title,
       html: d.html,
       sha256: d.sha256,
@@ -221,7 +226,7 @@ export async function createOrder(payload: OrderPayload, meta: CreateOrderMeta, 
   // müşterinin onayladığı metinle BİREBİR aynı içerikten yeniden üretilebilir.
   await addOrderEvent(supabase, order.id, "documents_generated", "system", {
     version: LEGAL_DOCUMENTS_VERSION,
-    documents: documents.map((d) => ({ kind: d.kind, title: d.title, sha256: d.sha256, meta: d.document.meta, blocks: d.document.blocks })),
+    documents: documents.map((d) => ({ kind: d.kind, language: d.document.language ?? "tr", title: d.title, sha256: d.sha256, meta: d.document.meta, blocks: d.document.blocks })),
   });
 
   return { ok: true, order, reused: false };

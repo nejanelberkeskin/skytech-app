@@ -28,4 +28,4 @@ export const SALES_LEGAL_PAGES = [
 export type SamplePdfSlug = "on-bilgilendirme" | "mesafeli-hizmet-sozlesmesi" | "cayma-formu" | "kvkk-aydinlatma-metni";
 
 /** Örnek PDF ucu — API adresidir; bağlantı düz <a> ile verilir (sayfa yönlendirmesi değildir). */
-export const samplePdfHref = (slug: SamplePdfSlug) => `/api/public/hukuk/ornek/${slug}`;
+export const samplePdfHref = (slug: SamplePdfSlug, locale = "tr") => `/api/public/hukuk/ornek/${slug}${locale === "en" ? "?lang=en" : ""}`;

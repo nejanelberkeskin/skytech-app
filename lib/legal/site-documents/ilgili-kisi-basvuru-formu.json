@@ -1,0 +1,201 @@
+{
+  "title": "Kişisel Veri Sahibi (İlgili Kişi) Başvuru Formu",
+  "blocks": [
+    {
+      "text": "6698 sayılı KVKK m.11 ve Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca"
+    },
+    {
+      "text": "A. Başvuru Yöntemleri",
+      "heading": true
+    },
+    {
+      "text": "6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") m.11'de sayılan haklarınıza ilişkin taleplerinizi bu formu doldurarak aşağıdaki yöntemlerden biriyle veri sorumlusu SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET ANONİM ŞİRKETİ'ne (\"Skytech Green\") iletebilirsiniz:"
+    },
+    {
+      "rows": [
+        [
+          "Yöntem",
+          "Adres",
+          "Açıklama"
+        ],
+        [
+          "Şahsen veya noter aracılığıyla",
+          "Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara",
+          "Islak imzalı form ve kimlik ibrazı ile; zarfın üzerine \"KVKK Bilgi Talebi\" yazılmalıdır."
+        ],
+        [
+          "Kayıtlı Elektronik Posta (KEP)",
+          "skytechhavacilik@hs01.kep.tr",
+          "KEP adresinizden gönderim."
+        ],
+        [
+          "Güvenli elektronik imza / mobil imza",
+          "info@skytechgreen.com",
+          "Güvenli elektronik veya mobil imzalı form ile."
+        ],
+        [
+          "Sistemimizde kayıtlı e-posta adresi",
+          "info@skytechgreen.com",
+          "Skytech Green sistemlerinde daha önce bildirdiğiniz ve kayıtlı olan e-posta adresinizden."
+        ]
+      ]
+    },
+    {
+      "text": "Başvurunuz, talebin niteliğine göre en geç 30 (otuz) gün içinde ücretsiz olarak sonuçlandırılır. İşlemin ayrıca bir maliyet gerektirmesi halinde Kişisel Verileri Koruma Kurulunca belirlenen tarifedeki ücret alınabilir. Yanıt, başvurudaki tercihiniz doğrultusunda yazılı veya elektronik ortamda iletilir."
+    },
+    {
+      "text": "B. Başvuru Sahibinin Bilgileri",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Ad Soyad",
+          ""
+        ],
+        [
+          "T.C. Kimlik No / Yabancılar için Uyruk ve Pasaport/Kimlik No",
+          ""
+        ],
+        [
+          "Tebligata esas yerleşim yeri veya iş yeri adresi",
+          ""
+        ],
+        [
+          "Telefon",
+          ""
+        ],
+        [
+          "E-posta",
+          ""
+        ]
+      ]
+    },
+    {
+      "text": "C. Skytech Green ile İlişkiniz",
+      "heading": true
+    },
+    {
+      "text": "☐  Müşteri / Tohum ekimi siparişi veren"
+    },
+    {
+      "text": "☐  Hediye sertifikası alıcısı"
+    },
+    {
+      "text": "☐  Üye / Kurumsal hesap kullanıcısı"
+    },
+    {
+      "text": "☐  Sponsor veya kurumsal müşteri çalışanı"
+    },
+    {
+      "text": "☐  Bilgi Al / iletişim formu kullanıcısı"
+    },
+    {
+      "text": "☐  Arazi sahibi / başvuru sahibi"
+    },
+    {
+      "text": "☐  Çalışan adayı / İş ortağı / Tedarikçi çalışanı"
+    },
+    {
+      "text": "☐  Diğer: ......................................"
+    },
+    {
+      "text": "Şirketimiz içinde iletişimde olduğunuz birim, sipariş numarası veya tarih gibi bilgiler: ......................................"
+    },
+    {
+      "text": "D. Talebiniz (İlgili kutucuğu işaretleyiniz)",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "#",
+          "Talep",
+          "Seçim"
+        ],
+        [
+          "1",
+          "Kişisel verilerimin işlenip işlenmediğini öğrenmek istiyorum (m.11/1-a)",
+          "☐"
+        ],
+        [
+          "2",
+          "İşlenmişse buna ilişkin bilgi talep ediyorum (m.11/1-b)",
+          "☐"
+        ],
+        [
+          "3",
+          "İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek istiyorum (m.11/1-c)",
+          "☐"
+        ],
+        [
+          "4",
+          "Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilmek istiyorum (m.11/1-ç)",
+          "☐"
+        ],
+        [
+          "5",
+          "Eksik veya yanlış işlenmişse düzeltilmesini istiyorum (m.11/1-d) – düzeltilecek bilgiyi ve doğrusunu belirtiniz",
+          "☐"
+        ],
+        [
+          "6",
+          "KVKK m.7'deki şartlar çerçevesinde silinmesini veya yok edilmesini istiyorum (m.11/1-e)",
+          "☐"
+        ],
+        [
+          "7",
+          "5 ve 6 numaralı talepler uyarınca yapılan işlemlerin verilerimin aktarıldığı üçüncü kişilere bildirilmesini istiyorum (m.11/1-f)",
+          "☐"
+        ],
+        [
+          "8",
+          "Münhasıran otomatik sistemlerle analiz edilmesi sonucunda aleyhime bir sonuç doğduğunu düşünüyor, itiraz ediyorum (m.11/1-g)",
+          "☐"
+        ],
+        [
+          "9",
+          "Kanuna aykırı işlenmesi sebebiyle zarara uğradım, zararın giderilmesini talep ediyorum (m.11/1-ğ)",
+          "☐"
+        ],
+        [
+          "10",
+          "Verdiğim açık rızayı / ticari ileti onayını geri alıyorum",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "text": "Talebinizin ayrıntısı:"
+    },
+    {
+      "text": ".........................................................................................................................................."
+    },
+    {
+      "text": ".........................................................................................................................................."
+    },
+    {
+      "text": "E. Yanıtın Bildirilme Yöntemi",
+      "heading": true
+    },
+    {
+      "text": "☐  Adresime gönderilmesini istiyorum."
+    },
+    {
+      "text": "☐  E-posta adresime gönderilmesini istiyorum."
+    },
+    {
+      "text": "☐  Elden teslim almak istiyorum. (Vekâleten teslim alınması halinde özel yetki içeren noter onaylı vekâletname gereklidir.)"
+    },
+    {
+      "text": "F. Beyan",
+      "heading": true
+    },
+    {
+      "text": "Yukarıda belirttiğim bilgilerin doğru olduğunu; başvurumun KVKK m.13 uyarınca değerlendirilmesini talep ettiğimi; kimliğimin doğrulanması amacıyla Skytech Green tarafından ek bilgi veya belge talep edilebileceğini kabul ederim. Gerçeğe aykırı bilgi verilmesi halinde Skytech Green'in sorumluluğu bulunmadığını biliyorum. Başkası adına başvuru yapılıyorsa, bu kişiyi temsile yetkili olduğuma dair belge (vekâleten başvuruda özel yetki içeren noter onaylı vekâletname) ekte sunulmuştur."
+    },
+    {
+      "text": "Başvuru Sahibi Ad Soyad: .........................    Tarih: .........................    İmza: ........................."
+    }
+  ]
+}

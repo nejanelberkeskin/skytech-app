@@ -1,0 +1,132 @@
+{
+  "title": "Preliminary Information Form",
+  "blocks": [
+    {
+      "text": "This form has been prepared pursuant to the Law No. 6502 on Consumer Protection and the Distance Contracts Regulation for the purpose of informing the consumer before the agreement is concluded and before any payment obligation arises. Upon confirmation of the order, the Distance Service Agreement shall be concluded."
+    },
+    {
+      "text": "1. Service Provider Information",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Trade Name",
+          "SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET ANONİM ŞİRKETİ (\"Skytech Green\")"
+        ],
+        [
+          "Address",
+          "Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara, Türkiye"
+        ],
+        [
+          "MERSIS No",
+          "0772166121800001"
+        ],
+        [
+          "Tax Office / Tax ID No",
+          "OSTİM Tax Office / 7721661218"
+        ],
+        [
+          "Telephone",
+          "0850 308 2600 – +90 530 127 64 35 (weekdays 09:00–18:00, Turkish time, UTC+3)"
+        ],
+        [
+          "E-mail / KEP",
+          "info@skytechgreen.com / skytechhavacilik@hs01.kep.tr"
+        ]
+      ]
+    },
+    {
+      "text": "2. Consumer Information",
+      "heading": true
+    },
+    {
+      "slot": "buyer"
+    },
+    {
+      "text": "3. Main Characteristics of the Service",
+      "heading": true
+    },
+    {
+      "text": "3.1. Service: Sponsorship of the sowing, by the Drone Sowing method, of the selected quantity of Seed onto the afforestation or regeneration site selected at the time of the order; and delivery of the related electronic Certificate and monitoring imagery."
+    },
+    {
+      "text": "3.2. What Sowing means: Sowing, within the meaning of the technical principles of the General Directorate of Forestry, is the method of establishing or regenerating a forest directly by the use of seed, as distinct from the planting of saplings. It is preferred in particular on land with shallow, stony or karstic soil that is unsuitable for sapling planting. Skytech Green applies this method by drone: coated seeds or seed balls are released aerially onto the site along GPS-guided flight routes (broadcast sowing). The soil is not tilled, and the seeds are neither buried in the soil nor placed individually."
+    },
+    {
+      "text": "3.3. Order summary:"
+    },
+    {
+      "slot": "scope"
+    },
+    {
+      "text": "3.4. Important information: The germination of the seeds and their development into trees depend on natural conditions and are not guaranteed. The Certificate is a symbolic participation document; it is not a carbon credit, a carbon neutrality certificate or a donation receipt. There is no printed certificate or product shipped by courier; all documents are delivered in electronic form."
+    },
+    {
+      "text": "4. Price and Payment",
+      "heading": true
+    },
+    {
+      "slot": "pricing"
+    },
+    {
+      "text": "5. Performance Schedule and Delivery",
+      "heading": true
+    },
+    {
+      "text": "5.1. The Sowing shall not be carried out before the expiry of the withdrawal period (14 days). The Sowing shall be carried out after the expiry of the withdrawal period, within the Sowing Season of {{season}}."
+    },
+    {
+      "text": "5.2. The order confirmation and a copy of the agreement shall be sent by e-mail immediately after the order; the Certificate no later than 30 days after the Sowing; and the monitoring imagery by e-mail or via your account during the months of April to September following the Sowing."
+    },
+    {
+      "text": "5.3. If Periodic Monitoring is selected, a total of 6 monitoring visits shall be carried out in the spring (March–May) and autumn (September–November) months of each year for a period of 3 years from the Sowing Date. A report shall be sent by e-mail no later than 30 days after each monitoring visit. No live broadcast or real-time monitoring is offered. You may terminate Periodic Monitoring at any time by notice given by e-mail; in such case, the fee relating to the monitoring visits not yet carried out shall be refunded pro rata on the basis of the total number of monitoring visits (6) within 14 days. If monitoring cannot be continued for reasons such as the termination of the site protocol or a fire at the site, the fee for the monitoring visits not carried out shall likewise be refunded within 14 days."
+    },
+    {
+      "text": "5.4. If it becomes apparent that the Sowing cannot be carried out within the season, Skytech Green shall notify you by e-mail within 3 days of becoming aware thereof. The entire amount you have paid shall be refunded no later than 14 days from the notification. Postponement to another season or performance at another site instead of a refund shall apply only with your express acceptance."
+    },
+    {
+      "text": "6. Right of Withdrawal",
+      "heading": true
+    },
+    {
+      "text": "6.1. You may withdraw from the agreement within 14 days from the day of its conclusion, without giving any reason and without paying any penalty."
+    },
+    {
+      "text": "6.2. You may give notice of withdrawal via the form at skytechgreen.com/cayma, by e-mail to info@skytechgreen.com, to the KEP address skytechhavacilik@hs01.kep.tr or by written notice to Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara, Türkiye. You may also use the Withdrawal Form annexed to the agreement."
+    },
+    {
+      "text": "6.3. The entire amount you have paid shall be refunded to the payment instrument used for the payment no later than 14 days after your notice of withdrawal reaches us. No charge shall be imposed on you for the refund."
+    },
+    {
+      "text": "6.4. Since the Sowing is not commenced before the expiry of the withdrawal period, there is no case in which your right of withdrawal cannot be exercised or is lost."
+    },
+    {
+      "text": "7. Complaints and Dispute Resolution",
+      "heading": true
+    },
+    {
+      "text": "7.1. You may submit your complaints through the contact channels in Section 1."
+    },
+    {
+      "text": "7.2. In the event of a dispute, you may apply to the Consumer Arbitration Committees at your place of residence or at the place where the transaction was carried out, within the monetary limits announced annually by the Ministry of Trade. For disputes exceeding such limits, the Consumer Courts shall have jurisdiction, without prejudice to the provisions on mandatory mediation as a precondition to filing a lawsuit."
+    },
+    {
+      "text": "8. Personal Data",
+      "heading": true
+    },
+    {
+      "text": "Your personal data are processed in accordance with the KVKK Privacy Notice available at skytechgreen.com/kvkk."
+    },
+    {
+      "text": "9. Confirmation",
+      "heading": true
+    },
+    {
+      "text": "The consumer acknowledges having read this Preliminary Information Form and confirmed it electronically before assuming any payment obligation. A copy of this form shall be sent to the consumer's e-mail address after the order. This form may be drawn up in Turkish and English; in the event of any discrepancy, the Turkish text shall prevail."
+    },
+    {
+      "slot": "confirmation"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { ACCOUNT_TERMS_VERSION } from "@/lib/legal/account-version";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
@@ -80,6 +81,7 @@ const PUBLIC_PAGE_PATTERNS: RegExp[] = [
   /^\/islem-rehberi$/,
   /^\/kullanim-kosullari$/,
   /^\/kvkk$/,
+  /^\/sozlesmeler(?:\/[^/]+)?$/,
   /^\/cerez-politikasi$/,
 ];
 
@@ -150,6 +152,12 @@ export async function middleware(request: NextRequest) {
     headers.set(ORDER_LINK_TOKEN_HEADER, orderLink.token);
     headers.set(ORDER_LINK_TARGET_HEADER, orderLink.target);
     return NextResponse.rewrite(new URL(orderLink.path, request.url), { request: { headers } });
+  }
+
+  if (/^\/ru(?:\/|$)/.test(pathname)) {
+    const target = request.nextUrl.clone();
+    target.pathname = pathname.replace(/^\/ru/, "/en");
+    return NextResponse.redirect(target, 308);
   }
 
   // Normalize public content only. Account/order cookies are host-bound; those flows keep their host.
@@ -240,7 +248,16 @@ export async function middleware(request: NextRequest) {
   }
 
   /* ── 5. Auth flow + korumalı rotalar ────────────────────────────────── */
-  const { user, response } = await updateSession(request);
+  const { user, response, supabase } = await updateSession(request);
+  if (supabase && user?.app_metadata.provider === "google" && (cleanPath.startsWith("/hesabim") || cleanPath.startsWith("/kurumsal/panel"))) {
+    const { data } = await supabase.from("account_agreements").select("accepted_at").eq("user_id", user.id)
+      .eq("terms_version", ACCOUNT_TERMS_VERSION).eq("membership_version", ACCOUNT_TERMS_VERSION).maybeSingle();
+    if (!data) {
+      const dest = new URL(localePath("/auth/uyelik-onayi", locale), request.url);
+      dest.searchParams.set("next", pathname + request.nextUrl.search);
+      return NextResponse.redirect(dest);
+    }
+  }
 
   if (cleanPath.startsWith("/hesabim")) {
     if (!user) {
@@ -299,6 +316,6 @@ export const config = {
     // aksi halde /tr/sitemap.xml'e yönlenip 404 döner. yandex_*.html: arama motoru
     // mülkiyet doğrulama dosyaları; [32-hex].txt: IndexNow key dosyası (kök dizinde
     // servis edilmeli, locale rewrite'sız).
-    "/((?!_next/static|_next/image|favicon\\.ico|sitemap\\.xml|robots\\.txt|manifest\\.webmanifest|llms\\.txt|yandex_[^/]+\\.html|[a-f0-9]{32}\\.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?|mp4|webm|mov)$).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|sitemap\\.xml|robots\\.txt|manifest\\.webmanifest|llms\\.txt|yandex_[^/]+\\.html|[a-f0-9]{32}\\.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?|mp4|webm|mov|docx|pdf)$).*)",
   ],
 };

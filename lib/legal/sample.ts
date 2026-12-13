@@ -6,7 +6,7 @@
  * ayraçlı yer tutucularla doldurulur. Böylece sitede yayımlanan örnek metin ile
  * müşteriye giden sözleşme birbirinden ayrışamaz.
  */
-import { UNIT_PRICE_KURUS } from "@/lib/pricing";
+import { RELEASE_QTY, UNIT_PRICE_KURUS } from "@/lib/pricing";
 import { DEFAULT_PREP_DAYS, scheduleFor, trToday } from "@/lib/orders/schedule";
 import type { LegalContext } from "./types";
 import { DEFAULT_PRODUCT_TYPE, PRODUCT_TR, type ProductType } from "@/lib/products";
@@ -17,6 +17,7 @@ const SAMPLE_QUANTITY = 100;
 /** Örnekteki bedel, KDV ve takvim satış ayarlarından gelir (çağıran okur); verilmezse varsayılanlar. */
 export interface SampleTerms {
   unitPriceKurus: number;
+  minQuantity?: number;
   vatRate: number;
   prepDays: number;
   /** Örnek metnin ürünü; verilmezse varsayılan ürün. */
@@ -30,6 +31,7 @@ export function sampleLegalContext(now: Date = new Date(), terms: SampleTerms = 
   const totalKurus = SAMPLE_QUANTITY * unitPriceKurus;
   return {
     version: LEGAL_DOCUMENTS_VERSION,
+    sample: true,
     orderNo: null,
     orderDate: trToday(now),
     buyer: {
@@ -47,10 +49,11 @@ export function sampleLegalContext(now: Date = new Date(), terms: SampleTerms = 
       area: "[Sahanın alanı, hektar]",
       fire: null,
       workType: "Ormanlaştırma – Gençleştirme",
-      species: ["[Sahaya bırakılan tür]"],
+      species: ["[Sahaya ekilen tür]"],
       product: PRODUCT_TR[terms.productType ?? DEFAULT_PRODUCT_TYPE],
     },
     quantity: SAMPLE_QUANTITY,
+    minQuantity: terms.minQuantity ?? RELEASE_QTY.min,
     unitPriceKurus,
     totalKurus,
     vatRate,

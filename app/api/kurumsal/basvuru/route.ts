@@ -1,3 +1,5 @@
+import { ACCOUNT_TERMS_VERSION } from "@/lib/legal/account-version";
+import { LEGAL_DOCUMENTS_VERSION } from "@/lib/legal/version";
 import { NextRequest, NextResponse } from "next/server";
 import { after } from "next/server";
 import { createServiceRoleClient, createSupabaseServer } from "@/lib/supabase/server";
@@ -53,7 +55,7 @@ export async function POST(req: NextRequest) {
       email: data.email,
       password,
       options: {
-        data: { full_name: data.authorizedPerson, company_name: data.companyTitle, phone: data.phone, account_type: "corporate" },
+        data: { full_name: data.authorizedPerson, company_name: data.companyTitle, phone: data.phone, account_type: "corporate", terms_version: ACCOUNT_TERMS_VERSION, membership_version: ACCOUNT_TERMS_VERSION },
         emailRedirectTo: `${origin}/api/auth/callback?next=${encodeURIComponent("/kurumsal/panel")}`,
       },
     });
@@ -76,6 +78,7 @@ export async function POST(req: NextRequest) {
 
   const { error: insertError } = await db.from("corporate_accounts").insert({
     user_id: userId,
+    application_legal_receipt: { soleTrader: data.soleTrader, at: new Date().toISOString(), terms: ACCOUNT_TERMS_VERSION, membership: ACCOUNT_TERMS_VERSION, notice_shown: LEGAL_DOCUMENTS_VERSION, authority: data.authority },
     company_title: data.companyTitle,
     tax_id: data.taxId,
     tax_office: data.taxOffice,

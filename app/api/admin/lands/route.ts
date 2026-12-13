@@ -54,7 +54,7 @@ const slugTaken = () =>
 /** Yayın ve kapasite alanlarının önceki/sonraki değeri; diğer alanların yalnız adı. */
 function auditDetails(before: Record<string, unknown>, changes: SiteChanges) {
   const details: Record<string, unknown> = { changed: Object.keys(changes) };
-  for (const column of ["is_public", "status", "capacity_seeds", "certificate_month", "monitoring_month", "permit_status"] as const) {
+  for (const column of ["is_public", "status", "area_hectares", "capacity_seeds", "certificate_month", "monitoring_month", "permit_status"] as const) {
     if (column in changes) details[column] = { from: before[column] ?? null, to: changes[column] ?? null };
   }
   return details;
@@ -202,7 +202,7 @@ export async function PUT(request: NextRequest) {
   if ("capacity_seeds" in changes) {
     const used = Number(before.filled_seeds ?? 0) + Number(before.reserved_seeds ?? 0);
     if (Number(changes.capacity_seeds) < used) {
-      const message = `Kapasite ${used.toLocaleString("tr-TR")}'den az olamaz (bırakılan + ayrılan).`;
+      const message = `Kapasite ${used.toLocaleString("tr-TR")}'den az olamaz (ekilen + ayrılan).`;
       return fail(400, "invalid_body", message, { fields: { capacity_seeds: message } });
     }
   }
@@ -264,7 +264,7 @@ export async function DELETE(request: NextRequest) {
         return fail(404, "not_found", "Saha bulunamadı.");
       case "not_empty":
         return fail(409, "not_empty",
-          `"${result.name}" sahasında ${result.filled} bırakılmış ve ${result.reserved} ayrılmış adet kaydı var; silinemez. Yayından almak için "Yayından al" düğmesini kullanın.`,
+          `"${result.name}" sahasında ${result.filled} ekilmiş ve ${result.reserved} ayrılmış adet kaydı var; silinemez. Yayından almak için "Yayından al" düğmesini kullanın.`,
           { filled: result.filled, reserved: result.reserved });
       case "in_use":
         return fail(409, "in_use", "Sahaya bağlı talep ya da sipariş kaydı var; silinemez. Yayından almak için \"Yayından al\" düğmesini kullanın.");

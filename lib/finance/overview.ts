@@ -49,7 +49,7 @@ export interface FinanceOverview {
 
 /** Ekran etiketleri ve açıklamaları — arayüz bu metinleri kullanır ki iki ekran aynı dili konuşsun. */
 export const FINANCE_DEFINITIONS = {
-  orderCollections: { label: "Sipariş tahsilatı", description: "Dönemde ödemesi alınan bırakma siparişlerinin toplamı (sonradan iade edilse de ödeme ayında sayılır)." },
+  orderCollections: { label: "Sipariş tahsilatı", description: "Dönemde ödemesi alınan ekim siparişlerinin toplamı (sonradan iade edilse de ödeme ayında sayılır)." },
   duplicateCharges: { label: "Çift tahsilat", description: "Aynı siparişe gelen ikinci ödemeler. Gelir değildir; iade yükümlülüğüdür." },
   refunds: { label: "Tamamlanan iadeler", description: "Dönemde tamamlanan sipariş ve çift tahsilat iadeleri (iadenin tamamlandığı ayda sayılır)." },
   netCash: { label: "Net tahsilat", description: "Sipariş tahsilatı + çift tahsilat − tamamlanan iadeler. Nakit esasıdır; iadenin yoğun olduğu ayda eksi çıkabilir." },

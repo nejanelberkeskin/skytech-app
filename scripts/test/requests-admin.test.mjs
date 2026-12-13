@@ -9,10 +9,11 @@ import { createDb, IDS } from './pglite-db.mjs';
 import { AAL1, customRole, envelope, gate, permissionKeys, request, staffWithRole, USERS } from './order-admin-helpers.mjs';
 import { adminClient } from './admin-rest-client.mjs';
 
+const notices = await import('../../lib/requests/notices.ts');
 const schema = await import('../../lib/requests/schema.ts');
 const CUSTOMER = '30000000-0000-4000-8000-0000000000c1';
 const scopeMod = load('lib/admin/record-scope.ts', { '@/lib/admin/permissions': permissionKeys });
-const dto = load('lib/requests/admin-dto.ts', { './invoice-rows': load('lib/requests/invoice-rows.ts') });
+const dto = load('lib/requests/admin-dto.ts', { './notices':notices,'./invoice-rows': load('lib/requests/invoice-rows.ts') });
 const read = load('lib/requests/admin-read.ts', { '@/lib/admin/record-scope': scopeMod, './admin-dto': dto, './schema': schema });
 
 async function requestsDb() {
@@ -23,6 +24,8 @@ async function requestsDb() {
   for (const u of [IDS.superAdmin, IDS.finance, IDS.operations, CUSTOMER]) await db.query('INSERT INTO auth.users(id) VALUES ($1) ON CONFLICT DO NOTHING', [u]);
   // Gerçek lands tablosunda bölge vardır (011/015); ortak harness'e dokunmadan bu dosyada eklenir.
   await db.exec(`ALTER TABLE lands ADD COLUMN IF NOT EXISTS region text; UPDATE lands SET region = 'Antalya' WHERE id = '${IDS.siteA}';`);
+  const intake = await readFile(new URL('../../supabase/migrations/20261213194538_legal_service_intake.sql', import.meta.url), 'utf8');
+  await db.exec(intake.slice(intake.indexOf('ALTER TABLE public.service_requests'),intake.indexOf('-- No copies')));
   const insert = async (r) => (await db.query(`INSERT INTO service_requests(request_no, type, status, contact_name, email, phone, company, land_id,
       total_seeds, details, message, ip_hash, user_agent, client_token, source_path, created_at, user_id)
     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,'GIZLI-IPHASH','GIZLI-UA',gen_random_uuid(),'/tr/talep',$12,$13) RETURNING id`,
@@ -54,7 +57,7 @@ function api(db, who, { role = 'NONE', failTables = [], failWhen = null, afterQu
     '@/lib/admin/audit': { auditLog: async (_db, rec) => { audits.push(rec); return auditWarnings; } },
     '@/lib/api/envelope': envelope,
     '@/lib/requests/admin-read': read,
-    '@/lib/requests/schema': schema,
+    '@/lib/requests/schema': schema, '@/lib/requests/notices':notices,
   });
   return {
     log, writes, audits,

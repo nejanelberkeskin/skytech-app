@@ -10,7 +10,7 @@ export const COMPANY = {
   brand: "Skytech Green",
   legalName: "SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET ANONİM ŞİRKETİ",
   /** Kullanıcı teyidi: 22 Eylül 2026. */
-  taxOffice: "Kahramankazan",
+  taxOffice: "OSTİM",
   taxId: "7721661218",
   /**
    * Şirket adresi — kullanıcı teyidi, 22 Eylül 2026. Sözleşmeler ve hukuki metinlerin yanında sitenin alt

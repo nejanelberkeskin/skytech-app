@@ -104,7 +104,7 @@ export function offerVersion(settings: SalesSettings, site: SiteSnapshot, schedu
 export function buildPreview(input: OrderPreviewPayload, site: SiteSnapshot, settings: SalesSettings, now: Date = new Date()): OrderPreview {
   const totals = orderTotals(input.quantity, settings, productTypeOf(site.productType));
   const schedule = scheduleFor(now, settings.prepDays);
-  const context = buildLegalContext({ input, site, totals, schedule, orderDate: trToday(now) });
+  const context = buildLegalContext({ input, site, totals, schedule, minQuantity: settings.minQuantity, orderDate: trToday(now) });
   return {
     version: offerVersion(settings, site, schedule),
     totals,

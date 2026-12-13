@@ -17,7 +17,7 @@ export const ROLE_META: Record<UserRole, { label: string; icon: string; color: s
   NONE: { label: "Özel erişim", icon: "👤", color: "text-slate-700", desc: "Atanan izinlerle sınırlı erişim" },
   SUPER_ADMIN: { label: "Super Admin", icon: "👑", color: "text-amber-800 bg-amber-400/10", desc: "Tüm modüllere tam erişim" },
   FINANCE:     { label: "Muhasebe & Finans", icon: "💰", color: "text-blue-700 bg-blue-400/10", desc: "Ciro, faturalar, ödemeler" },
-  OPERATIONS:  { label: "Operasyon", icon: "🚁", color: "text-orange-700 bg-orange-400/10", desc: "Bırakma partileri, saha çalışmaları" },
+  OPERATIONS:  { label: "Operasyon", icon: "🚁", color: "text-orange-700 bg-orange-400/10", desc: "Ekim partileri, saha çalışmaları" },
   ENGINEER:    { label: "Orman Mühendisi", icon: "🌲", color: "text-emerald-700 bg-emerald-400/10", desc: "Proje Uygulama Sahaları, kapasite" },
 };
 
@@ -85,7 +85,7 @@ export const ADMIN_MODULES: AdminModule[] = [
     // Bırakma partileri: kesinleşmiş siparişler partiye alınır, bırakma tamamlanınca işaretlenir
     id: "partiler",
     href: "/admin/birakma-partileri",
-    label: "Bırakma Partileri",
+    label: "Ekim Partileri",
     icon: "🚁",
     allowedRoles: ["SUPER_ADMIN", "OPERATIONS", "FINANCE"],
   },

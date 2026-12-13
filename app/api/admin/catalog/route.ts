@@ -1,11 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceRoleClient } from "@/lib/supabase/server";
-import { requireAdmin, getClientIP } from "@/lib/admin-auth";
+import { getClientIP } from "@/lib/admin-auth";
+import { requirePermission, requireAnyPermission } from "@/lib/admin/permissions";
+import { z } from "zod";
 import { auditLog } from "@/lib/admin/audit";
 
+// The legacy catalogue includes prices and stock; full sales.pricing.manage is the single authority.
+const fields = z.object({
+ slug:z.string().trim().min(1).max(120).regex(/^[a-z0-9-]+$/), name:z.string().trim().min(1).max(200),
+ latin_name:z.string().max(200).optional(), emoji:z.string().max(20).optional(), color:z.string().max(100).optional(),
+ description:z.string().max(5000).optional(), price:z.number().finite().min(0).max(1000000),
+ stock:z.number().int().min(0).max(2147483647).optional(), max_order_qty:z.number().int().min(1).max(1000000).optional(),
+ is_active:z.boolean().optional(), sort_order:z.number().int().min(0).max(1000000).optional(),
+});
+const invalid = () => NextResponse.json({error:"Geçersiz katalog bilgisi."},{status:400});
 // GET — Tüm ürünleri listele
 export async function GET(request: NextRequest) {
-  const { error: authError } = await requireAdmin(request, ["SUPER_ADMIN", "OPERATIONS"]);
+  const { error: authError } = await requireAnyPermission(request, ["sales.pricing.manage"], { mfa: false });
   if (authError) return authError;
   const supabase = createServiceRoleClient();
   const { data, error } = await supabase
@@ -14,17 +25,19 @@ export async function GET(request: NextRequest) {
     .order("sort_order", { ascending: true });
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Katalog işlemi tamamlanamadı." }, { status: 500 });
   }
   return NextResponse.json(data);
 }
 
 // POST — Yeni ürün ekle
 export async function POST(req: NextRequest) {
-  const { admin, error: authError } = await requireAdmin(req, ["SUPER_ADMIN", "OPERATIONS"]);
+  const { admin, error: authError } = await requirePermission(req, "sales.pricing.manage");
   if (authError) return authError;
   const supabase = createServiceRoleClient();
-  const body = await req.json();
+  const parsed = fields.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return invalid();
+  const body = parsed.data;
 
   const { slug, name, latin_name, emoji, color, description, price, stock, max_order_qty, is_active, sort_order } = body;
 
@@ -51,7 +64,7 @@ export async function POST(req: NextRequest) {
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Katalog işlemi tamamlanamadı." }, { status: 500 });
   }
 
   const warnings = await auditLog(supabase, {
@@ -73,10 +86,12 @@ const CATALOG_UPDATE_FIELDS = [
 ] as const;
 
 export async function PUT(req: NextRequest) {
-  const { admin, error: authError } = await requireAdmin(req, ["SUPER_ADMIN", "OPERATIONS"]);
+  const { admin, error: authError } = await requirePermission(req, "sales.pricing.manage");
   if (authError) return authError;
   const supabase = createServiceRoleClient();
-  const body = await req.json();
+  const parsed = fields.partial().extend({id:z.string().uuid()}).safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return invalid();
+  const body = parsed.data;
   const { id } = body;
 
   if (!id) {
@@ -100,7 +115,7 @@ export async function PUT(req: NextRequest) {
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Katalog işlemi tamamlanamadı." }, { status: 500 });
   }
 
   const warnings = await auditLog(supabase, {
@@ -117,10 +132,12 @@ export async function PUT(req: NextRequest) {
 
 // DELETE — Ürün sil
 export async function DELETE(req: NextRequest) {
-  const { admin, error: authError } = await requireAdmin(req, ["SUPER_ADMIN"]);
+  const { admin, error: authError } = await requirePermission(req, "sales.pricing.manage");
   if (authError) return authError;
   const supabase = createServiceRoleClient();
-  const { id } = await req.json();
+  const parsed = z.object({id:z.string().uuid()}).safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return invalid();
+  const { id } = parsed.data;
 
   if (!id) {
     return NextResponse.json({ error: "id zorunludur." }, { status: 400 });
@@ -132,7 +149,7 @@ export async function DELETE(req: NextRequest) {
     .eq("id", id);
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Katalog işlemi tamamlanamadı." }, { status: 500 });
   }
 
   const warnings = await auditLog(supabase, {

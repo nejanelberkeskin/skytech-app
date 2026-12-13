@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { COMPANY } from "@/lib/company";
 import { Link } from "@/i18n/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import LanguageSwitcher from "./LanguageSwitcher";
 import CookiePreferencesLink from "./CookiePreferencesLink";
 import KenxBadge from "./KenxBadge";
@@ -11,6 +11,7 @@ import { REQUESTS_ENABLED } from "@/lib/site-config";
 import { LEGAL_PAGES_ENABLED, SALES_LEGAL_PAGES } from "@/lib/legal/visibility";
 
 export default async function VitrinFooter() {
+  const en = (await getLocale()) === "en";
   const t = await getTranslations("footer");
 
   const HIZMETLER = [
@@ -32,12 +33,12 @@ export default async function VitrinFooter() {
   ];
 
   const YASAL = [
+    { label: t("legal.documents"), href: "/sozlesmeler" },
     { label: t("legal.privacy"), href: "/gizlilik-politikasi" },
     { label: t("legal.terms"), href: "/kullanim-kosullari" },
     { label: t("legal.kvkk"), href: "/kvkk" },
     { label: t("legal.cookies"), href: "/cerez-politikasi" },
-    // Satış hukuk sayfaları: metinler Türkçe olduğu için etiketleri de Türkçe; yalnız bayrak açıkken.
-    ...(LEGAL_PAGES_ENABLED ? SALES_LEGAL_PAGES.map((p) => ({ label: p.label, href: p.path })) : []),
+    ...(LEGAL_PAGES_ENABLED ? SALES_LEGAL_PAGES.map((p) => ({ label: en && p.path === "/mesafeli-satis-sozlesmesi" ? "Distance Service Agreement" : en && p.path === "/on-bilgilendirme" ? "Preliminary Information Form" : p.label, href: p.path })) : []),
   ];
 
   return (

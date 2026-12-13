@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     {
       title: TITLE,
       description:
-        "Skytech Green bıraktırma siparişlerinde 14 günlük cayma hakkı, cayma bildiriminin nasıl yapılacağı ve bedelin iade koşulları.",
+        "Skytech Green ekim siparişlerinde 14 günlük cayma hakkı, cayma bildiriminin nasıl yapılacağı ve bedelin iade koşulları.",
       path: PATH,
       noindex: isDraftLegalVersion(),
     },
@@ -38,7 +38,7 @@ export default async function CaymaVeIadePage({ params }: { params: Promise<{ lo
       <LegalSection no="1" title="Cayma hakkı">
         <LegalP>{TEXT.withdrawalRightGeneral}</LegalP>
         <LegalP>
-          Süre, sözleşmenin kurulduğu tarihten itibaren hesaplanır. Sözleşme, ön bilgilendirmeyi teyit edip sözleşmeyi
+          14 günlük cayma süresi sözleşmenin kurulduğu gün başlar. Sözleşme, ön bilgilendirmeyi teyit edip sözleşmeyi
           onaylamanız ve ödemenin gerçekleşmesiyle kurulur. Ödeme öncesi gösterilen tarih yalnız ön hesaptır; daha geç
           kuruluş veya kanuni uzama hakkınızı kısaltmaz. Siparişinize özgü son gün sözleşme ve sipariş teyidinde gösterilir.
           Cayma hakkında gereği gibi bilgilendirilmediyseniz olağan 14 günlük süreyle bağlı değilsiniz; hak, olağan
@@ -61,7 +61,7 @@ export default async function CaymaVeIadePage({ params }: { params: Promise<{ lo
             </>,
           ]}
         />
-        <LegalP>Bildiriminizde sipariş numaranızı belirtmeniz işlemi hızlandırır.</LegalP>
+        <LegalP>Sipariş numaranızı belirtmeniz işlemi hızlandırır. Numaranızı bilmiyorsanız adınız, soyadınız ve siparişte kullandığınız e-posta adresiyle de cayma bildirimi yapabilirsiniz.</LegalP>
       </LegalSection>
 
       <LegalSection no="3" title="Bedelin iadesi">

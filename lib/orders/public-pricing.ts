@@ -14,7 +14,7 @@ import { publicPricing } from "./settings-schema";
 /** Hata önbelleğe yazılmaz: okuma başarısızsa fırlatır, dıştaki çağrı varsayılana düşer. */
 const cachedSettings = unstable_cache(
   async (): Promise<SalesSettings> => (await loadSalesSettings()).settings,
-  ["sales-settings-v1"],
+  ["sales-settings-unified-v2"],
   { revalidate: 300, tags: [SALES_SETTINGS_TAG] },
 );
 

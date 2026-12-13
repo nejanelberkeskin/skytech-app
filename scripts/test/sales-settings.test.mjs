@@ -7,7 +7,7 @@ const Sample = await import(ROOT + "/lib/legal/sample.ts");
 
 const base = {
   unitPriceKurus: 1000,
-  seedBallUnitPriceKurus: 5000,
+  seedBallUnitPriceKurus: 1000,
   minQuantity: 20,
   maxQuantity: 100_000,
   quantityPresets: [50, 100, 200, 500, 5000],
@@ -73,7 +73,7 @@ assert.deepEqual(pricing, { unitPriceKurus: 1250, minQuantity: 50, maxQuantity: 
 assert.equal(P.totalKurus(50, pricing), 62_500);
 assert.equal(P.totalKurus(49, pricing), null);
 assert.equal(P.totalKurus(401, pricing), null);
-assert.equal(P.totalKurus(20), 20_000, "ayar verilmezse varsayılan");
+assert.equal(P.totalKurus(20), 80_000, "ayar verilmezse varsayılan");
 assert.equal(P.quantityRangeError(49, pricing), "quantityMin");
 assert.equal(P.quantityRangeError(401, pricing), "quantityMax");
 assert.equal(P.quantityRangeError(50, pricing), null);

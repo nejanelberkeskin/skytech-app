@@ -20,14 +20,14 @@ export const SITE_URL =
 export const SITE_NAME = "Skytech Green";
 export const SITE_TAGLINE = "Dron ve Tohum Teknolojisiyle Ormanlaştırma";
 export const SITE_DESCRIPTION =
-  "Yangından etkilenmiş sahalara dronla tohum bırakıyoruz. " +
+  "Yangından etkilenmiş sahalara dronla tohum ekiyoruz. " +
   "Proje Uygulama Sahalarına katılım, yıllık izleme ve Faaliyet Raporu.";
 
 export const SITE_LOCALE = "tr_TR";
 export const SITE_LANGUAGE = "tr";
 
 /** Desteklenen diller ve varsayılan (prefix'siz) dil. */
-export const LOCALES = ["tr", "en", "ru"] as const;
+export const LOCALES = ["tr", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "tr";
 
@@ -98,7 +98,7 @@ export const DEFAULT_OG_IMAGE = {
 
 /** Varsayılan OG görseli alt metni — aktif locale'e göre. */
 export const DEFAULT_OG_ALT: Record<string, string> = {
-  tr: `${SITE_NAME} — Dronla Tohum Bırakma Hizmeti`,
+  tr: `${SITE_NAME} — Dronla Tohum Ekim Hizmeti`,
   en: `${SITE_NAME} — Drone Seed Release Service`,
   ru: `${SITE_NAME} — Услуга посева семян с дронов`,
 };
@@ -146,7 +146,6 @@ export function hreflangMap(path: string): Record<string, string> {
   return {
     tr: localeUrl(path, "tr"),
     en: localeUrl(path, "en"),
-    ru: localeUrl(path, "ru"),
     "x-default": localeUrl(path, "tr"),
   };
 }

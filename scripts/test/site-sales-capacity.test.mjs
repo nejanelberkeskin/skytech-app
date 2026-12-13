@@ -65,12 +65,12 @@ test('percentage counts real paid orders only; unpaid, refunded, test and unallo
   try {
     await db.exec(`UPDATE lands SET area_hectares=100 WHERE id='${IDS.land}'`);
     await insertOrder(db,{status:'paid',quantity:105000});
-    await insertOrder(db,{status:'awaiting_payment',paid_at:null,quantity:10000});
     await insertOrder(db,{status:'refunded',quantity:10000});
     await insertOrder(db,{status:'paid',is_test:true,quantity:10000});
     const unheld=await insertOrder(db,{status:'paid',quantity:10000});
     await db.query(`UPDATE release_orders SET payment_meta='{"capacityHeld":false}' WHERE id=$1`,[unheld]);
     await apply(db);
+    await insertOrder(db,{status:'awaiting_payment',paid_at:null,quantity:10000});
     const rows=(await db.query('SELECT * FROM site_sales_progress()')).rows;
     assert.deepEqual(rows.find(r=>r.land_id===IDS.land),{land_id:IDS.land,sales_percent:21});
     assert.equal(rows.find(r=>r.land_id===IDS.siteA).sales_percent,0);
@@ -120,4 +120,14 @@ test('settings reject split pricing before it can be persisted',()=>{
   const result=salesSettingsSchema.safeParse({...valid,seedBallUnitPriceKurus:5000});
   assert.equal(result.success,false);
   assert.ok(result.error.issues.some(i=>i.message==='samePriceRequired'));
+});
+
+test('price change is blocked while a live checkout is open', async () => {
+  const db=await dbBefore();
+  try {
+    await insertOrder(db,{status:'awaiting_payment',paid_at:null,quantity:10000});
+    await assert.rejects(apply(db), /Unsettled checkouts/);
+    await db.exec("ROLLBACK");
+    assert.equal((await db.query("SELECT count(*)::int AS n FROM release_orders WHERE status='awaiting_payment'")).rows[0].n,1);
+  } finally {await db.close()}
 });

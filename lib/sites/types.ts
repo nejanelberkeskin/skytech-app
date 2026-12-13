@@ -58,6 +58,8 @@ export interface ProjectSite {
   phase: SitePhase;
   /** Sipariş/talep alınıyor mu? (yalnız `open` evresinde true) */
   acceptsOrders: boolean;
+  /** Whole paid-sales percentage only; null means unavailable. No inventory quantities. */
+  salesPercent?: number | null;
   /** Çalışma videosu (YouTube); yayımlanınca dolar. */
   videoUrl: string | null;
   /** Sahayla ilgili haber ve video bağlantıları (ör. yangının haberleri); yönetimden girilir. */

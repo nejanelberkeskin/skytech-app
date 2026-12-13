@@ -186,6 +186,9 @@ export default function WithdrawalForm({
           >
             {t("form.title")}
           </h2>
+          <p className="text-sm leading-relaxed text-[#384d40]">
+            {t.rich("form.orderNoHint", { email: (chunks) => <a className="underline underline-offset-2" href={`mailto:${COMPANY.email}`}>{chunks}</a> })}
+          </p>
           <div data-form-feedback tabIndex={-1} className="outline-none">
             <ErrorBanner
               message={
@@ -197,7 +200,6 @@ export default function WithdrawalForm({
             label={t("form.orderNo")}
             required
             error={fieldError("orderNo")}
-            hint={fieldError("orderNo") ? undefined : t("form.orderNoHint")}
           >
             {(a) => (
               <input

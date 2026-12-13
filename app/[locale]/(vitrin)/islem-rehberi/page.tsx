@@ -46,12 +46,12 @@ export default async function IslemRehberiPage({ params }: { params: Promise<{ l
         <LegalList
           items={[
             <>Proje Uygulama Sahaları arasından bir saha seçersiniz.</>,
-            <>Bıraktırmak istediğiniz adedi belirlersiniz; toplam bedel anında gösterilir.</>,
+            <>Ektirmek istediğiniz adedi belirlersiniz; toplam bedel anında gösterilir.</>,
             <>Katılım Sertifikası&apos;nda kendi adınızın, kurumsal faturada kurum unvanının yer almasını ya da adsız sertifikayı seçersiniz.</>,
             <>Alıcı bilgilerinizi ve fatura türünü (bireysel ya da kurumsal) girersiniz.</>,
             <>
               Özet ekranında siparişinizi, toplam bedeli, hizmetin ifa edileceği son tarihi ve cayma hakkınızı görürsünüz.
-              Siparişinize özel Ön Bilgilendirme Formu&apos;nu ve Mesafeli Hizmet Sözleşmesi&apos;ni okuyup ayrı ayrı onaylarsınız.
+              Siparişinize özel Ön Bilgilendirme Formu&apos;nu ve Mesafeli Hizmet Sözleşmesi&apos;ni okuyup ayrı ayrı onaylarsınız. Onay kutuları başlangıçta boştur. Ekim bir sonraki sezona kalıyorsa yeni sezon için ayrıca onayınız alınır. Kampanya iletisi izni isteğe bağlıdır.
             </>,
             <>
               &quot;Siparişi Onayla ve Öde&quot; düğmesine bastığınızda ödeme yükümlülüğü altına girersiniz ve güvenli ödeme

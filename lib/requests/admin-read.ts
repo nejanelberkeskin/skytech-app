@@ -136,7 +136,7 @@ export async function loadRequestItem(db: Db, access: EffectiveAccess, read: Rec
   }
 }
 
-export type RequestPatch = { status?: RequestStatus; admin_note?: string | null };
+export type RequestPatch = { follow_up?: import("./notices").FollowUp; status?: RequestStatus; admin_note?: string | null };
 /** `ok: true` = güncelleme UYGULANDI (audit yazılmalı); `item` yeniden okunamadıysa null. */
 export type UpdateResult =
   | { ok: true; item: RequestItem | null }
@@ -162,6 +162,7 @@ export async function updateRequest(
     let update = db.from("service_requests")
       .update({ ...patch, handled_by: actorUserId, handled_at: new Date().toISOString() })
       .eq("id", id);
+    if (patch.follow_up) update=update.eq("type","monitoring_quote");
     if (scopes.update!.kind === "sites") update = update.in("land_id", scopes.update!.siteIds);
     const updated = await update.select("id").maybeSingle();
     if (updated.error) return { ok: false, error: "unavailable" };

@@ -47,6 +47,7 @@ export const TRANSACTIONS_ENABLED =
  * geçersiz). Kapalıyken kutu gösterilmez ve sunucu gelen izni kaydetmez. Varsayılan KAPALI.
  */
 export const MARKETING_CONSENT_ENABLED = process.env.NEXT_PUBLIC_MARKETING_CONSENT_ENABLED === "true";
+export const WHATSAPP_CONSENT_ENABLED = MARKETING_CONSENT_ENABLED && process.env.NEXT_PUBLIC_WHATSAPP_CONSENT_ENABLED === "true";
 
 export const REQUESTS_ENABLED =
   process.env.NEXT_PUBLIC_REQUESTS_ENABLED !== "false";

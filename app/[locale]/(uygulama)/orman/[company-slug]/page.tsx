@@ -380,7 +380,7 @@ export default function CompanyForestPage() {
               )}
             </div>
 
-            {/* Carbon neutral badge */}
+            {/* Project partner badge */}
             <div
               className="flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold"
               style={{
@@ -393,7 +393,7 @@ export default function CompanyForestPage() {
                 className="w-1.5 h-1.5 rounded-full bg-emerald-400"
                 style={{ animation: "glowPulse 2s ease-in-out infinite" }}
               />
-              Carbon Neutral Partner — Skytech Green
+              Skytech Green Project Partner
             </div>
 
             <div>

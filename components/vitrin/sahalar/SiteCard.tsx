@@ -1,5 +1,6 @@
 import { siteOperation, operationMonth } from "@/lib/sites/operations";
 import Image from "next/image";
+import SiteSalesProgress from "./SiteSalesProgress";
 import { coverImageCredit } from "@/lib/sites/image-credit";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -109,6 +110,7 @@ export default async function SiteCard({
             </p>
           )}
         </div>
+        {(site.phase === "open" || site.phase === "full") && <SiteSalesProgress percent={site.salesPercent} locale={locale} />}
         <span className="mt-auto flex items-center justify-between gap-4 text-sm font-semibold text-[#1B6B3A]">
           {t(site.acceptsOrders ? "participate" : "details")}
           <span aria-hidden="true">↗</span>

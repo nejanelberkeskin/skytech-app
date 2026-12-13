@@ -80,9 +80,12 @@ const nextConfig: NextConfig = {
       ...[
         ...["", "/tr", "/en", "/ru"].flatMap((prefix) => [`${prefix}/siparis/:path*`, `${prefix}/odeme/sonuc/:path*`]),
         "/api/public/siparis/:path*",
+        "/api/kurumsal/employees/:path*",
         "/api/payment/:path*",
         "/api/public/odeme/:path*",
         "/api/orders/invoice/:path*",
+        "/api/admin/integrations/parasut/:path*",
+        "/api/admin/release-orders/:id/fatura",
         "/api/admin/release-orders/:id/belge/:kind",
       ].map((source) => ({
         source,

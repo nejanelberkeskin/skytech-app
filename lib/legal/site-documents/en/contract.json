@@ -1,0 +1,322 @@
+{
+  "title": "Distance Service Agreement",
+  "blocks": [
+    {
+      "text": "ARTICLE 1 – PARTIES",
+      "heading": true
+    },
+    {
+      "text": "1.1. Service Provider (\"Skytech Green\" or the \"Provider\"):"
+    },
+    {
+      "rows": [
+        [
+          "Trade Name",
+          "SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET ANONİM ŞİRKETİ (trading under the \"Skytech Green\" brand)"
+        ],
+        [
+          "Address",
+          "Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara, Türkiye"
+        ],
+        [
+          "MERSIS No",
+          "0772166121800001"
+        ],
+        [
+          "Trade Registry / No",
+          "Ankara Trade Registry Directorate / 510174"
+        ],
+        [
+          "Tax Office / Tax ID No",
+          "OSTİM Tax Office / 7721661218"
+        ],
+        [
+          "Telephone",
+          "0850 308 2600 – +90 530 127 64 35 (weekdays 09:00–18:00, Turkish time, UTC+3)"
+        ],
+        [
+          "E-mail / KEP",
+          "info@skytechgreen.com / skytechhavacilik@hs01.kep.tr"
+        ],
+        [
+          "Website",
+          "https://skytechgreen.com"
+        ]
+      ]
+    },
+    {
+      "text": "1.2. Consumer (the \"Sponsor\"): The person placing an order via the Website, identified by the name-surname, address, telephone and e-mail details provided at the time of the order. The Sponsor's details are set out in the order summary and in the copy of the agreement sent to the Sponsor by e-mail."
+    },
+    {
+      "slot": "buyer"
+    },
+    {
+      "text": "1.3. This Agreement has been concluded electronically, in accordance with the Law No. 6502 on Consumer Protection and the Distance Contracts Regulation, upon the Sponsor's confirmation of the order and completion of payment via skytechgreen.com (the \"Website\")."
+    },
+    {
+      "text": "ARTICLE 2 – DEFINITIONS",
+      "heading": true
+    },
+    {
+      "text": "For the purposes of this Agreement:"
+    },
+    {
+      "text": "Sowing: has the meaning given to it in the afforestation and regeneration circulars and technical principles of the General Directorate of Forestry and means the method of establishing a forest or regenerating an existing forest directly by the use of seed, as distinct from the planting of saplings. Sowing is preferred in particular on land where the soil depth is shallow or which is unsuitable for sapling planting due to its stony or karstic structure. Its cost is lower than that of sapling planting, and the roots of a plant developing from seed grow naturally."
+    },
+    {
+      "text": "Drone Sowing (Aerial Sowing): means the application of the Sowing method by means of an unmanned aerial vehicle (drone). Seeds are released aerially onto the Site along pre-planned, GPS-guided flight routes from a designated altitude (broadcast sowing). This method does not include tillage of the soil, burying of the seed in the soil or placement of seeds individually by hand. Seed coated with a seaweed extract mixture or seed balls containing clay and nutrients are used in order to ensure contact of the seed with the soil and its protection. Unless otherwise stated, the term \"Sowing\" in this Agreement means Drone Sowing."
+    },
+    {
+      "text": "Sowing Season: means the period between 1 November of each year and 31 March of the following year. Sowing Date: means the day or days on which the Sowing relating to the Sponsor's order is actually carried out at the Site."
+    },
+    {
+      "text": "Site: means the afforestation or regeneration area selected at the time of the order in respect of which Skytech Green is authorised to carry out Sowing under protocols executed with the General Directorate of Forestry and the relevant institutions."
+    },
+    {
+      "text": "Seed: means coated seed or a seed ball of forest tree or shrub species selected by Skytech Green according to the ecological conditions of the Site."
+    },
+    {
+      "text": "Certificate: means the participation document issued solely in electronic form (PDF) in the name of the Sponsor or of the person designated by the Sponsor, showing the scope of the order and the Sowing details."
+    },
+    {
+      "text": "Monitoring Period: means the months of April to September following the Sowing."
+    },
+    {
+      "text": "Periodic Monitoring: means the site monitoring and reporting service provided where the Sponsor separately selects it and pays the related fee, carried out twice (2) a year, in the spring and autumn months of each year, for a period of three (3) years following the Sowing."
+    },
+    {
+      "text": "Durable medium: means any medium, such as e-mail or a PDF file, which enables the Sponsor to store information sent by or to the Sponsor in a way that allows it to be examined for a reasonable period appropriate to the purpose of the information, and which allows the unchanged reproduction of the information stored."
+    },
+    {
+      "text": "ARTICLE 3 – SUBJECT MATTER OF THE AGREEMENT",
+      "heading": true
+    },
+    {
+      "text": "3.1. The subject matter of this Agreement is the Sponsor's sponsorship of the sowing, by the Drone Sowing method, of the quantity of Seed specified in the order summary onto the Site selected at the time of the order, and the electronic delivery by Skytech Green, upon performance of such service, of the Certificate and monitoring imagery to the Sponsor."
+    },
+    {
+      "text": "3.2. This Agreement is a service agreement involving reciprocal obligations. The fee paid does not constitute a donation or charitable contribution; no donation receipt within the meaning of tax legislation shall be issued."
+    },
+    {
+      "text": "3.3. The main characteristics of the service, the total price, the performance schedule and information on the right of withdrawal were notified to the Sponsor by means of the Preliminary Information Form before the conclusion of this Agreement. The Preliminary Information Form forms an integral part of this Agreement."
+    },
+    {
+      "text": "ARTICLE 4 – ORDER SUMMARY (MAIN CHARACTERISTICS AND PRICE OF THE SERVICE)",
+      "heading": true
+    },
+    {
+      "slot": "order"
+    },
+    {
+      "text": "4.1. The minimum order quantity is {{min}} Seeds."
+    },
+    {
+      "text": "4.2. Card details are not stored by Skytech Green; payment transactions are carried out by the licensed payment institution iyzico."
+    },
+    {
+      "text": "ARTICLE 5 – PERFORMANCE OF THE SERVICE",
+      "heading": true
+    },
+    {
+      "text": "5.1. No Sowing during the withdrawal period. In order not to restrict the Sponsor's right of withdrawal under Article 8, Skytech Green shall not commence the Sowing before the expiry of the withdrawal period. The Sowing shall be carried out after the expiry of the withdrawal period, within the Sowing Season specified in the order summary."
+    },
+    {
+      "text": "5.2. The Sowing Date shall be determined by Skytech Green according to weather, wind, soil moisture, flight permits and Site access conditions. The Sowing shall be carried out in compliance with the unmanned aerial vehicle legislation of the Directorate General of Civil Aviation and upon obtaining the necessary permits."
+    },
+    {
+      "text": "5.3. Electronic delivery. Skytech Green shall deliver:"
+    },
+    {
+      "text": "the order confirmation and a copy of this Agreement and the Preliminary Information Form by e-mail immediately after the order;"
+    },
+    {
+      "text": "the Certificate as a PDF by e-mail no later than 30 days after completion of the Sowing;"
+    },
+    {
+      "text": "the imagery relating to the Monitoring Period by e-mail or via the Sponsor's account during or at the end of the Monitoring Period."
+    },
+    {
+      "text": "Consistent with the environmental purpose of the sponsorship, no printed certificate, plaque or any product shipped by courier is provided."
+    },
+    {
+      "text": "5.4. The Certificate shall contain the name of the Sponsor or of the designated person, the quantity of Seed actually sown, the name and location of the Site, coordinate information, the Sowing Date and a verification code/QR code. On the publicly accessible verification page, the name and surname shall be displayed in masked form; the e-mail address shall not be displayed."
+    },
+    {
+      "text": "5.5. Periodic Monitoring (optional). If the Sponsor has selected Periodic Monitoring, Skytech Green shall capture drone imagery of the Site twice (2) a year, in spring (March–May) and autumn (September–November) of each year, six (6) times in total, for a period of three (3) years from the Sowing Date. It shall send the Sponsor a monitoring report in electronic form no later than 30 days after each monitoring visit. The report shall contain drone imagery and a qualitative assessment of the observed growth. No live broadcast or real-time monitoring is offered."
+    },
+    {
+      "text": "5.5A. Termination of Periodic Monitoring. The Sponsor may terminate Periodic Monitoring at any time, including after the expiry of the withdrawal period, by notice given by e-mail. In such case, the fee relating to the monitoring visits not yet carried out shall be refunded pro rata on the basis of the total number of monitoring visits (6) within 14 days of receipt of the notice by Skytech Green. The termination of Periodic Monitoring shall not affect the remaining provisions of this Agreement."
+    },
+    {
+      "text": "5.6. Failure to carry out the Sowing within the season. If it becomes apparent that the Sowing cannot be carried out within the Sowing Season specified in the order summary due to weather conditions, official permits, obstruction of access to the Site or any other reason, Skytech Green shall notify the Sponsor by e-mail within three (3) days of becoming aware thereof. In such case, the entire amount collected shall be refunded to the Sponsor no later than fourteen (14) days from the date of notification. Instead of a refund, the Sponsor may, at its discretion, expressly accept one of the options proposed in the same notification (postponement of the Sowing to the next Sowing Season or its performance at another equivalent Site). The Sponsor's silence shall not constitute acceptance; absent express acceptance, a refund shall be made."
+    },
+    {
+      "text": "5.7. Where Skytech Green anticipates that the Sowing cannot be carried out in the current season because the order is placed very close to the end of the Sowing Season, it shall clearly inform the Sponsor of this and that the Sowing will be carried out in the next Sowing Season before confirmation of the order. If the Sponsor accepts this by ticking a separate consent box, the Sowing Season in the order summary shall be determined accordingly."
+    },
+    {
+      "text": "ARTICLE 6 – INFORMATION ON THE NATURE OF THE SERVICE",
+      "heading": true
+    },
+    {
+      "text": "6.1. Afforestation is an activity dependent on natural conditions. Skytech Green does not guarantee the germination of the sown Seeds, their development into saplings and trees, the attainment of any particular survival rate or any particular level of carbon sequestration. Skytech Green's performance obligation is to sow the Seed onto the Site with due care in accordance with this Agreement and good forestry practice."
+    },
+    {
+      "text": "6.2. The Certificate and monitoring imagery do not constitute a carbon credit, a carbon offset certificate, a carbon neutrality certificate, an emission reduction deductible from a greenhouse gas inventory, or a donation receipt. The Certificate is a symbolic participation document; it does not constitute money or a gift voucher, cannot be redeemed for cash and is non-transferable."
+    },
+    {
+      "text": "6.3. After completion of the Sowing, events such as fire, flood, drought, grazing or third-party interference may occur at the Site. Unless Skytech Green is at fault, such events shall not mean that the service has been defectively performed. This provision does not limit the Sponsor's rights under Law No. 6502."
+    },
+    {
+      "text": "6.4. The selection of species shall be made by Skytech Green taking into account the Site conditions and the protocols of the relevant institutions. Due to the technical conditions of the Site, Skytech Green may carry out the Sowing in an equivalent section within the boundaries of the selected Site; in such case, the actual coordinate information shall be shown in the Certificate. The Sowing may be carried out at a site other than the selected Site only upon prior notice to the Sponsor and with the Sponsor's express acceptance. If the Sponsor does not accept, the entire amount shall be refunded in accordance with Article 5.6."
+    },
+    {
+      "text": "ARTICLE 7 – OBLIGATIONS OF THE SPONSOR",
+      "heading": true
+    },
+    {
+      "text": "7.1. The Sponsor acknowledges that the information provided at the time of the order is accurate. Documents that cannot be delivered due to the provision of an incorrect e-mail address shall be re-sent to the correct address upon the Sponsor's request."
+    },
+    {
+      "text": "7.2. The Sponsor may use the Certificate and imagery for personal and promotional purposes. When using such documents, it is recommended that accurate statements such as \"I sponsored the aerial drone sowing of X seeds\" be used instead of untrue statements such as \"I planted a tree\" or \"I have become carbon neutral\"."
+    },
+    {
+      "text": "7.3. The intellectual property rights in the Certificate and imagery belong to Skytech Green. The Sponsor may use them for personal and non-profit promotional purposes; the Sponsor may not sell them or alter them so as to use them in a misleading manner."
+    },
+    {
+      "text": "ARTICLE 8 – RIGHT OF WITHDRAWAL",
+      "heading": true
+    },
+    {
+      "text": "8.1. The Sponsor has the right to withdraw from this Agreement within 14 (fourteen) days from the day of its conclusion, without giving any reason and without paying any penalty. The withdrawal period begins on the day the Agreement is concluded."
+    },
+    {
+      "text": "8.2. The notice of withdrawal may be given before the expiry of the withdrawal period by any of the following means:"
+    },
+    {
+      "text": "the online withdrawal form at skytechgreen.com/cayma;"
+    },
+    {
+      "text": "e-mail to info@skytechgreen.com;"
+    },
+    {
+      "text": "written notice to the address in Article 1.1 or notice to the KEP address;"
+    },
+    {
+      "text": "the Withdrawal Form annexed to this Agreement."
+    },
+    {
+      "text": "Stating the order number in the notice expedites the process; however, if the order number is not known, the Sponsor's name and the e-mail address used for the order shall suffice. The burden of proving that the right of withdrawal was exercised within the period rests with the Sponsor."
+    },
+    {
+      "text": "8.3. All payments collected shall be refunded to the Sponsor no later than 14 (fourteen) days from the receipt of the notice of withdrawal by Skytech Green. The refund shall be made in a manner appropriate to the payment instrument used by the Sponsor and without imposing any cost on the Sponsor."
+    },
+    {
+      "text": "8.4. Since Skytech Green does not commence the Sowing before the expiry of the withdrawal period, there is no case in which the right of withdrawal cannot be exercised on the ground that performance of the service has commenced within the withdrawal period."
+    },
+    {
+      "text": "8.5. Where the right of withdrawal is exercised, any gift notification or Certificate sent to the Sponsor shall be cancelled and shown as invalid in the verification system."
+    },
+    {
+      "text": "ARTICLE 9 – NON-PERFORMANCE AND DEFECTIVE PERFORMANCE",
+      "heading": true
+    },
+    {
+      "text": "9.1. Skytech Green is obliged to perform the service in accordance with this Agreement and the order summary. In the event of defective performance of the service, the Sponsor may exercise one of the rights to have the service re-performed, to free-of-charge repair to the extent appropriate to its nature (e.g. free correction of an erroneous Certificate or report), to a price reduction proportionate to the defect or to rescind the Agreement pursuant to Article 15 of Law No. 6502."
+    },
+    {
+      "text": "9.2. If Periodic Monitoring has been selected and monitoring cannot be continued for reasons such as the termination of the Site protocol, prohibition of access to the Site or a fire at the Site, Skytech Green shall notify the Sponsor and shall refund the fee relating to the monitoring visits not carried out, pro rata on the basis of the total number of monitoring visits (6), within 14 days of such notice."
+    },
+    {
+      "text": "ARTICLE 10 – PERSONAL DATA AND COMMERCIAL COMMUNICATIONS",
+      "heading": true
+    },
+    {
+      "text": "10.1. The Sponsor's personal data shall be processed in accordance with the KVKK Privacy Notice available at skytechgreen.com/kvkk."
+    },
+    {
+      "text": "10.2. The conclusion of this Agreement does not constitute consent to the sending of commercial electronic communications. Marketing and promotional communications shall be sent only with the Sponsor's separate consent. Transactional and service-related notifications, such as the order confirmation, notification of the Sowing Date and delivery of the Certificate, fall outside this scope."
+    },
+    {
+      "text": "ARTICLE 11 – STORAGE OF AND ACCESS TO THE AGREEMENT",
+      "heading": true
+    },
+    {
+      "text": "This Agreement and the Preliminary Information Form shall be sent to the Sponsor's e-mail address on a durable medium after the order. Sponsors who are members may also access them through their accounts. Skytech Green shall retain these documents for the period prescribed by law."
+    },
+    {
+      "text": "ARTICLE 12 – COMPLAINTS AND DISPUTE RESOLUTION",
+      "heading": true
+    },
+    {
+      "text": "12.1. The Sponsor may submit complaints and requests to Skytech Green through the contact channels set out in Article 1.1."
+    },
+    {
+      "text": "12.2. In the event of a dispute, applications may be made to the Consumer Arbitration Committees at the Sponsor's place of residence or at the place where the consumer transaction was carried out, within the monetary limits announced annually by the Ministry of Trade. For disputes exceeding such limits, the Consumer Courts shall have jurisdiction, without prejudice to the provisions on mandatory mediation as a precondition to filing a lawsuit pursuant to Article 73/A of Law No. 6502. The Sponsor may also submit complaints through the Ministry of Trade's Consumer Information System (TÜBİS)."
+    },
+    {
+      "text": "ARTICLE 13 – ENTRY INTO FORCE",
+      "heading": true
+    },
+    {
+      "text": "13.1. The Sponsor acknowledges that, prior to payment, it has read the Preliminary Information Form and this Agreement and has approved each of them separately in electronic form. This Agreement shall enter into force upon completion of payment."
+    },
+    {
+      "text": "13.2. This Agreement shall be governed by the laws of the Republic of Türkiye. Matters not regulated in this Agreement shall be governed by Law No. 6502, the Distance Contracts Regulation and other applicable legislation."
+    },
+    {
+      "text": "13.3. This Agreement has been drawn up in Turkish and English. In the event of any discrepancy or conflict of interpretation between the two versions, the Turkish text shall prevail."
+    },
+    {
+      "slot": "signature"
+    },
+    {
+      "text": "ANNEX: WITHDRAWAL FORM",
+      "heading": true
+    },
+    {
+      "text": "(Complete and return this form only if you wish to withdraw from the agreement.)"
+    },
+    {
+      "text": "To: SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET A.Ş. – Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara, Türkiye – info@skytechgreen.com – skytechhavacilik@hs01.kep.tr"
+    },
+    {
+      "text": "I hereby give notice that I am exercising my right to withdraw from the agreement for the performance of the following service."
+    },
+    {
+      "rows": [
+        [
+          "Order date",
+          ""
+        ],
+        [
+          "Order number (if known)",
+          ""
+        ],
+        [
+          "Service",
+          "{{service}}"
+        ],
+        [
+          "Name and surname of the consumer",
+          ""
+        ],
+        [
+          "Address of the consumer",
+          ""
+        ],
+        [
+          "E-mail address used for the order",
+          ""
+        ],
+        [
+          "Signature of the consumer (only if sent on paper)",
+          ""
+        ],
+        [
+          "Date",
+          ""
+        ]
+      ]
+    }
+  ]
+}

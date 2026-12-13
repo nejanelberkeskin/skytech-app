@@ -2,6 +2,7 @@
 
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { usePanelDrawer } from "@/lib/hooks/use-panel-drawer";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/browser";
@@ -34,16 +35,22 @@ export default function HesabimLayout({ children }: { children: React.ReactNode 
   const [userName, setUserName] = useState<string | null>(null);
   const [userEmail, setUserEmail] = useState("");
   const [emailConfirmed, setEmailConfirmed] = useState(true);
+  const [resendError, setResendError] = useState(false);
   const [resendSent, setResendSent] = useState(false);
   const [resendLoading, setResendLoading] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const drawerRef = usePanelDrawer(sidebarOpen, () => setSidebarOpen(false));
 
   const handleResendConfirmation = async () => {
     if (!userEmail || resendLoading || resendSent) return;
     setResendLoading(true);
-    await supabase.auth.resend({ type: "signup", email: userEmail });
-    setResendLoading(false);
-    setResendSent(true);
+    setResendError(false);
+    try {
+      const { error } = await supabase.auth.resend({ type: "signup", email: userEmail });
+      if (error) throw error;
+      setResendSent(true);
+    } catch { setResendError(true); }
+    finally { setResendLoading(false); }
   };
 
   useEffect(() => {
@@ -108,12 +115,12 @@ export default function HesabimLayout({ children }: { children: React.ReactNode 
           {t("menu")}
         </button>
       </div>
-      {sidebarOpen && <div className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden" onClick={() => setSidebarOpen(false)} />}
+      {sidebarOpen && <div data-panel-backdrop className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden" onClick={() => setSidebarOpen(false)} />}
 
-      <aside
+      <aside ref={drawerRef} tabIndex={-1} role={sidebarOpen ? "dialog" : undefined} aria-modal={sidebarOpen || undefined} aria-label={t("navLabel")}
         className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[88vw] flex-col border-r border-slate-200 bg-white transition-transform duration-200 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } lg:w-64 lg:translate-x-0`}
+          sidebarOpen ? "visible translate-x-0" : "invisible -translate-x-full"
+        } lg:visible lg:w-64 lg:translate-x-0`}
       >
         <div className="flex items-center justify-between px-5 py-5">
           {logo}
@@ -191,6 +198,7 @@ export default function HesabimLayout({ children }: { children: React.ReactNode 
             >
               {resendSent ? t("resend.sent") : resendLoading ? t("resend.sending") : t("resend.send")}
             </button>
+            {resendError && <p role="alert" className="text-sm text-red-700">{t("resend.error")}</p>}
           </div>
         )}
         {children}

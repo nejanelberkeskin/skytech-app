@@ -60,9 +60,12 @@ test('043: kullanıcı yalnız kendi başvurusunu okur, yazamaz; durum kurallar�
 
 test('başvuru şeması: geçerli VKN, telefon ve yetki onayı ister', () => {
   const ok = { companyTitle: 'Örnek A.Ş.', taxId: '1234567890', taxOffice: 'Çankaya', address: 'Atatürk Bulvarı No 1', authorizedPerson: 'Ali Veli',
-    email: 'A@Ornek.com', phone: '0532 123 45 67', authority: true };
+    email: 'A@Ornek.com', phone: '0532 123 45 67', authority: true, membership: true, terms: true };
   const r = corporateApplicationSchema.safeParse(ok);
   assert.equal(r.success, true);
+  for (const key of ["terms", "membership"]) {
+    assert.equal(corporateApplicationSchema.safeParse({ ...ok, [key]: false }).success, false);
+  }
   assert.equal(r.data.email, 'a@ornek.com');
   assert.equal(corporateApplicationSchema.safeParse({ ...ok, taxId: '123' }).success, false);
   assert.equal(corporateApplicationSchema.safeParse({ ...ok, authority: false }).success, false);

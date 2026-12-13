@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { COMPANY } from "@/lib/company";
 import { buildPageMetadata } from "@/lib/seo";
 import type { PriceLocale } from "@/lib/pricing";
+import ServiceNotice from "@/components/vitrin/ServiceNotice";
 import WithdrawalForm from "@/components/vitrin/cayma/WithdrawalForm";
 import { formatReceiptDates } from "@/components/vitrin/cayma/receipt-date";
 
@@ -63,6 +64,7 @@ export default async function WithdrawalPage({ params, searchParams }: Props) {
             {t("description")}
           </p>
         </header>
+        <ServiceNotice withdrawal />
         <WithdrawalForm
           locale={locale}
           initialOrderNo={initialOrderNo}

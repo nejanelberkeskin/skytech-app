@@ -52,7 +52,7 @@ test("örnek metin: ay yerine yer tutucu", () => {
 });
 
 test("yönetim şeması: ay Nisan–Eylül ya da boş; sertifika izlemeden sonra olamaz; satıra yazılır", () => {
-  const base = { name: "Saha", work_type: "ormanlastirma_genclestirme", status: "open", capacity_seeds: 100 };
+  const base = { name: "Saha", work_type: "ormanlastirma_genclestirme", status: "open", area_hectares: 0.02, capacity_seeds: 100 };
   const ok = A.siteAdminSchema.parse({ ...base, certificate_month: 4, monitoring_month: 9 });
   assert.deepEqual([A.toLandRow(ok).certificate_month, A.toLandRow(ok).monitoring_month], [4, 9]);
   assert.equal(A.toLandRow(A.siteAdminSchema.parse(base)).certificate_month, null);

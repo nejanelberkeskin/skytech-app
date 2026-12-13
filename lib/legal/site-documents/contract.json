@@ -1,0 +1,325 @@
+{
+  "title": "Mesafeli Hizmet Sözleşmesi",
+  "blocks": [
+    {
+      "text": "MADDE 1 – TARAFLAR",
+      "heading": true
+    },
+    {
+      "text": "1.1. Hizmet Sağlayıcı (\"Skytech Green\" veya \"Sağlayıcı\"):"
+    },
+    {
+      "rows": [
+        [
+          "Unvan",
+          "SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET ANONİM ŞİRKETİ (\"Skytech Green\" markası)"
+        ],
+        [
+          "Adres",
+          "Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara"
+        ],
+        [
+          "MERSİS No",
+          "0772166121800001"
+        ],
+        [
+          "Ticaret Sicili / No",
+          "Ankara Ticaret Sicili Müdürlüğü / 510174"
+        ],
+        [
+          "Vergi Dairesi / No",
+          "OSTİM V.D. / 7721661218"
+        ],
+        [
+          "Telefon",
+          "0850 308 2600 – +90 530 127 64 35 (hafta içi 09:00–18:00)"
+        ],
+        [
+          "E-posta / KEP",
+          "info@skytechgreen.com / skytechhavacilik@hs01.kep.tr"
+        ],
+        [
+          "İnternet sitesi",
+          "https://skytechgreen.com"
+        ]
+      ]
+    },
+    {
+      "text": "1.2. Tüketici (\"Sponsor\"): Sipariş sırasında bildirilen ad-soyad, adres, telefon ve e-posta bilgileri ile tanımlanan, Site üzerinden sipariş veren kişi. Sponsor bilgileri, sipariş özetinde ve Sponsora e-posta ile gönderilen sözleşme nüshasında yer alır."
+    },
+    {
+      "slot": "buyer"
+    },
+    {
+      "text": "1.3. Bu Sözleşme, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümlerine uygun olarak, Sponsorun skytechgreen.com (\"Site\") üzerinden siparişi onaylayıp ödemeyi tamamlamasıyla elektronik ortamda kurulmuştur."
+    },
+    {
+      "text": "MADDE 2 – TANIMLAR",
+      "heading": true
+    },
+    {
+      "text": "Bu Sözleşmede geçen;"
+    },
+    {
+      "text": "Ekim: Orman Genel Müdürlüğünün ağaçlandırma ve gençleştirme tamim ve teknik esaslarındaki anlamıyla; fidan dikiminden farklı olarak, doğrudan tohum kullanılarak orman kurma veya mevcut ormanı gençleştirme yöntemidir. Ekim; özellikle toprak derinliğinin sığ olduğu, taşlı veya karstik yapısı nedeniyle fidan dikimine elverişli olmayan arazilerde tercih edilir. Fidan dikimine göre maliyeti düşüktür ve tohumdan gelişen bitkinin kökleri doğal biçimde gelişir."
+    },
+    {
+      "text": "Dron ile Ekim (Havadan Ekim): Ekim yönteminin insansız hava aracı (dron) ile uygulanmasıdır. Tohumlar, önceden planlanmış ve GPS ile yönlendirilen uçuş rotaları üzerinden, belirlenen yükseklikten Sahaya havadan bırakılır (serpme ekim). Bu yöntem toprağın işlenmesini, tohumun toprağa gömülmesini veya tek tek elle yerleştirilmesini kapsamaz. Tohumun toprakla temasını ve korunmasını sağlamak için yosun ekstraktı karışımıyla kaplanmış tohum veya kil ve besin içerikli tohum topu kullanılır. Bu Sözleşmede \"Ekim\" ifadesi, aksi belirtilmedikçe Dron ile Ekim anlamındadır."
+    },
+    {
+      "text": "Ekim Sezonu: Her yıl 1 Kasım ile izleyen yılın 31 Mart tarihleri arasındaki dönemdir. Ekim Tarihi: Sponsorun siparişine ait Ekimin Sahada fiilen yapıldığı gün veya günlerdir."
+    },
+    {
+      "text": "Takvim ayı: Büyük harfle başlayan \"Ekim\" kelimesi ve ondan türeyen terimler yukarıdaki tanımları ifade eder. Takvim ayı kastedildiğinde \"Ekim ayı\" ifadesi kullanılır."
+    },
+    {
+      "text": "Saha: Skytech Green'in Orman Genel Müdürlüğü ve ilgili kurumlarla yaptığı protokoller çerçevesinde Ekim yapma yetkisine sahip olduğu ve sipariş sırasında seçilen ormanlaştırma veya gençleştirme alanıdır."
+    },
+    {
+      "text": "Tohum: Skytech Green tarafından Sahanın ekolojik koşullarına göre seçilen orman ağacı veya çalı türlerine ait kaplamalı tohum veya tohum topudur."
+    },
+    {
+      "text": "Sertifika: Sponsorun veya Sponsorun belirlediği kişinin adına, yalnızca elektronik ortamda (PDF) düzenlenen ve siparişin kapsamını ve Ekim bilgilerini gösteren katılım belgesidir."
+    },
+    {
+      "text": "İzleme Dönemi: Ekimi izleyen Nisan–Eylül aylarıdır."
+    },
+    {
+      "text": "Dönemlik Takip: Sponsorun ayrıca seçip bedelini ödemesi halinde sunulan; Ekimi izleyen 3 (üç) yıl boyunca her yıl ilkbahar ve sonbahar aylarında olmak üzere yılda 2 (iki) kez yapılan saha takibi ve raporlama hizmetidir."
+    },
+    {
+      "text": "Kalıcı veri saklayıcısı: Sponsorun gönderdiği veya kendisine gönderilen bilgiyi, bu bilginin amacına uygun olarak makul bir süre incelemesine elverecek şekilde kaydedilmesini ve değiştirilmeden kopyalanmasını sağlayan ve bu bilgiye aynen ulaşılmasına imkân veren e-posta, PDF dosyası ve benzeri her türlü araçtır."
+    },
+    {
+      "text": "MADDE 3 – SÖZLEŞMENİN KONUSU",
+      "heading": true
+    },
+    {
+      "text": "3.1. Sözleşmenin konusu; Sponsorun sipariş özetinde belirtilen miktarda Tohumun, sipariş sırasında seçilen Sahaya Dron ile Ekim yöntemiyle ekilmesine sponsor olması ve Skytech Green'in bu hizmeti ifa ederek Sponsora Sertifika ile izleme görüntülerini elektronik ortamda teslim etmesidir."
+    },
+    {
+      "text": "3.2. Sözleşme, karşılıklı edimler içeren bir hizmet sözleşmesidir. Ödenen bedel bağış veya yardım niteliğinde değildir; vergi mevzuatı anlamında bağış makbuzu düzenlenmez."
+    },
+    {
+      "text": "3.3. Hizmete ilişkin temel nitelikler, toplam bedel, ifa takvimi ve cayma hakkı bilgileri Sponsora sözleşme kurulmadan önce Ön Bilgilendirme Formu ile bildirilmiştir. Ön Bilgilendirme Formu bu Sözleşmenin ayrılmaz parçasıdır."
+    },
+    {
+      "text": "MADDE 4 – SİPARİŞ ÖZETİ (HİZMETİN TEMEL NİTELİKLERİ VE BEDELİ)",
+      "heading": true
+    },
+    {
+      "slot": "order"
+    },
+    {
+      "text": "4.1. Asgari sipariş miktarı {{min}} Tohumdur."
+    },
+    {
+      "text": "4.2. Kart bilgileri Skytech Green tarafından saklanmaz; ödeme işlemleri lisanslı ödeme kuruluşu iyzico tarafından yürütülür."
+    },
+    {
+      "text": "MADDE 5 – HİZMETİN İFASI",
+      "heading": true
+    },
+    {
+      "text": "5.1. Cayma süresi içinde Ekim yapılmaz. Skytech Green, Sponsorun Madde 8'deki cayma hakkını kısıtlamamak için Ekimi cayma süresi sona ermeden başlatmaz. Ekim, cayma süresinin bitiminden sonra, sipariş özetinde belirtilen Ekim Sezonu içinde yapılır."
+    },
+    {
+      "text": "5.2. Ekim Tarihi; hava, rüzgar, toprak nemi, uçuş izinleri ve Saha erişim koşullarına göre Skytech Green tarafından belirlenir. Ekim, Sivil Havacılık Genel Müdürlüğünün insansız hava aracı mevzuatına uygun olarak ve gerekli izinler alınarak yapılır."
+    },
+    {
+      "text": "5.3. Elektronik teslim. Skytech Green;"
+    },
+    {
+      "text": "Sipariş onayını ve bu Sözleşme ile Ön Bilgilendirme Formunun bir nüshasını sipariş sonrasında derhal e-posta ile,"
+    },
+    {
+      "text": "Sertifikayı Ekimin tamamlanmasından itibaren en geç 30 gün içinde PDF olarak e-posta ile,"
+    },
+    {
+      "text": "İzleme Dönemine ait görüntüleri İzleme Dönemi içinde veya sonunda e-posta ile ya da Sponsorun hesabı üzerinden"
+    },
+    {
+      "text": "teslim eder. Sponsorluğun çevresel amacıyla uyumlu olarak basılı sertifika, plaket veya kargo ile gönderilen herhangi bir ürün yoktur."
+    },
+    {
+      "text": "5.4. Sertifika; Sponsorun veya bildirilen kişinin adını, fiilen ekilen Tohum miktarını, Sahanın adı ve yerini, koordinat bilgisini, Ekim Tarihini ve doğrulama kodunu/QR kodunu içerir. Kamuya açık doğrulama sayfasında ad ve soyad maskelenerek gösterilir; e-posta adresi gösterilmez."
+    },
+    {
+      "text": "5.5. Dönemlik Takip (isteğe bağlı). Sponsor Dönemlik Takibi seçmişse Skytech Green, Ekim Tarihinden itibaren 3 (üç) yıl boyunca, her yıl ilkbahar (Mart–Mayıs ayları) ve sonbahar (Eylül–Kasım ayları) olmak üzere yılda 2 (iki), toplam 6 (altı) kez Sahayı dronla görüntüler. Her takipten itibaren en geç 30 gün içinde Sponsora elektronik ortamda takip raporu gönderir. Rapor dron görüntülerini ve gözlemlenen gelişime ilişkin nitel bir değerlendirmeyi içerir. Canlı yayın veya eş zamanlı takip sunulmaz."
+    },
+    {
+      "text": "5.5A. Dönemlik Takibin sona erdirilmesi. Sponsor, cayma süresi geçtikten sonra da Dönemlik Takibi dilediği zaman e-posta ile bildirerek sona erdirebilir. Bu durumda henüz yapılmamış takiplere ilişkin bedel, toplam takip sayısı (6) esas alınarak oransal olarak, bildirimin Skytech Green'e ulaşmasından itibaren 14 gün içinde iade edilir. Dönemlik Takibin sona ermesi, Sözleşmenin diğer hükümlerini etkilemez."
+    },
+    {
+      "text": "5.6. Ekimin sezon içinde yapılamaması. Ekimin hava koşulları, resmi izinler, Saha erişiminin engellenmesi veya başka bir nedenle sipariş özetindeki Ekim Sezonu içinde yapılamayacağının anlaşılması halinde Skytech Green, bu durumu öğrendiği tarihten itibaren 3 (üç) gün içinde Sponsora e-posta ile bildirir. Bu durumda tahsil edilen tüm bedel, bildirim tarihinden itibaren en geç 14 (on dört) gün içinde Sponsora iade edilir. Sponsor dilerse iade yerine, aynı bildirimde önerilen seçeneklerden birini (Ekimin bir sonraki Ekim Sezonuna ertelenmesi veya eşdeğer başka bir Sahada yapılması) açıkça kabul edebilir. Sponsorun sessiz kalması kabul sayılmaz; açık kabul bulunmadıkça iade yapılır."
+    },
+    {
+      "text": "5.7. Skytech Green, siparişin Ekim Sezonunun bitimine çok yakın verilmesi nedeniyle Ekimin o sezonda yapılamayacağını öngörüyorsa, bu durumu ve Ekimin bir sonraki Ekim Sezonunda yapılacağını sipariş onayından önce Sponsora açıkça bildirir. Sponsorun bu durumu ayrı bir onay kutusuyla kabul etmesi halinde sipariş özetindeki Ekim Sezonu buna göre belirlenir."
+    },
+    {
+      "text": "MADDE 6 – HİZMETİN NİTELİĞİNE İLİŞKİN BİLGİLENDİRME",
+      "heading": true
+    },
+    {
+      "text": "6.1. Ormanlaştırma doğa koşullarına bağlı bir faaliyettir. Ekilen Tohumların çimlenmesi, fidana ve ağaca dönüşmesi, belirli bir yaşama oranına ulaşılması veya belirli bir karbon tutumu Skytech Green tarafından garanti edilmez. Skytech Green'in edimi, Tohumu bu Sözleşmeye ve ormancılık tekniğine uygun olarak, gereken özenle Sahaya ekmektir."
+    },
+    {
+      "text": "6.2. Sertifika ve izleme görüntüleri; karbon kredisi, karbon ofset belgesi, karbon nötr belgesi, sera gazı envanterinden düşülebilecek bir emisyon azaltımı veya bağış makbuzu değildir. Sertifika sembolik bir katılım belgesidir; para veya hediye çeki niteliği taşımaz, nakde çevrilemez ve devredilemez."
+    },
+    {
+      "text": "6.3. Ekim tamamlandıktan sonra Sahada yangın, sel, kuraklık, otlatma veya üçüncü kişi müdahalesi gibi olaylar yaşanabilir. Bu tür olaylar, Skytech Green'in kusuru bulunmadıkça hizmetin ayıplı ifa edildiği anlamına gelmez. Bu hüküm, Sponsorun 6502 sayılı Kanundan doğan haklarını sınırlamaz."
+    },
+    {
+      "text": "6.4. Tür seçimi, Saha koşulları ve ilgili kurum protokolleri dikkate alınarak Skytech Green tarafından yapılır. Skytech Green, Sahanın teknik koşulları nedeniyle Ekimi seçilen Saha sınırları içindeki eşdeğer bir bölümde yapabilir; bu durumda Sertifikada fiili koordinat bilgisi gösterilir. Ekimin seçilen Saha dışında başka bir sahada yapılması ancak Sponsora önceden bildirim yapılması ve Sponsorun açık kabulü ile mümkündür. Sponsor kabul etmezse Madde 5.6 uyarınca bedelin tamamı iade edilir."
+    },
+    {
+      "text": "MADDE 7 – SPONSORUN YÜKÜMLÜLÜKLERİ",
+      "heading": true
+    },
+    {
+      "text": "7.1. Sponsor, sipariş sırasında verdiği bilgilerin doğru olduğunu kabul eder. Hatalı e-posta adresi bildirilmesi nedeniyle teslim edilemeyen belgeler, Sponsorun talebi üzerine doğru adrese yeniden gönderilir."
+    },
+    {
+      "text": "7.2. Sponsor, Sertifikayı ve görüntüleri kişisel amaçla ve tanıtım amacıyla kullanabilir. Bu belgeleri kullanırken \"ağaç diktim\", \"karbon nötr oldum\" gibi gerçeğe aykırı ifadeler yerine \"X adet tohumun dron ile havadan ekimine sponsor oldum\" gibi doğru ifadeler kullanılması önerilir."
+    },
+    {
+      "text": "7.3. Sertifika ve görüntüler üzerindeki fikri haklar Skytech Green'e aittir. Sponsor bunları kişisel ve kâr amacı gütmeyen tanıtım amacıyla kullanabilir; satamaz veya değiştirerek yanıltıcı biçimde kullanamaz."
+    },
+    {
+      "text": "MADDE 8 – CAYMA HAKKI",
+      "heading": true
+    },
+    {
+      "text": "8.1. Sponsor, sözleşmenin kurulduğu günden itibaren 14 (on dört) gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayma hakkına sahiptir. Cayma süresi sözleşmenin kurulduğu gün başlar."
+    },
+    {
+      "text": "8.2. Cayma bildirimi, cayma süresi dolmadan aşağıdaki yollardan biriyle yapılabilir:"
+    },
+    {
+      "text": "skytechgreen.com/cayma adresindeki çevrim içi cayma formu,"
+    },
+    {
+      "text": "info@skytechgreen.com adresine e-posta,"
+    },
+    {
+      "text": "Madde 1.1'deki adrese yazılı bildirim veya KEP adresine bildirim,"
+    },
+    {
+      "text": "Bu Sözleşmenin ekindeki Cayma Formu."
+    },
+    {
+      "text": "Bildirimde sipariş numarasının yer alması işlemi hızlandırır; ancak sipariş numarası bilinmiyorsa Sponsorun adı ve siparişte kullandığı e-posta adresi yeterlidir. Cayma hakkının süresi içinde kullanıldığını ispat yükü Sponsora aittir."
+    },
+    {
+      "text": "8.3. Cayma bildiriminin Skytech Green'e ulaşmasından itibaren en geç 14 (on dört) gün içinde, tahsil edilen tüm ödemeler Sponsora iade edilir. İade, Sponsorun ödemede kullandığı ödeme aracına uygun şekilde ve Sponsora herhangi bir masraf yüklenmeden yapılır."
+    },
+    {
+      "text": "8.4. Skytech Green, Ekimi cayma süresi dolmadan başlatmadığından hizmetin ifasına cayma süresi içinde başlanmış olması nedeniyle cayma hakkının kullanılamaması söz konusu değildir."
+    },
+    {
+      "text": "8.5. Cayma hakkının kullanılması halinde, varsa Sponsora gönderilmiş hediye bildirimi veya Sertifika iptal edilir ve doğrulama sisteminde geçersiz olarak gösterilir."
+    },
+    {
+      "text": "MADDE 9 – İFA EDİLMEME VE AYIPLI İFA",
+      "heading": true
+    },
+    {
+      "text": "9.1. Skytech Green, hizmeti bu Sözleşmeye ve sipariş özetine uygun olarak ifa etmekle yükümlüdür. Hizmetin ayıplı ifa edilmesi halinde Sponsor, 6502 sayılı Kanunun 15. maddesi uyarınca hizmetin yeniden görülmesi, niteliğine uygun düştüğü ölçüde ücretsiz onarım (ör. hatalı Sertifika veya raporun ücretsiz düzeltilmesi), ayıp oranında bedelden indirim veya sözleşmeden dönme haklarından birini kullanabilir."
+    },
+    {
+      "text": "9.2. Dönemlik Takip seçilmiş ve Saha protokolünün sona ermesi, Sahaya erişimin yasaklanması veya Sahada yangın gibi nedenlerle takip sürdürülemiyorsa Skytech Green durumu Sponsora bildirir ve yapılamayan takiplere ilişkin bedeli, toplam takip sayısı (6) esas alınarak oransal olarak, bildirimden itibaren 14 gün içinde iade eder."
+    },
+    {
+      "text": "MADDE 10 – KİŞİSEL VERİLER VE TİCARİ İLETİLER",
+      "heading": true
+    },
+    {
+      "text": "10.1. Sponsorun kişisel verileri, skytechgreen.com/kvkk adresindeki KVKK Aydınlatma Metni çerçevesinde işlenir."
+    },
+    {
+      "text": "10.2. Bu Sözleşmenin kurulması, ticari elektronik ileti gönderilmesine onay anlamına gelmez. Kampanya ve tanıtım iletileri yalnızca Sponsorun ayrıca vereceği onayla gönderilir. Sipariş onayı, Ekim Tarihi bildirimi ve Sertifika teslimi gibi hizmete ilişkin işlem bildirimleri bu kapsamda değildir."
+    },
+    {
+      "text": "MADDE 11 – SÖZLEŞMENİN SAKLANMASI VE ERİŞİM",
+      "heading": true
+    },
+    {
+      "text": "Bu Sözleşme ve Ön Bilgilendirme Formu, sipariş sonrasında Sponsorun e-posta adresine kalıcı veri saklayıcısı ile gönderilir. Üye olan Sponsorlar ayrıca hesaplarından erişebilir. Skytech Green, bu belgeleri mevzuatta öngörülen süre boyunca saklar."
+    },
+    {
+      "text": "MADDE 12 – ŞİKÂYET VE UYUŞMAZLIK ÇÖZÜMÜ",
+      "heading": true
+    },
+    {
+      "text": "12.1. Sponsor, şikâyet ve taleplerini Madde 1.1'deki iletişim kanalları üzerinden Skytech Green'e iletebilir."
+    },
+    {
+      "text": "12.2. Uyuşmazlıklarda, Ticaret Bakanlığınca her yıl ilan edilen parasal sınırlar dahilinde Sponsorun yerleşim yerindeki veya tüketici işleminin yapıldığı yerdeki Tüketici Hakem Heyetlerine başvurulabilir. Bu sınırları aşan uyuşmazlıklarda, 6502 sayılı Kanun m.73/A uyarınca dava şartı arabuluculuk hükümleri saklı kalmak üzere Tüketici Mahkemeleri yetkilidir. Sponsor, şikâyetlerini Ticaret Bakanlığının Tüketici Bilgi Sistemi (TÜBİS) üzerinden de iletebilir."
+    },
+    {
+      "text": "MADDE 13 – YÜRÜRLÜK",
+      "heading": true
+    },
+    {
+      "text": "13.1. Sponsor, ödeme öncesinde Ön Bilgilendirme Formunu ve bu Sözleşmeyi okuduğunu ve ayrı ayrı elektronik ortamda onayladığını kabul eder. Sözleşme, ödemenin tamamlanmasıyla yürürlüğe girer."
+    },
+    {
+      "text": "13.2. Bu Sözleşme Türk hukukuna tabidir. Bu Sözleşmede düzenlenmeyen hususlarda 6502 sayılı Kanun, Mesafeli Sözleşmeler Yönetmeliği ve ilgili diğer mevzuat hükümleri uygulanır."
+    },
+    {
+      "text": "13.3. İşbu Sözleşme Türkçe ve İngilizce olarak düzenlenebilir. İki metin arasında herhangi bir çelişki veya yorum farkı bulunması halinde Türkçe metin esas alınır."
+    },
+    {
+      "slot": "signature"
+    },
+    {
+      "text": "EK: CAYMA FORMU",
+      "heading": true
+    },
+    {
+      "text": "(Bu form, yalnızca sözleşmeden cayma hakkı kullanılmak istenildiğinde doldurulup gönderilecektir.)"
+    },
+    {
+      "text": "Kime: SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET A.Ş. – Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara – info@skytechgreen.com – skytechhavacilik@hs01.kep.tr"
+    },
+    {
+      "text": "Bu formla aşağıdaki hizmetin ifasına ilişkin sözleşmeden cayma hakkımı kullandığımı bildiririm."
+    },
+    {
+      "rows": [
+        [
+          "Sipariş tarihi",
+          ""
+        ],
+        [
+          "Sipariş numarası (biliniyorsa)",
+          ""
+        ],
+        [
+          "Hizmet",
+          "{{service}}"
+        ],
+        [
+          "Tüketicinin adı ve soyadı",
+          ""
+        ],
+        [
+          "Tüketicinin adresi",
+          ""
+        ],
+        [
+          "Siparişte kullanılan e-posta adresi",
+          ""
+        ],
+        [
+          "Tüketicinin imzası (yalnızca kâğıt üzerinde gönderiliyorsa)",
+          ""
+        ],
+        [
+          "Tarih",
+          ""
+        ]
+      ]
+    }
+  ]
+}

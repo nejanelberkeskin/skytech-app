@@ -34,14 +34,14 @@
     "badge": "Ormanlaştırma · Gençleştirme · İzleme",
     "headlineLine1": "Doğayı Teknolojiyle",
     "headlineLine2": "Yeşertiyoruz",
-    "subtitle": "Yangından etkilenmiş ve ulaşılması zor sahalara dronla tohum bırakıyoruz. Saha seçimini, uygulama takvimini ve yayımlanan çalışma kayıtlarını inceleyebilirsiniz.",
+    "subtitle": "Yangından etkilenmiş ve ulaşılması zor sahalara dronla tohum ekiyoruz. Saha seçimini, uygulama takvimini ve yayımlanan çalışma kayıtlarını inceleyebilirsiniz.",
     "ctaPrimary": "Satın Al",
     "ctaSecondary": "Kurumsal Çözümler",
     "trustForestRegions": "Orman Bölge Müdürlükleri ile koordineli",
     "trustAnnualReport": "Dronla yıllık izleme",
     "trustCertificate": "Katılım Sertifikası",
     "discover": "Keşfet",
-    "backgroundAlt": "Dronla tohum bırakılan orman sahası",
+    "backgroundAlt": "Dronla tohum ekilen orman sahası",
     "ctaRequest": "Talep Oluştur"
   },
   "valueCards": {
@@ -50,9 +50,9 @@
     "items": {
       "zeroFootprint": {
         "title": "Havadan Uygulama",
-        "description": "Dronla bırakma, tohumların hedef noktaya ulaştırılmasında yerde hareket etme ihtiyacını azaltmayı amaçlar. Saha hazırlığı ve izleme gereksinimleri ayrıca değerlendirilir.",
+        "description": "Dronla ekim, tohumların hedef noktaya ulaştırılmasında yerde hareket etme ihtiyacını azaltmayı amaçlar. Saha hazırlığı ve izleme gereksinimleri ayrıca değerlendirilir.",
         "stat": "Dron",
-        "statLabel": "Planlı bırakma"
+        "statLabel": "Planlı ekim"
       },
       "transparentSupply": {
         "title": "Şeffaf Tedarik Zinciri",
@@ -85,8 +85,8 @@
         "description": "Sahanın konumu, arazi yapısı ve çalışma koşulları değerlendirilir. Uygulama rotası ve gerekli izin süreçleri bu değerlendirmeye göre planlanır."
       },
       "distribution": {
-        "title": "Dronla Bırakma",
-        "description": "Tohumlar planlanan rota boyunca dronla bırakılır. Uçuş süresi ve bırakılabilecek miktar, saha ve operasyon koşullarına göre değişir."
+        "title": "Dronla Ekim",
+        "description": "Tohumlar planlanan rota boyunca dronla ekilir. Uçuş süresi ve ekilebilecek miktar, saha ve operasyon koşullarına göre değişir."
       },
       "monitoring": {
         "title": "Yıllık İzleme ve Raporlama",
@@ -103,11 +103,11 @@
       "fire": {
         "label": "Yangın Sonrası",
         "title": "Yanan Ormanları Yeniden Yeşertiyoruz",
-        "description": "Yangından etkilenmiş sahalarda uygulama, saha değerlendirmesi ve izin süreçlerine göre planlanır. Bırakma çalışması ile sonraki gelişim ve izleme kayıtları ayrı ayrı takip edilir.",
+        "description": "Yangından etkilenmiş sahalarda uygulama, saha değerlendirmesi ve izin süreçlerine göre planlanır. Ekim çalışması ile sonraki gelişim ve izleme kayıtları ayrı ayrı takip edilir.",
         "bullets": [
           "Saha koşullarına göre yöntem seçimi",
           "Uygulama öncesi izin ve rota planlaması",
-          "Bırakma çalışmasının kaydı",
+          "Ekim çalışmasının kaydı",
           "Takvime bağlı izleme ve raporlama"
         ],
         "stat": "Saha",
@@ -121,7 +121,7 @@
             "items": [
               {
                 "title": "Yöntem ve erişim",
-                "description": "Dronla bırakma, tohumların hedef noktaya ulaştırılmasında yerde hareket etme ihtiyacını azaltmayı amaçlar. Saha hazırlığı ve izleme gereksinimleri ayrıca değerlendirilir."
+                "description": "Dronla ekim, tohumların hedef noktaya ulaştırılmasında yerde hareket etme ihtiyacını azaltmayı amaçlar. Saha hazırlığı ve izleme gereksinimleri ayrıca değerlendirilir."
               }
             ]
           },
@@ -142,8 +142,8 @@
             "title": "Uygulama",
             "items": [
               {
-                "title": "Bırakma planı",
-                "description": "Tohumlar planlanan rota boyunca dronla bırakılır. Uçuş süresi ve bırakılabilecek miktar, saha ve operasyon koşullarına göre değişir."
+                "title": "Ekim planı",
+                "description": "Tohumlar planlanan rota boyunca dronla ekilir. Uçuş süresi ve ekilebilecek miktar, saha ve operasyon koşullarına göre değişir."
               }
             ]
           }
@@ -165,7 +165,7 @@
       "carbon": {
         "label": "Kurumsal Katılım",
         "title": "Kurumlar İçin Toplu Katılım ve Raporlama",
-        "description": "Şirketiniz adına Proje Uygulama Sahalarına tohum bıraktırın. Çalışmanın sahasını, alanını, türünü, tarihini ve görüntülerini içeren Faaliyet Raporu'nu sürdürülebilirlik raporlarınızın doğa ve toplumsal katkı bölümlerinde destekleyici belge olarak kullanın.",
+        "description": "Şirketiniz adına Proje Uygulama Sahalarına tohum ektirin. Çalışmanın sahasını, alanını, türünü, tarihini ve görüntülerini içeren Faaliyet Raporu'nu sürdürülebilirlik raporlarınızın doğa ve toplumsal katkı bölümlerinde destekleyici belge olarak kullanın.",
         "bullets": [
           "Şirket adına düzenlenen Katılım Sertifikası",
           "Saha, hektar, tür, tarih ve görüntü içeren Faaliyet Raporu",
@@ -202,6 +202,7 @@
       "sites": "Proje Uygulama Sahaları"
     },
     "legal": {
+      "documents": "Sözleşmeler ve Formlar",
       "privacy": "Gizlilik Politikası",
       "terms": "Kullanım Koşulları",
       "kvkk": "KVKK",
@@ -221,7 +222,7 @@
     "sectionBadge": "Türler",
     "sectionTitleLine": "Dört Yerli",
     "sectionTitleAccent": "Türümüz",
-    "sectionSubtitle": "Her tür, bırakıldığı bölgenin iklim ve toprak yapısına göre seçilir. Tohumlarımız Orman Bölge Müdürlükleri tedariklidir.",
+    "sectionSubtitle": "Her tür, ekildiği bölgenin iklim ve toprak yapısına göre seçilir. Tohumlarımız Orman Bölge Müdürlükleri tedariklidir.",
     "footnote": "Tohumun türü, orijini ve tedarik bilgileri saha ve çalışma kayıtlarıyla birlikte değerlendirilir. Yayımlanan bilgileri ilgili saha sayfasından izleyebilirsiniz.",
     "typeLabel": "Tür {number}",
     "labels": {
@@ -293,18 +294,18 @@
     "badge": "Avantajlar",
     "title": "Skytech Green Farkı",
     "titleAccent": "Altı Temel Üstünlük",
-    "subtitle": "Geleneksel ağaçlandırmadan dronla tohum bırakmaya, her noktada ölçülebilir avantaj sağlıyoruz.",
+    "subtitle": "Geleneksel ağaçlandırmadan dronla tohum ekime, her noktada ölçülebilir avantaj sağlıyoruz.",
     "items": {
       "speed": {
         "title": "Hızlı Uygulama",
-        "description": "Tohumlar planlanan rota boyunca dronla bırakılır. Uçuş süresi ve bırakılabilecek miktar, saha ve operasyon koşullarına göre değişir."
+        "description": "Tohumlar planlanan rota boyunca dronla ekilir. Uçuş süresi ve ekilebilecek miktar, saha ve operasyon koşullarına göre değişir."
       },
       "noDamage": {
         "title": "Yerde Hareket İhtiyacı",
-        "description": "Dronla bırakma, tohumların hedef noktaya ulaştırılmasında yerde hareket etme ihtiyacını azaltmayı amaçlar. Saha hazırlığı ve izleme gereksinimleri ayrıca değerlendirilir."
+        "description": "Dronla ekim, tohumların hedef noktaya ulaştırılmasında yerde hareket etme ihtiyacını azaltmayı amaçlar. Saha hazırlığı ve izleme gereksinimleri ayrıca değerlendirilir."
       },
       "transparency": {
-        "title": "Tam Şeffaflık",
+        "title": "Saha kayıtları",
         "description": "Tohumun türü, orijini ve tedarik bilgileri saha ve çalışma kayıtlarıyla birlikte değerlendirilir. Yayımlanan bilgileri ilgili saha sayfasından izleyebilirsiniz."
       },
       "monitoring": {
@@ -338,9 +339,9 @@
       }
     },
     "skytech": {
-      "imageAlt": "Skytech Green — dronla tohum bırakma",
+      "imageAlt": "Skytech Green — dronla tohum ekim",
       "items": {
-        "access": "Planlanan saha üzerinde dronla bırakma",
+        "access": "Planlanan saha üzerinde dronla ekim",
         "noTrace": "Tohumu ulaştırmak için yerde erişim ihtiyacının azaltılması",
         "verified": "Tohumun tür ve tedarik bilgilerinin kaydı",
         "reporting": "Dronla yıllık izleme ve Faaliyet Raporu",
@@ -385,7 +386,7 @@
     "badge": "Sıkça Sorulanlar",
     "titleLine1": "Aklınızdaki",
     "titleAccent": "Tüm Sorular",
-    "subtitle": "Kaplamalı tohumdan dronla bırakmaya, sertifikadan raporlamaya — merak edilenler burada.",
+    "subtitle": "Kaplamalı tohumdan dronla ekime, sertifikadan raporlamaya — merak edilenler burada.",
     "faqs": {
       "seedBall": {
         "question": "Tohum Topu Teknolojisi nedir, nasıl çalışır?",
@@ -396,19 +397,19 @@
         "answer": "Tohumun türü, orijini ve tedarik bilgileri saha ve çalışma kayıtlarıyla birlikte değerlendirilir. Yayımlanan bilgileri ilgili saha sayfasından izleyebilirsiniz."
       },
       "droneEfficiency": {
-        "question": "Dronla tohum bırakma ne kadar verimli?",
-        "answer": "Tohumlar planlanan rota boyunca dronla bırakılır. Uçuş süresi ve bırakılabilecek miktar, saha ve operasyon koşullarına göre değişir."
+        "question": "Dronla tohum ekim ne kadar verimli?",
+        "answer": "Tohumlar planlanan rota boyunca dronla ekilir. Uçuş süresi ve ekilebilecek miktar, saha ve operasyon koşullarına göre değişir."
       },
       "tracking": {
-        "question": "Bırakılan tohumların gelişimini nasıl takip edebilirim?",
+        "question": "Ekilen tohumların gelişimini nasıl takip edebilirim?",
         "answer": "Sahalar her yıl dronla yeniden görüntülenir. Kararlaştırılan izleme takviminde çalışmanın görüntülerini herkese açık bir video olarak yayımlar, bağlantısını e-postayla göndeririz. Kurumlar için sonuçlar ayrıca Faaliyet Raporu'nda toplanır."
       },
       "certificate": {
         "question": "Katılım Sertifikası nedir?",
-        "answer": "Tohumlar sahaya bırakıldıktan sonra e-postayla bir Katılım Sertifikası göndeririz. Sertifikada seçtiğiniz ad, saha, tarih ve tohum adedi yer alır; sosyal medyada paylaşabilirsiniz. Sertifika bir bağış makbuzu değildir ve vergi indirimi sağlamaz."
+        "answer": "Tohumlar sahaya ekildikten sonra e-postayla bir Katılım Sertifikası göndeririz. Sertifikada seçtiğiniz ad, saha, tarih ve tohum adedi yer alır; sosyal medyada paylaşabilirsiniz. Sertifika bir bağış makbuzu değildir ve vergi indirimi sağlamaz."
       },
       "minOrder": {
-        "question": "En az kaç tohum bıraktırabilirim?",
+        "question": "En az kaç tohum ektirebilirim?",
         "answer": "En az {min} tohum ile katılabilirsiniz. Hazır seçeneklerden birini kullanabilir ya da adedi kendiniz belirleyebilirsiniz; güncel bedel, saha seçtikten sonra katılım adımlarında gösterilir."
       },
       "b2bIntegration": {
@@ -420,12 +421,12 @@
         "answer": "Evet. Sertifikada görünecek adı siz belirlersiniz; sevdiğiniz birinin adını yazarak Katılım Sertifikası'nı ona armağan edebilirsiniz."
       },
       "species": {
-        "question": "Hangi türün tohumunun bırakılacağını ben mi seçiyorum?",
-        "answer": "Hayır. Tür; sahanın iklimine, toprağına ve doğal bitki örtüsüne göre uzman ekibimizce belirlenir. Her sahanın sayfasında hangi türün bırakıldığını ve nedenini görebilirsiniz."
+        "question": "Hangi türün tohumunun ekileceğini ben mi seçiyorum?",
+        "answer": "Hayır. Tür; sahanın iklimine, toprağına ve doğal bitki örtüsüne göre uzman ekibimizce belirlenir. Her sahanın sayfasında hangi türün ekildiğini ve nedenini görebilirsiniz."
       },
       "calendar": {
-        "question": "Tohumlar ne zaman bırakılıyor?",
-        "answer": "Bırakma çalışmaları Kasım–Mart arasında yapılır; tohumun yağışla buluşması için en uygun dönem budur. Nisan–Eylül arasında sahalar incelenir, izlenir ve raporlanır. Kararlaştırılan izleme takviminde çalışmanın görüntülerini paylaşırız."
+        "question": "Tohumlar ne zaman ekiliyor?",
+        "answer": "Ekim çalışmaları Kasım–Mart arasında yapılır; tohumun yağışla buluşması için en uygun dönem budur. Nisan–Eylül arasında sahalar incelenir, izlenir ve raporlanır. Kararlaştırılan izleme takviminde çalışmanın görüntülerini paylaşırız."
       },
       "hectare": {
         "question": "Hektar ne demek?",
@@ -437,7 +438,7 @@
       },
       "notDonation": {
         "question": "Bu bir bağış mı?",
-        "answer": "Hayır. Skytech Green'de satın aldığınız şey bir hizmettir: seçtiğiniz sahaya, belirlediğiniz adette yosun ekstraktı kaplamalı tohumun dronla bırakılması. Hizmet bedeli karşılığında fatura düzenlenir; ödemeniz bağış sayılmaz ve vergi indirimi sağlamaz."
+        "answer": "Hayır. Skytech Green'de satın aldığınız şey bir hizmettir: seçtiğiniz sahaya, belirlediğiniz adette yosun ekstraktı kaplamalı tohumun dronla ekilmesi. Hizmet bedeli karşılığında fatura düzenlenir; ödemeniz bağış sayılmaz ve vergi indirimi sağlamaz."
       },
       "payment": {
         "question": "Ödemeyi nasıl yaparım?",
@@ -445,19 +446,19 @@
       },
       "withdrawal": {
         "question": "Siparişten cayabilir miyim?",
-        "answer": "Evet. Ödemenizin onaylandığı tarihten itibaren 14 gün içinde, hiçbir gerekçe göstermeden cayabilirsiniz. Bildirimi sitedeki cayma formundan ya da e-postayla yapmanız yeterlidir; ödediğiniz bedelin tamamı 14 gün içinde ödemede kullandığınız araca tek seferde iade edilir. Tohum bırakma, cayma süresi dolmadan yapılmaz."
+        "answer": "Evet. Sözleşmenin kurulduğu günden itibaren 14 gün içinde, hiçbir gerekçe göstermeden cayabilirsiniz. Bildirimi sitedeki cayma formundan ya da e-postayla yapmanız yeterlidir; ödediğiniz bedelin tamamı 14 gün içinde ödemede kullandığınız araca tek seferde iade edilir. Tohum ekimi, cayma süresi dolmadan yapılmaz."
       },
       "invoice": {
         "question": "Faturam ne zaman gelir?",
         "answer": "Faturanız, vergi mevzuatına uygun yasal sürede düzenlenip e-postayla iletilir."
       },
       "nonPerformance": {
-        "question": "Bırakma yapılamazsa ne olur?",
+        "question": "Ekim yapılamazsa ne olur?",
         "answer": "Sözleşmenizde kesin bir son tarih yazar. Hava koşulları, idari kararlar ya da sahaya erişimin engellenmesi gibi nedenlerle çalışma yapılamazsa durumu size bildiririz; ödediğiniz bedelin tamamını 14 gün içinde iade eder ya da onaylarsanız hizmeti başka bir sahada veya izleyen sezonda yerine getiririz. Sessiz kalmanız başka bir saha ya da sezon önerisinin kabulü sayılmaz."
       },
       "orderStatus": {
         "question": "Siparişimin durumunu nereden görürüm?",
-        "answer": "Sipariş teyidi e-postanızdaki size özel bağlantıdan; üyeyseniz Hesabım → Siparişlerim sayfasından. Sayfada siparişinizin aşaması, belgeleriniz, bırakma tarihi, Katılım Sertifikanız ve yayımlandığında çalışmanın görüntüleri yer alır. Bağlantıyı başkalarıyla paylaşmayın."
+        "answer": "Sipariş teyidi e-postanızdaki size özel bağlantıdan; üyeyseniz Hesabım → Siparişlerim sayfasından. Sayfada siparişinizin aşaması, belgeleriniz, ekim tarihi, Katılım Sertifikanız ve yayımlandığında çalışmanın görüntüleri yer alır. Bağlantıyı başkalarıyla paylaşmayın."
       }
     }
   },
@@ -472,7 +473,7 @@
       },
       "flight": {
         "title": "Dronla Sahaya",
-        "desc": "Dron, planlanan rota üzerinde uçar ve tohumları belirlenen noktalara bırakır. Yaya ulaşılması zor yamaçlara da erişir."
+        "desc": "Dron, planlanan rota üzerinde uçar ve tohumları belirlenen noktalara eker. Yaya ulaşılması zor yamaçlara da erişir."
       },
       "soil": {
         "title": "Toprakla Buluşma",
@@ -507,7 +508,7 @@
         "tag": "Kurumlar",
         "description": "Kurumunuz adına toplu katılım: çalışanlarınız ve iş ortaklarınız için Katılım Sertifikaları, kurumunuz için Faaliyet Raporu.",
         "features": [
-          "Toplu adetlerde tohum bıraktırma",
+          "Toplu adetlerde tohum ekim",
           "Çalışanlar ve iş ortakları için ayrı Katılım Sertifikaları",
           "Saha, alan, tür ve tarih bilgisini içeren Faaliyet Raporu",
           "Çalışmanın görüntüleri ve saha videosu",
@@ -516,14 +517,14 @@
         "cta": "Bilgi Al"
       },
       "site": {
-        "name": "Sahaya Tohum Bıraktırın",
+        "name": "Sahaya Tohum Ektirin",
         "tag": "Bireysel ve kurumsal",
-        "description": "Yangından etkilenmiş bir Proje Uygulama Sahası seçin; yosun ekstraktı kaplamalı tohumları dron ekibimiz sizin adınıza sahaya bıraksın.",
+        "description": "Yangından etkilenmiş bir Proje Uygulama Sahası seçin; yosun ekstraktı kaplamalı tohumları dron ekibimiz sizin adınıza sahaya eksin.",
         "features": [
           "Sahayı siz seçersiniz; tür sahaya göre belirlenir",
           "En az {min} tohum, dilediğiniz adette",
           "Adınıza düzenlenen Katılım Sertifikası",
-          "Bırakma Kasım–Mart, izleme Nisan–Eylül",
+          "Ekim Kasım–Mart, izleme Nisan–Eylül",
           "Kararlaştırılan izleme takviminde çalışmanın görüntüleri"
         ],
         "cta": "Saha Seçin"
@@ -531,11 +532,11 @@
       "ownLand": {
         "name": "Kendi Arazim İçin",
         "tag": "Arazi sahipleri",
-        "description": "Yanmış, bozulmuş ya da atıl araziniz için başvurun; keşfi, tür seçimini ve dronla tohum bırakmayı ekibimiz planlasın.",
+        "description": "Yanmış, bozulmuş ya da atıl araziniz için başvurun; keşfi, tür seçimini ve dronla tohum ekimi ekibimiz planlasın.",
         "features": [
           "Arazinize özel keşif ve planlama",
           "İklime ve toprağa uygun yerli tür seçimi",
-          "Dronla tohum bırakma",
+          "Dronla tohum ekim",
           "Arazinize göre hazırlanan teklif"
         ],
         "cta": "Başvuru Yapın"
@@ -554,7 +555,7 @@
   "aboutPage": {
     "meta": {
       "title": "Hakkımızda — Bilim, Teknoloji ve Doğa",
-      "description": "Skytech Green markasının hikâyesi, dronla tohum bırakma yaklaşımı ve hizmeti sunan Skytech Havacılık ve Teknoloji Sanayi Ticaret A.Ş. hakkında bilgi."
+      "description": "Skytech Green markasının hikâyesi, dronla tohum ekim yaklaşımı ve hizmeti sunan Skytech Havacılık ve Teknoloji Sanayi Ticaret A.Ş. hakkında bilgi."
     },
     "breadcrumb": {
       "label": "Hakkımızda"
@@ -569,7 +570,7 @@
       "titleLead": "Yangın Sonrası",
       "titleAccent": "Bir Doğa Çağrısı",
       "paragraph1": "Skytech Green fikrinin başlangıcı 2021 Akdeniz orman yangınlarına uzanır. Hizmeti sunan SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET A.Ş. ise 7 Mayıs 2024 tarihinde tescil edilmiştir.",
-      "paragraph2": "Bugün <brand>Skytech Green</brand>, Türkiye'de üç bölgedeki Proje Uygulama Sahalarında dronla tohum bırakıyor; kurumların ve bireylerin, yangından etkilenmiş sahaların yeniden ormanlaşmasına katılmasını sağlıyor.",
+      "paragraph2": "Bugün <brand>Skytech Green</brand>, Türkiye'de üç bölgedeki Proje Uygulama Sahalarında dronla tohum ekiyor; kurumların ve bireylerin, yangından etkilenmiş sahaların yeniden ormanlaşmasına katılmasını sağlıyor.",
       "imageCaption": "Saha Ekibimiz"
     },
     "timeline": {
@@ -647,7 +648,7 @@
     },
     "cta": {
       "title": "Bu Yolculukta <accent>Bize Katılın</accent>",
-      "subtitle": "Bir saha seçin, tohum bıraktırın; çalışmayı raporlarla ve görüntülerle izleyin.",
+      "subtitle": "Bir saha seçin, tohum ektirin; çalışmayı raporlarla ve görüntülerle izleyin.",
       "primaryEnabled": "Satın Al",
       "primaryDisabled": "Yakında",
       "secondary": "Bize Ulaşın",
@@ -714,7 +715,7 @@
   "seedBallPage": {
     "meta": {
       "title": "Tohum Topu — Bir Kürede Koca Bir Orman",
-      "description": "Tohum topunun bileşenleri, hazırlanması ve dronla bırakma hizmeti. Kaplamalı tohumdan farkını ve saha koşullarının önemini inceleyin.",
+      "description": "Tohum topunun bileşenleri, hazırlanması ve dronla ekim hizmeti. Kaplamalı tohumdan farkını ve saha koşullarının önemini inceleyin.",
       "imageAlt": "Tohum topu yakın çekim — kil küre, çatlak ve filiz"
     },
     "breadcrumb": {
@@ -722,7 +723,7 @@
     },
     "schema": {
       "name": "Tohum Topu Üretimi ve Tedariki",
-      "description": "Saha planına göre seçilen tohum toplarının dronla bırakılması hizmeti."
+      "description": "Saha planına göre seçilen tohum toplarının dronla ekilmesi hizmeti."
     },
     "hero": {
       "title": "Bir Kürede Koca Bir Orman",
@@ -793,13 +794,13 @@
         "label": "Ortalama Yaşam"
       },
       "season": {
-        "label": "Bırakma Sezonu",
+        "label": "Ekim Sezonu",
         "value": "Kasım–Mart"
       }
     },
     "cta": {
-      "title": "Bir Sahaya <grad>Tohum</grad> Bıraktırın",
-      "titleRequest": "Bir Sahaya <grad>Tohum</grad> Bıraktırın",
+      "title": "Bir Sahaya <grad>Tohum</grad> Ektirin",
+      "titleRequest": "Bir Sahaya <grad>Tohum</grad> Ektirin",
       "subtitle": "Bir Proje Uygulama Sahası seçin ya da kendi araziniz için başvurun; tohumları dronla biz bırakalım.",
       "buttonOrder": "Satın Al",
       "buttonSoon": "Yakında",
@@ -808,26 +809,26 @@
   },
   "droneTechPage": {
     "meta": {
-      "title": "Dron Teknolojisi — Planlı Tohum Bırakma",
-      "description": "Tohumlar planlanan rota boyunca dronla bırakılır. Uçuş süresi ve bırakılabilecek miktar, saha ve operasyon koşullarına göre değişir.",
-      "imageAlt": "Skytech Green tohum bırakma dronu"
+      "title": "Dron Teknolojisi — Planlı Tohum Ekim",
+      "description": "Tohumlar planlanan rota boyunca dronla ekilir. Uçuş süresi ve ekilebilecek miktar, saha ve operasyon koşullarına göre değişir.",
+      "imageAlt": "Skytech Green tohum ekim dronu"
     },
     "breadcrumb": {
       "label": "Dron Teknolojisi"
     },
     "schema": {
       "name": "Dron ile Ağaçlandırma Hizmeti",
-      "description": "Tohumlar planlanan rota boyunca dronla bırakılır. Uçuş süresi ve bırakılabilecek miktar, saha ve operasyon koşullarına göre değişir."
+      "description": "Tohumlar planlanan rota boyunca dronla ekilir. Uçuş süresi ve ekilebilecek miktar, saha ve operasyon koşullarına göre değişir."
     },
     "hero": {
-      "title": "Dronla Planlı Tohum Bırakma",
-      "subtitle": "GPS hassasiyetli dronlarla, insan adımının ulaşamadığı bölgelere tohum bırakıyoruz."
+      "title": "Dronla Planlı Tohum Ekim",
+      "subtitle": "GPS hassasiyetli dronlarla, insan adımının ulaşamadığı bölgelere tohum ekiyoruz."
     },
     "system": {
       "badge": "Dron Sistemi",
       "heading": "<grad>Otonom Dron Filomuz</grad> Sahada",
-      "p1": "Tohumlar planlanan rota boyunca dronla bırakılır. Uçuş süresi ve bırakılabilecek miktar, saha ve operasyon koşullarına göre değişir.",
-      "p2": "Dronla bırakma, tohumların hedef noktaya ulaştırılmasında yerde hareket etme ihtiyacını azaltmayı amaçlar. Saha hazırlığı ve izleme gereksinimleri ayrıca değerlendirilir.",
+      "p1": "Tohumlar planlanan rota boyunca dronla ekilir. Uçuş süresi ve ekilebilecek miktar, saha ve operasyon koşullarına göre değişir.",
+      "p2": "Dronla ekim, tohumların hedef noktaya ulaştırılmasında yerde hareket etme ihtiyacını azaltmayı amaçlar. Saha hazırlığı ve izleme gereksinimleri ayrıca değerlendirilir.",
       "imageAlt": "Skytech Green dronu — tohum haznesiyle",
       "thermalCamera": "Termal Kamera"
     },
@@ -842,11 +843,11 @@
       },
       "capacity": {
         "title": "Sahaya Göre Planlama",
-        "desc": "Tohumlar planlanan rota boyunca dronla bırakılır. Uçuş süresi ve bırakılabilecek miktar, saha ve operasyon koşullarına göre değişir."
+        "desc": "Tohumlar planlanan rota boyunca dronla ekilir. Uçuş süresi ve ekilebilecek miktar, saha ve operasyon koşullarına göre değişir."
       },
       "speed": {
         "title": "Operasyon Planı",
-        "desc": "Tohumlar planlanan rota boyunca dronla bırakılır. Uçuş süresi ve bırakılabilecek miktar, saha ve operasyon koşullarına göre değişir."
+        "desc": "Tohumlar planlanan rota boyunca dronla ekilir. Uçuş süresi ve ekilebilecek miktar, saha ve operasyon koşullarına göre değişir."
       },
       "autonomous": {
         "title": "Otonom Görev",
@@ -863,7 +864,7 @@
     },
     "processSection": {
       "badge": "Operasyon",
-      "title": "Dört Aşamada <grad>Dronla Bırakma</grad>"
+      "title": "Dört Aşamada <grad>Dronla Ekim</grad>"
     },
     "process": {
       "survey": {
@@ -871,12 +872,12 @@
         "desc": "Dron uydu ve LiDAR ile alan haritalanır, eğim ve toprak nem analizi yapılır."
       },
       "plan": {
-        "title": "Bırakma Planı",
-        "desc": "GPS koordinatlı bırakma haritası oluşturulur. Yasal izinler Orman Bölge Müdürlüğü ile koordine edilir."
+        "title": "Ekim Planı",
+        "desc": "GPS koordinatlı ekim haritası oluşturulur. Yasal izinler Orman Bölge Müdürlüğü ile koordine edilir."
       },
       "seeding": {
-        "title": "Otonom Bırakma",
-        "desc": "Dron planlanmış rotada otonom uçar, hesaplanmış noktalara tohum bırakır."
+        "title": "Otonom Ekim",
+        "desc": "Dron planlanmış rotada otonom uçar, hesaplanmış noktalara tohum eker."
       },
       "reporting": {
         "title": "Raporlama",
@@ -893,7 +894,7 @@
   "corporatePage": {
     "meta": {
       "title": "Kurumsal Çözümler — ESG Ortaklığı",
-      "description": "Şirketler için dronla tohum bırakma hizmeti: toplu katılım, Katılım Sertifikası, saha izleme kayıtları ve Faaliyet Raporu."
+      "description": "Şirketler için dronla tohum ekim hizmeti: toplu katılım, Katılım Sertifikası, saha izleme kayıtları ve Faaliyet Raporu."
     },
     "breadcrumb": {
       "label": "Kurumsal Çözümler"
@@ -903,7 +904,7 @@
       "description": "Şirketler için toplu katılım, çalışan başına Katılım Sertifikası, Faaliyet Raporu ve kurumsal faturalama."
     },
     "hero": {
-      "title": "Kurumunuz Adına Dronla Tohum Bırakma",
+      "title": "Kurumunuz Adına Dronla Tohum Ekim",
       "subtitle": "ESG hedeflerinize ölçülebilir katkı, çalışan deneyimine somut anlam — tek bir kurumsal partner."
     },
     "comparison": {
@@ -1051,7 +1052,7 @@
       }
     },
     "topics": {
-      "individual": "Sahaya Tohum Bıraktırma",
+      "individual": "Sahaya Tohum Ekim",
       "corporate": "Kurumsal Ormanlaştırma",
       "esg": "ESG / Raporlama",
       "drone": "Dron Operasyonu",
@@ -1147,7 +1148,7 @@
       },
       "izmir": {
         "region": "Proje Uygulama Sahası",
-        "desc": "Dronla tohum bırakma ve saha analizi çalışmaları."
+        "desc": "Dronla tohum ekimi ve saha analizi çalışmaları."
       },
       "bursa": {
         "region": "Proje Uygulama Sahası",
@@ -1157,7 +1158,7 @@
   },
   "homeMeta": {
     "title": "Dron ve Tohum Teknolojisiyle Ormanlaştırma",
-    "description": "Yangından etkilenmiş sahalara dronla tohum bırakıyoruz. Bir Proje Uygulama Sahasına katılın ya da kendi araziniz için başvurun; çalışmayı raporlarla ve görüntülerle izleyin."
+    "description": "Yangından etkilenmiş sahalara dronla tohum ekiyoruz. Bir Proje Uygulama Sahasına katılın ya da kendi araziniz için başvurun; çalışmayı raporlarla ve görüntülerle izleyin."
   },
   "cookieConsent": {
     "message": "Site kullanımını ölçmek için isteğe bağlı çerezler kullanıyoruz. Tercihinizi dilediğiniz zaman değiştirebilirsiniz.",
@@ -1255,7 +1256,7 @@
         "next": [
           "Ödeme açıldığında size haber veriyoruz.",
           "Siparişinizi kaldığınız yerden tamamlıyorsunuz.",
-          "Bırakma sezonunda tohum toplarınız sahaya bırakılıyor; sertifikanızı alıyorsunuz."
+          "Ekim sezonunda tohum toplarınız sahaya ekiliyor; sertifikanızı alıyorsunuz."
         ],
         "accountTitle": "Kaydınızı hesabınızdan görün",
         "accountDesc": "Ücretsiz hesap açın; kaydınız hesabınıza bağlansın.",
@@ -1267,8 +1268,8 @@
     },
     "land": {
       "meta": {
-        "title": "Kendi Arazim İçin — Dronla Tohum Bırakma Başvurusu",
-        "description": "Yanmış, bozulmuş ya da atıl araziniz için dronla tohum bırakma başvurusu. Konum, alan ve arazi durumunu paylaşın; keşif ve planlama bizden."
+        "title": "Kendi Arazim İçin — Dronla Tohum Ekim Başvurusu",
+        "description": "Yanmış, bozulmuş ya da atıl araziniz için dronla tohum ekim başvurusu. Konum, alan ve arazi durumunu paylaşın; keşif ve planlama bizden."
       },
       "breadcrumb": {
         "label": "Kendi Arazim İçin",
@@ -1313,13 +1314,77 @@
       "backToSites": "Proje Uygulama Sahalarına dön"
     }
   },
+  "employeeCertificates": {
+    "title": "Çalışan sertifikaları",
+    "intro": "Tamamlanan ekim çalışmalarına ait kurumsal hakkınızı çalışanlarınız arasında paylaştırın. Her yüklemede en fazla 200 kişi ekleyebilirsiniz.",
+    "privacy": "Çalışan adı yalnız özel indirilen belgede ve seçerseniz kendisine gönderilen e-postada bulunur. Herkese açık doğrulamada ad gizlidir.",
+    "kvkk": "KVKK aydınlatması",
+    "pool": "Ekim çalışması",
+    "choose": "Çalışma seçin",
+    "empty": "Henüz dağıtıma hazır bir çalışma yok. Ödenmiş kurumsal siparişinizin ekmesi tamamlanıp yönetim tarafından eşleştirildiğinde burada görünür.",
+    "capacity": "Dağıtılabilir toplam",
+    "allocated": "Dağıtılan",
+    "remaining": "Kalan",
+    "addTitle": "Çalışan ekleyin",
+    "name": "Ad soyad",
+    "email": "E-posta",
+    "quantity": "Adet",
+    "add": "Listeye ekle",
+    "csv": "CSV dosyasından ekle",
+    "csvHelp": "UTF-8 CSV: ilk satır name,email,quantity olmalı. Virgül, noktalı virgül veya sekme kullanılabilir. Dosya en fazla 100 KB; aynı çalışmada her e-posta bir kez kullanılabilir. İçe aktarılan satırlar mevcut listeye eklenir.",
+    "actions": "İşlem",
+    "remove": "Kaldır",
+    "summary": "{people} kişi · toplam {quantity} adet",
+    "review": "Dağıtımı gözden geçir",
+    "authority": "Bu çalışan bilgilerini sertifika düzenlenmesi için paylaşmaya yetkiliyim ve ilgili kişileri veri kullanımı hakkında bilgilendirdim.",
+    "sendEmail": "Sertifikaları çalışanların belirtilen e-posta adreslerine de gönder.",
+    "emailNote": "E-posta seçilmezse belgeleri panelden indirebilirsiniz. Bu işlem pazarlama izni oluşturmaz. Onaydan sonra alıcı ve adet değiştirilemez; önce listeyi kontrol edin.",
+    "edit": "Listeyi düzenle",
+    "confirm": "Sertifikaları oluştur",
+    "working": "İşleniyor…",
+    "success": "Sertifikalar oluşturuldu. E-posta seçtiyseniz gönderim durumunu aşağıdan takip edebilirsiniz.",
+    "unknown": "İşlem yanıtı alınamadı; kayıt oluşmuş olabilir. Yeni bir dağıtım yapmadan aynı işlemin sonucunu kontrol edin. Liste korunuyor.",
+    "resolve": "Aynı işlemi güvenle kontrol et",
+    "records": "Oluşturulan sertifikalar",
+    "noRecords": "Bu çalışmada henüz çalışan sertifikası yok.",
+    "refresh": "Durumları yenile",
+    "deliveryNote": "Gönderildi, e-posta sağlayıcısının iletiyi kabul ettiğini gösterir; alıcının okuduğu anlamına gelmez. İnceleme gereken kayıtlar yönetim tarafından kontrol edilir.",
+    "recordQuantity": "{quantity} adet",
+    "dikey": "Dikey indir",
+    "yatay": "Yatay indir",
+    "exportPage": "Bu sayfayı CSV indir",
+    "pagination": "Sertifika sayfaları",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "page": "{page} / {total}",
+    "loading": "Yükleniyor…",
+    "retry": "Yeniden dene",
+    "unavailable": "Bilgiler alınamadı. Oturumunuzu ve bağlantınızı kontrol edip yeniden deneyin.",
+    "invalid_input": "Adı, geçerli e-postayı, pozitif tam sayı adedi ve gerekli onayı kontrol edin.",
+    "not_found": "Çalışma bulunamadı veya erişim yetkiniz yok.",
+    "not_eligible": "Bu çalışma şu an dağıtıma uygun değil. Ödeme veya ekim kaydı değişmiş olabilir; yönetimle iletişime geçin.",
+    "capacity_exceeded": "Toplam adet kalan hakkınızı aşıyor. Listeyi azaltıp yeniden kontrol edin.",
+    "duplicate_recipient": "Aynı e-posta listede veya bu çalışmanın önceki dağıtımında zaten var.",
+    "idempotency_conflict": "Bu işlem daha önce farklı bilgilerle kaydedilmiş. Durumları yenileyin.",
+    "csvTooLarge": "En fazla 200 çalışan ve 100 KB dosya ekleyebilirsiniz.",
+    "csvInvalid": "CSV başlığını ve üç sütunlu satırları kontrol edin.",
+    "csvRow": "CSV dosyasında {row}. satır hatalı. Ad, e-posta ve adedi düzeltin.",
+    "states": {
+      "not_requested": "E-posta istenmedi",
+      "pending": "Gönderim bekliyor",
+      "leased": "Gönderim işleniyor",
+      "sent": "Gönderildi",
+      "needs_review": "Yönetim incelemesi gerekiyor",
+      "dismissed": "E-posta gönderimi durduruldu"
+    }
+  },
   "siteOperation": {
     "title": "Bu sahadaki çalışmalar",
-    "completed": "{month} — bırakma tamamlandı",
-    "planned": "{month} — planlanan bırakma",
+    "completed": "{month} — ekim tamamlandı",
+    "planned": "{month} — planlanan ekim",
     "closed": "Bu dönem için satış ve katılım kapanmıştır.",
-    "releasedSeeds": "Bırakılan tohum sayısı",
-    "seedNote": "Bu sayı bırakılan tohumları ifade eder; çimlenen tohum veya yetişen ağaç sayısı değildir.",
+    "releasedSeeds": "Ekilen tohum sayısı",
+    "seedNote": "Bu sayı ekilen tohumları ifade eder; çimlenen tohum veya yetişen ağaç sayısı değildir.",
     "certificates": "Katılım sertifikaları",
     "delivered": "Teslim edildi",
     "monitoring": "İlk izleme çekimi",
@@ -1330,7 +1395,7 @@
     "video": "Aliağa uygulama videosu",
     "play": "Videoyu oynat",
     "gallery": "Kasım 2026 uygulamasından görüntüler",
-    "galleryNote": "Görüntüler saha incelemesi, tohum hazırlığı ve havadan bırakma çalışmasına aittir. Çimlenme sonucu olarak sunulmaz.",
+    "galleryNote": "Görüntüler saha incelemesi, tohum hazırlığı ve havadan ekim çalışmasına aittir. Çimlenme sonucu olarak sunulmaz.",
     "totalArea": "Genel saha alanı",
     "plannedArea": "{month} tohumlanacak alan",
     "releasedArea": "{month} tohumlanan alan",
@@ -1340,11 +1405,11 @@
       "drying": "Uygulama öncesinde tohumların kurutulması",
       "preparation": "Tohum karışımının hazırlanması",
       "drone": "Aliağa sahası üzerinde uygulama dronu",
-      "equipment": "Tohum bırakma ekipmanı",
+      "equipment": "Tohum ekim ekipmanı",
       "aerial": "Uygulama sahasının havadan görünümü",
-      "release": "Dronla tohum bırakma çalışması"
+      "release": "Dronla tohum ekim çalışması"
     },
-    "estimatedSeeds": "Tahmini bırakılacak tohum sayısı",
+    "estimatedSeeds": "Tahmini ekilecek tohum sayısı",
     "approximately": "Yaklaşık {count}",
     "estimateNote": "Planlama hesabı: hektar başına 7 kg ve kilogram başına ortalama 20.000 tohum. Bu değer satış adedi, tohum topu adedi veya çimlenme sonucu değildir.",
     "fireArea": "Yangından etkilenen orman alanı: {hectares} ha",
@@ -1358,7 +1423,7 @@
     "illustration": "Temsili görsellerdir; aynı sahanın önce/sonra ölçümü veya sonuç garantisi değildir.",
     "siteSummary": "{name}, {location} konumunda yayımlanan bir proje uygulama sahasıdır. Ürün: {product}. Güncel çalışma evresi: {phase}.",
     "scopeTitle": "Uygulama ve izleme kapsamı",
-    "scope": "Bırakma çalışması, Katılım Sertifikası ve izleme kayıtları hizmetin parçalarıdır. Saha koşulları ve uygulama takvimi sipariş öncesinde gösterilen bilgilerle değerlendirilir. Çimlenme ve ağaç sayısı garantisi verilmez.",
+    "scope": "Ekim çalışması, Katılım Sertifikası ve izleme kayıtları hizmetin parçalarıdır. Saha koşulları ve uygulama takvimi sipariş öncesinde gösterilen bilgilerle değerlendirilir. Çimlenme ve ağaç sayısı garantisi verilmez.",
     "methodLink": "Bu sahada kullanılan yöntemi inceleyin",
     "speciesPending": "Sahaya ilişkin tür bilgisi yayımlandığında burada gösterilir. Tür ve ürün seçimini müşteri yapmaz.",
     "newsNote": "Bu bağlantılar sahanın geçmişiyle ilgilidir; tamamlanmış Skytech çalışmalarının kanıtı olarak sunulmaz.",
@@ -1367,9 +1432,9 @@
   },
   "coatedSeedPage": {
     "title": "Yosun Ekstraktı Kaplamalı Tohum",
-    "intro": "Kaplamalı tohumun ne olduğunu, tohum topundan farkını ve sahada sunulan dronla bırakma hizmetini inceleyin.",
-    "serviceName": "Kaplamalı tohum bırakma hizmeti",
-    "serviceDescription": "Seçilen proje uygulama sahasına yosun ekstraktı kaplamalı tohumların dronla bırakılması hizmeti.",
+    "intro": "Kaplamalı tohumun ne olduğunu, tohum topundan farkını ve sahada sunulan dronla ekim hizmetini inceleyin.",
+    "serviceName": "Kaplamalı tohum ekim hizmeti",
+    "serviceDescription": "Seçilen proje uygulama sahasına yosun ekstraktı kaplamalı tohumların dronla ekilmesi hizmeti.",
     "definition": {
       "title": "Kaplamalı tohum nedir?",
       "body": "Tohumun yüzeyi, yosun ekstraktı içeren bir karışımla kaplanır. Saha sayfasında bu ürün adıyla belirtilir. Sayılan birim tohumdur; ilgili ürün ve güncel birim bedel saha sayfasında gösterilir."
@@ -1384,15 +1449,15 @@
     },
     "service": {
       "title": "Satın alınan hizmet",
-      "body": "Satın alınan, seçilen sahaya müşteri adına dronla tohum bırakılması hizmetidir. Tohumlar müşterinin adresine kargolanmaz. Bırakma, sonrasında Katılım Sertifikası ve izleme kayıtları hizmetin parçalarıdır. Güncel bedel ve koşullar sipariş öncesinde gösterilir."
+      "body": "Satın alınan, seçilen sahaya müşteri adına dronla tohum ekilmesi hizmetidir. Tohumlar müşterinin adresine kargolanmaz. Ekim, sonrasında Katılım Sertifikası ve izleme kayıtları hizmetin parçalarıdır. Güncel bedel ve koşullar sipariş öncesinde gösterilir."
     },
     "outcomes": {
       "title": "Sonuçlar ve sınırlar",
-      "body": "Kaplama, bırakma ve bir tohumun ağaca dönüşmesi farklı aşamalardır. Çimlenme ve gelişim; tür, toprak, yağış ve diğer doğal koşullara bağlıdır. Belirli bir çimlenme oranı, ağaç sayısı, karbon dengelemesi veya yaşam süresi taahhüt edilmez."
+      "body": "Kaplama, ekim ve bir tohumun ağaca dönüşmesi farklı aşamalardır. Çimlenme ve gelişim; tür, toprak, yağış ve diğer doğal koşullara bağlıdır. Belirli bir çimlenme oranı, ağaç sayısı, karbon dengelemesi veya yaşam süresi taahhüt edilmez."
     },
     "records": {
       "title": "Çalışmayı nasıl izleyebilirsiniz?",
-      "body": "Genel bırakma sezonu Kasım–Mart, izleme ve raporlama dönemi Nisan–Eylül’dür. Sahaya özel takvim ve teslim bilgileri sipariş öncesinde değerlendirilmelidir. Tamamlanan çalışma kayıtları yayımlandığında saha sayfasından izlenebilir; planlanan işler tamamlanmış sayılmaz."
+      "body": "Genel ekim sezonu Kasım–Mart, izleme ve raporlama dönemi Nisan–Eylül’dür. Sahaya özel takvim ve teslim bilgileri sipariş öncesinde değerlendirilmelidir. Tamamlanan çalışma kayıtları yayımlandığında saha sayfasından izlenebilir; planlanan işler tamamlanmış sayılmaz."
     },
     "sitesLink": "Proje uygulama sahalarını inceleyin",
     "speciesLink": "Tohum türlerini inceleyin"
@@ -1421,7 +1486,8 @@
       "resend": {
         "send": "Tekrar Gönder",
         "sending": "Gönderiliyor…",
-        "sent": "Gönderildi ✓"
+        "sent": "Gönderildi ✓",
+        "error": "Doğrulama e-postası gönderilemedi. Bir süre sonra yeniden deneyin."
       },
       "title": "Hesabım",
       "home": "Ana sayfa",
@@ -1440,13 +1506,13 @@
       "recent": "Son kayıtlar",
       "seeAll": "Tümünü Gör →",
       "empty": "Hesabınıza bağlı kayıt bulunmuyor.",
-      "firstRequest": "Tohum bıraktır →",
+      "firstRequest": "Tohum ektir →",
       "seedBalls": "{count, number} adet",
       "actions": {
-        "openLandTitle": "Sahaya Tohum Bıraktırın",
+        "openLandTitle": "Sahaya Tohum Ektirin",
         "openLandDesc": "Bir Proje Uygulama Sahası seçin, adedi belirleyin",
         "ownLandTitle": "Kendi Arazim İçin",
-        "ownLandDesc": "Araziniz için dronla tohum bırakma başvurusu"
+        "ownLandDesc": "Araziniz için dronla tohum ekim başvurusu"
       }
     },
     "requests": {
@@ -1455,7 +1521,7 @@
       "newRequest": "+ Satın Al",
       "empty": "Hesabınıza bağlı kayıt bulunmuyor.",
       "emptyHint": "Giriş yapmadan sipariş kaydı bıraktıysanız, onay e-postasındaki bağlantıyla hesabınıza bağlayabilirsiniz.",
-      "firstRequest": "Tohum bıraktır →",
+      "firstRequest": "Tohum ektir →",
       "seeds": "{count, number} adet",
       "contact": "İletişim",
       "yourNote": "Notunuz",
@@ -1470,7 +1536,7 @@
     },
     "orders": {
       "title": "Siparişlerim",
-      "subtitle": "Proje Uygulama Sahalarına bıraktırma siparişleriniz.",
+      "subtitle": "Proje Uygulama Sahalarına ekim siparişleriniz.",
       "sitesCta": "Proje Uygulama Sahaları",
       "linked": "Bu e-posta adresiyle daha önce verdiğiniz {count, number} sipariş hesabınıza bağlandı.",
       "loadError": "Siparişler şu anda yüklenemedi. Lütfen sayfayı yenileyin.",
@@ -1482,15 +1548,15 @@
         "quantity": "Adet",
         "total": "Toplam hizmet bedeli (KDV dâhil)",
         "certificateName": "Sertifikadaki ad",
-        "releasedOn": "Bırakma tarihi",
-        "deadline": "En geç bırakılacağı tarih",
+        "releasedOn": "Ekim tarihi",
+        "deadline": "En geç ekileceği tarih",
         "withdrawalUntil": "Cayma hakkının son günü"
       },
       "hints": {
         "paid": "Siparişiniz kesinleşti; 14 günlük cayma süresi işliyor.",
-        "confirmed": "Cayma süresi tamamlandı; siparişiniz bırakma planına alınabilir.",
-        "scheduled": "Siparişiniz bir bırakma çalışmasına atandı.",
-        "released": "Tohumlarınız sahaya bırakıldı; Katılım Sertifikanız düzenlendi.",
+        "confirmed": "Cayma süresi tamamlandı; siparişiniz ekim planına alınabilir.",
+        "scheduled": "Siparişiniz bir ekim çalışmasına atandı.",
+        "released": "Tohumlarınız sahaya ekildi; Katılım Sertifikanız düzenlendi.",
         "monitoring": "Saha inceleniyor, izleniyor ve raporlanıyor.",
         "completed": "Çalışmanın görüntüleri paylaşıldı.",
         "withdrawal_requested": "Cayma bildiriminiz alındı; bedelin tamamı 14 gün içinde iade edilir.",
@@ -1514,6 +1580,7 @@
       "shareText": "🌱 {name} adına {count, number} tohum ekildi! Sertifikayı görmek için: {url}"
     },
     "profile": {
+      "membershipAgreement": "Üyelik Sözleşmesi",
       "title": "Profil & Ayarlar",
       "subtitle": "Kişisel bilgilerinizi ve adres bilgilerinizi yönetin.",
       "personal": "Kişisel Bilgiler",
@@ -1539,7 +1606,9 @@
       "passwordMismatch": "Şifreler eşleşmiyor.",
       "passwordSame": "Yeni şifre eskisiyle aynı olamaz.",
       "passwordWeak": "Bu şifre yeterince güçlü değil ya da sızmış şifre listelerinde yer alıyor. Farklı bir şifre seçin.",
-      "passwordError": "Şifre güncellenemedi. Lütfen tekrar deneyin."
+      "passwordError": "Şifre güncellenemedi. Lütfen tekrar deneyin.",
+      "loadError": "Profil bilgileri alınamadı. Bilgiler yüklenmeden değişiklik kaydedilemez.",
+      "retry": "Yeniden dene"
     }
   },
   "corporatePages": {
@@ -1642,7 +1711,7 @@
         },
         "paid": {
           "label": "Ödeme Tamamlandı",
-          "desc": "Ödemeniz alınmıştır. Bırakma süreciniz başlatılacaktır."
+          "desc": "Ödemeniz alınmıştır. Ekim süreciniz başlatılacaktır."
         },
         "rejected": {
           "label": "Reddedildi",
@@ -1672,7 +1741,7 @@
         "paid": "Ödenen Teklifler",
         "paidSub": "tamamlanan",
         "seeds": "Tohum",
-        "seedsSub": "bırakılacak (ödenen)",
+        "seedsSub": "ekilecek (ödenen)",
         "invested": "Ödenen tutar",
         "investedSub": "ödenen"
       },
@@ -1688,7 +1757,9 @@
       "reviewShort": "🎬 İncele",
       "payShort": "Ödeyin",
       "paySoon": "Kurumsal ödeme çok yakında açılıyor. Teklifinizle ilgili ekibimiz sizinle iletişime geçecek.",
-      "newQuote": "+ Yeni teklif iste"
+      "newQuote": "+ Yeni teklif iste",
+      "loadError": "Teklifler yüklenemedi. Güncel durumu görmek için yeniden deneyin.",
+      "retry": "Yeniden dene"
     },
     "employees": {
       "title": "👥 Çalışan Ekim Dağıtımı",
@@ -1746,7 +1817,7 @@
       "need": {
         "orman": {
           "label": "Kurum adına saha katılımı",
-          "desc": "Seçtiğiniz Proje Uygulama Sahasında kurumunuz adına tohum bıraktırılır."
+          "desc": "Seçtiğiniz Proje Uygulama Sahasında kurumunuz adına tohum ektirilir."
         },
         "sertifika": {
           "label": "Çalışan ve müşteri sertifikaları",
@@ -1754,7 +1825,7 @@
         },
         "karbon": {
           "label": "Sürdürülebilirlik raporlaması",
-          "desc": "Bırakma ve izleme kayıtları raporlarınızda kullanabileceğiniz biçimde paylaşılır."
+          "desc": "Ekim ve izleme kayıtları raporlarınızda kullanabileceğiniz biçimde paylaşılır."
         }
       },
       "success": {
@@ -1863,7 +1934,7 @@
       "signedIn": "{email} hesabıyla başvuruyorsunuz.",
       "fields": {
         "companyTitle": "Şirket unvanı",
-        "taxId": "VKN (şahıs şirketinde TCKN)",
+        "taxId": "Vergi kimlik numarası (VKN, şahıs firmaları dahil)",
         "taxOffice": "Vergi dairesi",
         "address": "Fatura adresi",
         "authorizedPerson": "Yetkili ad soyad",
@@ -1884,8 +1955,8 @@
       },
       "errors": {
         "companyTitleRequired": "Şirket unvanını girin.",
-        "taxIdRequired": "VKN ya da TCKN girin.",
-        "taxIdInvalid": "VKN 10, TCKN 11 haneli ve geçerli olmalı.",
+        "taxIdRequired": "Vergi levhanızdaki numarayı girin.",
+        "taxIdInvalid": "Şirket için 10 haneli VKN girin. Şahıs işletmesi için kutuyu işaretleyip vergi levhanızdaki numarayı girin.",
         "taxOfficeRequired": "Vergi dairesini girin.",
         "addressShort": "Fatura adresini açık yazın (en az 10 karakter).",
         "authorizedPersonRequired": "Yetkili kişinin adını girin.",
@@ -1901,8 +1972,10 @@
         "emailExists": "Bu e-postayla bir hesap zaten var. Önce giriş yapın, sonra bu sayfadan başvurun.",
         "alreadyApplied": "Bu hesapla zaten bir başvuru var. Durumunu kurumsal panelden görebilirsiniz.",
         "rateLimited": "Çok fazla deneme yapıldı. Birkaç dakika sonra yeniden deneyin.",
-        "generic": "Başvuru gönderilemedi. Lütfen yeniden deneyin."
-      }
+        "generic": "Başvuru gönderilemedi. Lütfen yeniden deneyin.",
+        "agreementRequired": "Lütfen ilgili belgeyi okuyup kutuyu işaretleyin."
+      },
+      "soleTrader": "Şahıs işletmesi adına başvuruyorum"
     },
     "gate": {
       "loading": "Yükleniyor",
@@ -1923,13 +1996,18 @@
         "title": "Durum alınamadı",
         "body": "Lütfen sayfayı yenileyin."
       }
+    },
+    "certificateAvailability": {
+      "title": "Kurumsal sertifikalar",
+      "description": "Çalışanlara toplu sertifika dağıtımı henüz kullanıma açık değil. Mevcut teklif ve sipariş durumunuzu kurumsal panelden takip edebilirsiniz.",
+      "back": "Kurumsal panele dön"
     }
   },
   "ownLandPage": {
     "breadcrumb": "Kendi arazim",
     "breadcrumbLabel": "Sayfa yolu",
     "eyebrow": "Arazi sahipleri için",
-    "title": "Kendi araziniz için dronla tohum bırakma",
+    "title": "Kendi araziniz için dronla tohum ekim",
     "description": "Yanmış, bozulmuş ya da atıl araziniz için başvurun; ekibimiz araziyi değerlendirip sizinle iletişime geçsin.",
     "apply": "Başvuru formuna git",
     "sites": "Araziniz yoksa: Proje Uygulama Sahalarına katılın",
@@ -1961,8 +2039,8 @@
         "body": "Arazi uygunsa size özel teklif iletilir."
       },
       "release": {
-        "title": "Bırakma ve izleme",
-        "body": "Tohumlar Kasım–Mart döneminde dronla bırakılır; Nisan–Eylül döneminde arazi izlenir."
+        "title": "Ekim ve izleme",
+        "body": "Tohumlar Kasım–Mart döneminde dronla ekilir; Nisan–Eylül döneminde arazi izlenir."
       }
     },
     "information": {
@@ -1983,12 +2061,12 @@
         "answer": "Hayır; başvuru ücretsizdir ve bir sipariş değildir."
       },
       "species": {
-        "question": "Hangi türler bırakılır?",
+        "question": "Hangi türler ekilir?",
         "answer": "Arazinin iklim ve toprak koşullarına göre ekibimiz bölgeye uygun türleri belirler."
       },
       "season": {
         "question": "Çalışma ne zaman yapılır?",
-        "answer": "Tohum bırakma Kasım–Mart döneminde, arazinin uygunluğu ve gerekli izinlere göre planlanır."
+        "answer": "Tohum ekim Kasım–Mart döneminde, arazinin uygunluğu ve gerekli izinlere göre planlanır."
       }
     },
     "contact": "Sorularınız için:"
@@ -2020,7 +2098,7 @@
     "validEmail": "Geçerli bir e-posta adresi girin.",
     "minPassword": "Şifre en az 8 karakter olmalı.",
     "mismatch": "Şifreler eşleşmiyor.",
-    "termsRequired": "Devam etmek için kullanım koşullarını kabul edip aydınlatma metinlerini okuyun.",
+    "termsRequired": "Kullanım Koşulları ve Üyelik Sözleşmesi için iki kutuyu da işaretleyin.",
     "registered": "Bu e-posta zaten kayıtlı. Giriş yapmayı ya da şifrenizi sıfırlamayı deneyin.",
     "weakPassword": "Bu şifre yeterince güçlü değil ya da sızmış şifre listelerinde yer alıyor. Farklı bir şifre seçin.",
     "registerError": "Hesap oluşturulamadı. Lütfen tekrar deneyin.",
@@ -2067,11 +2145,12 @@
     "confirmNew": "Yeni Şifre Tekrar",
     "updatePassword": "Şifreyi Güncelle",
     "saving": "Kaydediliyor…",
-    "termsNotice": "<terms>Kullanım Koşulları</terms>’nı kabul ediyorum; <privacy>Gizlilik Politikası</privacy> ve <notice>KVKK Aydınlatma Metni</notice>’ni okudum."
+    "termsNotice": "<terms>Kullanım Koşulları</terms>’nı kabul ediyorum; <privacy>Gizlilik Politikası</privacy> ve <notice>KVKK Aydınlatma Metni</notice>’ni okudum.",
+    "privacyLinks": "<privacy>Gizlilik Politikası</privacy> ve <notice>KVKK Aydınlatma Metni</notice>"
   },
   "siteReleases": {
     "title": "Bu sahadaki çalışmalar",
-    "intro": "Bu sahada tamamlanan bırakma çalışmaları. Çalışmanın görüntüleri, bırakmayı izleyen izleme döneminde yayımlanır.",
+    "intro": "Bu sahada tamamlanan ekim çalışmaları. Çalışmanın görüntüleri, ekimi izleyen izleme döneminde yayımlanır.",
     "season": "{season} sezonu",
     "play": "Videoyu oynat",
     "playNamed": "{date} çalışmasının videosunu oynat",
@@ -2084,7 +2163,7 @@
   },
   "orderStatusPage": {
     "title": "Siparişiniz",
-    "description": "Siparişinizin durumunu, bırakma takvimini, belgelerini ve iade bilgilerini görüntüleyin.",
+    "description": "Siparişinizin durumunu, ekim takvimini, belgelerini ve iade bilgilerini görüntüleyin.",
     "copy": "Numarayı kopyala",
     "copied": "Sipariş numarası kopyalandı.",
     "copyFailed": "Kopyalanamadı. Sipariş numarasını seçerek kopyalayabilirsiniz.",
@@ -2098,7 +2177,7 @@
       "paid": "Ödendi",
       "confirmed": "Kesinleşti",
       "scheduled": "Planlandı",
-      "released": "Bırakıldı",
+      "released": "Ekildi",
       "monitoring": "İzlemede",
       "completed": "Tamamlandı",
       "withdrawal_requested": "Cayma bildirildi",
@@ -2107,7 +2186,7 @@
     },
     "timeline": {
       "title": "Siparişinizin aşamaları",
-      "stopped": "Bırakma süreci devam etmiyor. İade bilgileri yukarıdaki kartta yer alır.",
+      "stopped": "Ekim süreci devam etmiyor. İade bilgileri yukarıdaki kartta yer alır.",
       "done": "Tamamlanan adım",
       "current": "Mevcut adım",
       "upcoming": "Sıradaki adım",
@@ -2117,15 +2196,15 @@
       },
       "confirmed": {
         "title": "Cayma süresi tamamlandı",
-        "description": "Siparişiniz bırakma planına alınabilir."
+        "description": "Siparişiniz ekim planına alınabilir."
       },
       "scheduled": {
-        "title": "Bırakma planlandı",
-        "description": "Siparişiniz bir bırakma çalışmasına atandı."
+        "title": "Ekim planlandı",
+        "description": "Siparişiniz bir ekim çalışmasına atandı."
       },
       "released": {
-        "title": "Bırakma yapıldı",
-        "description": "Tohumlarınız sahaya bırakıldı; Katılım Sertifikanız düzenlendi."
+        "title": "Ekim yapıldı",
+        "description": "Tohumlarınız sahaya ekildi; Katılım Sertifikanız düzenlendi."
       },
       "monitoring": {
         "title": "İzleme dönemi",
@@ -2148,11 +2227,11 @@
       "certificateName": "Sertifikadaki ad"
     },
     "schedule": {
-      "title": "Bırakma takvimi",
+      "title": "Ekim takvimi",
       "season": "Sezon: {season}",
-      "deadline": "En geç {date} tarihine kadar bırakılır.",
+      "deadline": "En geç {date} tarihine kadar ekilir.",
       "originalDeadline": "Sözleşmedeki son tarih: {date}",
-      "releasedOn": "Bırakma tarihi: {date}"
+      "releasedOn": "Ekim tarihi: {date}"
     },
     "withdrawal": {
       "title": "Cayma hakkınız",
@@ -2191,7 +2270,7 @@
       "ready": "Katılım Sertifikanız hazır.",
       "cancelled": "Bu siparişin Katılım Sertifikası iptal edildi.",
       "view": "Sertifikayı görüntüle",
-      "pending": "Sertifikanız, bırakma tamamlandığında e-postayla gönderilir.",
+      "pending": "Sertifikanız, ekim tamamlandığında e-postayla gönderilir.",
       "publication": {
         "visible": "Adınız ayrı yayın izninizle herkese açık sertifikada görünebilir.",
         "hidden": "Adınız herkese açık sertifikada gizlidir. Daha önce başkalarının kaydettiği kopyalar bu işlemle silinmez.",
@@ -2204,7 +2283,7 @@
     "video": {
       "title": "Çalışmanın görüntüleri",
       "view": "YouTube'da görüntüle",
-      "pending": "Görüntüler, bırakmayı izleyen izleme döneminde e-postayla paylaşılır."
+      "pending": "Görüntüler, ekimi izleyen izleme döneminde e-postayla paylaşılır."
     },
     "invoice": {
       "title": "Fatura",
@@ -2228,11 +2307,11 @@
   },
   "withdrawalPage": {
     "title": "Cayma bildirimi",
-    "description": "Ödeme tarihinden itibaren 14 gün içinde gerekçe göstermeden cayabilirsiniz. Bedelin tamamı bildiriminizden itibaren 14 gün içinde, aynı ödeme aracına, tek seferde ve masrafsız iade edilir.",
+    "description": "Sözleşmenin kurulduğu günden itibaren 14 gün içinde gerekçe göstermeden cayabilirsiniz. Bedelin tamamı bildiriminizden itibaren 14 gün içinde, aynı ödeme aracına, tek seferde ve masrafsız iade edilir.",
     "form": {
       "title": "Bildirim bilgileri",
       "orderNo": "Sipariş numarası",
-      "orderNoHint": "Sipariş teyidi e-postanızda yer alır.",
+      "orderNoHint": "Sipariş numaranızı bilmiyorsanız siparişte kullandığınız e-posta adresinden adınızı, soyadınızı ve cayma talebinizi <email>info@skytechgreen.com</email> adresine gönderebilirsiniz. Sipariş numaranızı da bu adresten isteyebilirsiniz.",
       "email": "Siparişte kullanılan e-posta",
       "note": "Notunuz",
       "noteHint": "Gerekçe belirtmeniz gerekmez.",
@@ -2286,7 +2365,7 @@
     },
     "schema": {
       "name": "Faaliyet Raporu ve İzleme",
-      "description": "Dronla tohum bırakma çalışmaları için saha, alan, tür, tarih, koordinat ve görüntü içeren Faaliyet Raporu ile yıllık izleme."
+      "description": "Dronla tohum ekim çalışmaları için saha, alan, tür, tarih, koordinat ve görüntü içeren Faaliyet Raporu ile yıllık izleme."
     },
     "hero": {
       "title": "Karbon ve Raporlama",
@@ -2298,7 +2377,7 @@
         "pre": "Her Çalışma",
         "highlight": "Kayıt Altında"
       },
-      "subtitle": "Tohum bırakılan her saha için bir Faaliyet Raporu düzenliyoruz. Raporda şunlar yer alır:",
+      "subtitle": "Tohum ekilen her saha için bir Faaliyet Raporu düzenliyoruz. Raporda şunlar yer alır:",
       "items": {
         "site": {
           "title": "Saha ve konum",
@@ -2310,15 +2389,15 @@
         },
         "species": {
           "title": "Tür ve tohum kaynağı",
-          "desc": "Sahaya bırakılan tür ya da türler ve tohumun tedarik edildiği kaynak."
+          "desc": "Sahaya ekilen tür ya da türler ve tohumun tedarik edildiği kaynak."
         },
         "date": {
           "title": "Tarih ve uçuş kaydı",
-          "desc": "Bırakmanın yapıldığı tarih ve dron uçuşlarına ait kayıtlar."
+          "desc": "Ekimin yapıldığı tarih ve dron uçuşlarına ait kayıtlar."
         },
         "coordinates": {
           "title": "Koordinatlar",
-          "desc": "Tohumların bırakıldığı alanın koordinatları."
+          "desc": "Tohumların ekildiği alanın koordinatları."
         },
         "footage": {
           "title": "Görüntüler ve izleme",
@@ -2381,7 +2460,7 @@
         },
         "individual": {
           "question": "Bireysel olarak da katılabilir miyim?",
-          "answer": "Evet. Bir Proje Uygulama Sahası seçip o sahaya tohum bıraktırabilirsiniz. Bırakma yapıldıktan sonra Katılım Sertifikanız, kararlaştırılan izleme takviminde de çalışmanın görüntüleri e-postayla iletilir."
+          "answer": "Evet. Bir Proje Uygulama Sahası seçip o sahaya tohum ektirebilirsiniz. Ekim yapıldıktan sonra Katılım Sertifikanız, kararlaştırılan izleme takviminde de çalışmanın görüntüleri e-postayla iletilir."
         },
         "future": {
           "question": "İleride karbon doğrulaması yapılacak mı?",
@@ -2402,13 +2481,15 @@
     }
   },
   "sitesPage": {
+    "salesProgress": "Satış doluluğu",
+    "salesPercent": "%{value} satıldı",
     "title": "Proje Uygulama Sahaları",
-    "intro": "Yangından etkilenmiş sahaların yeniden ormanlaşmasına katılın. Bir saha seçin; o sahaya sizin adınıza tohum bırakalım.",
-    "description": "Her sahanın alanını, çalışma türünü ve bırakılan türü aşağıda görebilirsiniz.",
+    "intro": "Yangından etkilenmiş sahaların yeniden ormanlaşmasına katılın. Bir saha seçin; o sahaya sizin adınıza tohum ekelim.",
+    "description": "Her sahanın alanını, çalışma türünü ve ekilen türü aşağıda görebilirsiniz.",
     "ownLand": "Kendi arazim için işlem yaptırmak istiyorum",
     "fire": "Yangın Sahası",
     "hectares": "{value} hektar",
-    "participate": "Tohum Bıraktır",
+    "participate": "Tohum Ektir",
     "details": "Sahayı incele",
     "info": "Bilgi alın",
     "empty": {
@@ -2418,8 +2499,8 @@
     "phases": {
       "open": "Satışta",
       "full": "Kontenjan doldu",
-      "scheduled": "Bırakma planlandı",
-      "released": "Bırakma tamamlandı",
+      "scheduled": "Ekim planlandı",
+      "released": "Ekim tamamlandı",
       "monitoring": "İzleme sürüyor"
     },
     "workTypes": {
@@ -2429,18 +2510,18 @@
     }
   },
   "siteDetail": {
-    "meta": "{name}: sahanın alanını, türlerini ve bırakma takvimini inceleyin.",
+    "meta": "{name}: sahanın alanını, türlerini ve ekim takvimini inceleyin.",
     "location": "Konum",
     "area": "Alan",
     "workType": "Çalışma türü",
     "phase": "Çalışmanın evresi",
     "about": "Saha hakkında",
-    "speciesTitle": "Bu sahaya ne bırakılıyor?",
+    "speciesTitle": "Bu sahaya ne ekiliyor?",
     "speciesNote": "Tür, sahanın iklim ve toprak koşullarına göre uzman ekibimizce belirlenir; seçim yapmanız gerekmez.",
     "gallery": "Sahadan görüntüler",
     "galleryAlt": "{name} — {location} — saha görüntüsü {number}",
     "video": "Çalışmanın görüntüleri",
-    "order": "Bu sahaya tohum bıraktır",
+    "order": "Bu sahaya tohum ektir",
     "back": "Tüm sahalara dön",
     "reasons": {
       "kizilcam": "Akdeniz ikliminin yerli türüdür; sıcağa ve kuraklığa dayanır. Yangın sonrası sahalarda doğal olarak geri gelen türlerin başında gelir.",
@@ -2451,11 +2532,11 @@
     "phaseInfo": {
       "open": "Bu saha şu anda yeni katılım almıyor.",
       "full": "Bu sahanın kontenjanı doldu; diğer sahalara göz atabilirsiniz.",
-      "scheduled": "Bu saha için bırakma tarihi planlandı.",
-      "released": "Bu sahada bırakma tamamlandı.",
+      "scheduled": "Bu saha için ekim tarihi planlandı.",
+      "released": "Bu sahada ekim tamamlandı.",
       "monitoring": "Bu sahada izleme ve raporlama sürüyor."
     },
-    "sticky": "Bu sahaya tohum bıraktır",
+    "sticky": "Bu sahaya tohum ektir",
     "stickyPrice": "{price} / {unit}",
     "media": {
       "title": "Haberler ve videolar",
@@ -2473,12 +2554,12 @@
   },
   "seasonTimeline": {
     "title": "Çalışma takvimi",
-    "description": "Bırakma Kasım–Mart arasında yapılır. Nisan–Eylül döneminde sahalar incelenir, izlenir ve raporlanır.",
-    "release": "Bırakma",
+    "description": "Ekim Kasım–Mart arasında yapılır. Nisan–Eylül döneminde sahalar incelenir, izlenir ve raporlanır.",
+    "release": "Ekim",
     "monitoring": "İzleme ve raporlama",
-    "offSeason": "Bırakma sezonu dışında",
+    "offSeason": "Ekim sezonu dışında",
     "current": "İçinde bulunduğumuz ay",
-    "video": "Bırakma ve izleme sürecinden çalışma görüntüleri."
+    "video": "Ekim ve izleme sürecinden çalışma görüntüleri."
   },
   "certificatePage": {
     "title": "Katılım Sertifikası",
@@ -2497,32 +2578,32 @@
     "copyError": "Bağlantı kopyalanamadı. Tarayıcınızın adres çubuğundan kopyalayabilirsiniz.",
     "share": "Paylaş",
     "shareError": "Paylaşım açılamadı. Bağlantıyı kopyalayabilirsiniz.",
-    "shareText": "{site} sahasına {quantity} {unit} bıraktırdım. #SkytechGreen",
+    "shareText": "{site} sahasına {quantity} {unit} ektirdim. #SkytechGreen",
     "quantity": "{quantity} {unit}",
     "details": "Çalışmanın kaydı",
     "meaning": "Bu sertifika neyi belgeler?",
-    "records": "Belirtilen sahaya, belirtilen ürünün belirtilen adette dronla bırakıldığını belgeler.",
+    "records": "Belirtilen sahaya, belirtilen ürünün belirtilen adette dronla ekildiğini belgeler.",
     "monitoring": "Saha sonraki dönemlerde izlenir.",
     "video": "Çalışmanın görüntüleri",
     "sites": "Proje Uygulama Sahaları",
     "notes": {
       "document": "Bu belge bir Katılım Sertifikasıdır; bağış makbuzu değildir ve vergi indirimi sağlamaz.",
-      "nature": "Tohumlar doğaya bırakılmıştır; çimlenme ve gelişim doğal koşullara bağlıdır, garanti edilmez."
+      "nature": "Tohumlar doğaya ekilmiştir; çimlenme ve gelişim doğal koşullara bağlıdır, garanti edilmez."
     },
     "facts": {
       "site": "Saha",
       "province": "İl",
-      "released": "Bırakma tarihi",
+      "released": "Ekim tarihi",
       "issued": "Düzenlenme tarihi",
       "species": "Türler",
       "workType": "Çalışma türü",
-      "quantity": "Bırakılan adet",
+      "quantity": "Ekilen adet",
       "code": "Sertifika kodu"
     },
     "image": {
       "quantity": "{quantity} {unit},",
       "site": "{site} sahasına",
-      "date": "{date} tarihinde dronla bırakılmıştır."
+      "date": "{date} tarihinde dronla ekilmiştir."
     },
     "workTypes": {
       "ormanlastirma": "Ormanlaştırma",
@@ -2544,9 +2625,9 @@
     "success": {
       "badge": "Ödeme onaylandı",
       "title": "Siparişiniz alındı",
-      "body": "Ödemeniz onaylandı ve sözleşmeniz kuruldu. Bıraktırma siparişiniz kayda geçti.",
+      "body": "Ödemeniz onaylandı ve sözleşmeniz kuruldu. Ekim siparişiniz kayda geçti.",
       "email": "Sipariş teyidiniz; Ön Bilgilendirme Formu, Mesafeli Hizmet Sözleşmesi, Cayma Formu ve KVKK Aydınlatma Metni ile birlikte {email} adresine e-postayla gönderilir. Birkaç dakika içinde ulaşmazsa gereksiz (spam) klasörünü kontrol edebilirsiniz.",
-      "deadline": "Bırakma en geç {date} tarihine kadar yapılır.",
+      "deadline": "Ekim en geç {date} tarihine kadar yapılır.",
       "withdrawal": "Cayma hakkınızı {date} günü sonuna kadar, gerekçe göstermeden kullanabilirsiniz.",
       "cta": "Siparişimi görüntüle",
       "sites": "Proje Uygulama Sahaları"
@@ -2595,8 +2676,8 @@
     "cta": "Proje Uygulama Sahaları"
   },
   "orderWizard": {
-    "title": "Bu sahaya tohum bıraktırın",
-    "description": "Adedi seçin, sertifikadaki adı ve fatura bilgilerinizi girin; tohumlarınızı dronla sahaya bırakalım.",
+    "title": "Bu sahaya tohum ektirin",
+    "description": "Adedi seçin, sertifikadaki adı ve fatura bilgilerinizi girin; tohumlarınızı dronla sahaya ekelim.",
     "orderMode": "Sipariş",
     "requestMode": "Katılım talebi",
     "next": "Devam",
@@ -2616,7 +2697,7 @@
       "review": "Özet ve onay"
     },
     "quantity": {
-      "title": "Bırakılacak adet",
+      "title": "Ekilecek adet",
       "description": "Hazır adetlerden birini seçin veya adet girin.",
       "label": "Adet",
       "speciesNote": "Tür, sahanın iklim ve toprak koşullarına göre uzman ekibimizce belirlenir; seçim yapmanız gerekmez.",
@@ -2633,7 +2714,7 @@
       "fallback": "Boş bırakırsanız adınız ve soyadınız yazılır.",
       "placeholder": "Adınız Soyadınız",
       "preview": "Katılım Sertifikası — {name}",
-      "delivery": "Sertifika, bırakma tamamlandığında e-postayla gönderilir.",
+      "delivery": "Sertifika, ekim tamamlandığında e-postayla gönderilir.",
       "mode": {
         "own": "Kendi adım ve soyadım (alıcı bilgilerinde yazacağım ad)",
         "company": "Kurum unvanı (kurumsal fatura seçilirse)",
@@ -2680,13 +2761,13 @@
       "species": "Türler",
       "total": "Toplam hizmet bedeli",
       "vat": "Toplamın içindeki KDV (%{rate})",
-      "schedule": "Bırakma takvimi",
-      "deadline": "En geç {date} tarihine kadar bırakılır.",
+      "schedule": "Ekim takvimi",
+      "deadline": "En geç {date} tarihine kadar ekilir.",
       "certificateDeadline": "Katılım Sertifikası en geç {date} tarihine kadar gönderilir.",
       "monitoringDeadline": "İzleme içeriği en geç {date} tarihine kadar paylaşılır.",
       "rolled": "Bu sezonun hazırlık süresi dolduğu için siparişiniz {season} sezonuna yazılır.",
       "withdrawalTitle": "Cayma hakkı",
-      "withdrawal": "Ödeme tarihinden itibaren 14 gün içinde hiçbir gerekçe göstermeden cayabilirsiniz. Bedelin tamamı, bildiriminizden itibaren 14 gün içinde ödemeyi yaptığınız araca iade edilir. Bırakma, cayma süresi dolmadan yapılmaz.",
+      "withdrawal": "Sözleşmenin kurulduğu günden itibaren 14 gün içinde hiçbir gerekçe göstermeden cayabilirsiniz. Bedelin tamamı, bildiriminizden itibaren 14 gün içinde ödemeyi yaptığınız araca iade edilir. Ekim, cayma süresi dolmadan yapılmaz.",
       "loading": "Tutar ve belgeler hazırlanıyor…",
       "retryNote": "Özeti yüklemek için yeniden deneyin. Bilgileriniz korunuyor.",
       "pay": "Siparişi Onayla ve Öde ({total})",
@@ -2695,12 +2776,14 @@
     },
     "consents": {
       "title": "Belgeler ve beyanlar",
-      "preInfo": "Ön Bilgilendirme Formu'nu okudum, içeriğini teyit ediyorum.",
-      "contract": "Mesafeli Hizmet Sözleşmesi'ni okudum ve kabul ediyorum.",
+      "preInfo": "Ön Bilgilendirme Formunu okudum ve onaylıyorum.",
+      "contract": "Mesafeli Hizmet Sözleşmesini okudum ve onaylıyorum.",
       "corporateAuthority": "Bu siparişi, fatura bilgilerini verdiğim kurum adına vermeye yetkili olduğumu beyan ederim.",
       "marketing": "Skytech Green’in kampanya ve tanıtımlar için e-posta adresimi işlemesine ve bana e-postayla ticari ileti göndermesine isteğe bağlı olarak izin veriyorum. İznimi info@skytechgreen.com üzerinden veya iletideki ret bağlantısından ücretsiz geri alabilirim.",
       "certificatePublication": "Sertifikada bana ait adın, saha, adet ve tarih bilgileriyle birlikte bağlantıyı bilen kişilere açık sayfada yayımlanmasına açık rıza veriyorum. İsteğe bağlıdır; sipariş sayfasından veya info@skytechgreen.com üzerinden ücretsiz geri alabilirim.",
-      "thirdPartyName": "Yayın izni yalnız sertifikada kendi adınız yazıyorsa verilebilir."
+      "thirdPartyName": "Yayın izni yalnız sertifikada kendi adınız yazıyorsa verilebilir.",
+      "marketingWhatsapp": "Telefon numaramın Skytech Green kampanyaları için işlenmesine ve WhatsApp üzerinden kampanya iletisi almaya izin veriyorum. İznimi info@skytechgreen.com üzerinden geri alabilirim.",
+      "nextSeason": "Ekim işleminin özette gösterilen bir sonraki ekim sezonunda yapılmasını kabul ediyorum."
     },
     "privacyNotice": "Bu formdaki bilgileriniz siparişinizi oluşturmak, sözleşmeyi kurmak ve hizmeti sunmak için işlenir. Ayrıntılar <kvkk>KVKK Aydınlatma Metni</kvkk>'nde.",
     "documents": {
@@ -2761,7 +2844,8 @@
       "certificateNameLong": "Sertifikadaki ad en çok {max} karakter olabilir.",
       "certificateNameInvalid": "Sertifikadaki ad yalnız harf, rakam ve temel noktalama işaretlerinden oluşabilir.",
       "certificateNameThirdParty": "Sertifikaya yalnız kendi adınız, kurum unvanınız ya da adsız seçenek yazılabilir.",
-      "certificateCompanyRequiresCorporate": "Kurum unvanı yalnız kurumsal fatura bilgisiyle seçilebilir."
+      "certificateCompanyRequiresCorporate": "Kurum unvanı yalnız kurumsal fatura bilgisiyle seçilebilir.",
+      "nextSeasonRequired": "Devam etmek için yeni ekim sezonunu onaylayın."
     },
     "pausedNotice": "Çevrim içi sipariş alımına geçici olarak ara verildi. Bilgilerinizi bırakabilirsiniz; ödeme alınmaz, sipariş açıldığında ekibimiz sizinle iletişime geçer.",
     "preorder": {
@@ -2783,7 +2867,10 @@
       "body": "Satın almak için hesap gerekmez. Hesabınız varsa giriş yapın, bilgileriniz otomatik dolsun.",
       "login": "Giriş yap",
       "register": "Hesap oluştur"
-    }
+    },
+    "giftTerms": "Hediye Sertifikası Koşulları",
+    "marketingDetails": "Ticari elektronik ileti onay metni",
+    "consentDetails": "Açık Rıza Metni"
   },
   "institutionLogos": {
     "label": "Kurum logoları",
@@ -2794,14 +2881,23 @@
     "coated_seed": {
       "name": "Yosun Ekstraktı Kaplamalı Tohum",
       "unit": "tohum",
-      "short": "Yosun ekstraktıyla kaplanan tohum, dronla sahaya bırakılır.",
+      "short": "Yosun ekstraktıyla kaplanan tohum, dronla sahaya ekilir.",
       "unitSingular": "tohum"
     },
     "seed_ball": {
       "name": "Tohum Topu",
       "unit": "tohum topu",
-      "short": "Kil ve besleyici karışımla hazırlanan tohum topu, dronla sahaya bırakılır.",
+      "short": "Kil ve besleyici karışımla hazırlanan tohum topu, dronla sahaya ekilir.",
       "unitSingular": "tohum topu"
     }
+  },
+  "accountAgreements": {
+    "terms": "<doc>Kullanım Koşulları</doc>’nı okudum ve kabul ediyorum.",
+    "membership": "<doc>Üyelik Sözleşmesi</doc>’ni okudum ve kabul ediyorum.",
+    "notice": "<doc>KVKK Aydınlatma Metni</doc>’ni okudum.",
+    "heading": "Üyelik onayları",
+    "required": "Devam etmek için iki belgeyi de onaylayın.",
+    "retry": "Onaylar kaydedilemedi. Lütfen yeniden deneyin.",
+    "continue": "Onayla ve devam et"
   }
 }

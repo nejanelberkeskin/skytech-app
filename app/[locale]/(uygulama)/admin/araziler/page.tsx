@@ -1,5 +1,7 @@
 "use client";
 
+import { salesCapacity } from "@/lib/sites/sales-capacity";
+
 import { useAdmin } from "@/lib/admin-context";
 import { Link } from "@/i18n/navigation";
 import { containDialogTab } from "@/lib/hooks/dialog-keyboard";
@@ -33,9 +35,9 @@ import {
    Yönetim — Proje Uygulama Sahaları
    ═══════════════════════════════════════════════════════════════════════
    Vitrindeki saha kartlarını ve saha sayfalarını besleyen kayıtlar buradan
-   yönetilir: konum, hektar, yangın bilgisi, çalışma türü, sahaya bırakılan
+   yönetilir: konum, hektar, yangın bilgisi, çalışma türü, sahaya ekilen
    tür(ler), çok dilli ad/tanıtım, kapak ve video.
-   KAPASİTE yalnız bu ekranda görünür; vitrinde hektar gösterilir, bırakılacak
+   KAPASİTE yalnız bu ekranda görünür; vitrinde hektar gösterilir, ekilecek
    tohum topu sayısı gösterilmez.
    ═══════════════════════════════════════════════════════════════════════ */
 
@@ -188,7 +190,7 @@ function payloadFromForm(f: SiteForm) {
     sort_order: num(f.sort_order) ?? 0,
     status: f.status,
     is_public: f.is_public,
-    capacity_seeds: num(f.capacity_seeds) ?? NaN,
+    capacity_seeds: salesCapacity(num(f.area_hectares)) ?? NaN,
     certificate_month: f.certificate_month ? Number(f.certificate_month) : null,
     monitoring_month: f.monitoring_month ? Number(f.monitoring_month) : null,
     permit_reference: f.permit_reference,
@@ -299,7 +301,7 @@ function SahalarContent() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Proje Uygulama Sahaları</h1>
           <p className="text-sm text-slate-600 mt-1">
-            Vitrindeki saha kartlarını ve saha sayfalarını buradan yönetirsiniz. Kapasite yalnız bu ekranda görünür.
+            Vitrindeki saha kartlarını ve saha sayfalarını buradan yönetirsiniz. Satış limiti ve adetler yalnız yetkili panellerde görünür; vitrinde yalnız satış yüzdesi gösterilir.
           </p>
         </div>
         {data?.capabilities.create && <Button variant="primary" disabled={blocked || saving || loading} onClick={openAdd}>
@@ -320,7 +322,7 @@ function SahalarContent() {
       {data && <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         <CardStat icon="" label="Yayındaki Saha" value={fmt(published.length)} sub={`${fmt(openCount)} katılıma açık`} />
         <CardStat icon="" label="Toplam Alan" value={totalHectares.toLocaleString("tr-TR", { maximumFractionDigits: 2 })} sub="hektar (yayındaki sahalar)" />
-        <CardStat icon="" label="Bırakılan Adet" value={fmt(totalFilled)} sub="görüntüleme kapsamındaki sahalar" />
+        <CardStat icon="" label="İfa edilen satış adedi" value={fmt(totalFilled)} sub="görüntüleme kapsamındaki sahalar" />
         <CardStat icon="" label="Eksik Bilgi" value={fmt(missingInfo)} sub="hektarı ya da türü girilmemiş" />
       </div>}
 
@@ -417,7 +419,7 @@ function SahalarContent() {
                         <span className="text-xs text-slate-600 shrink-0">%{pct}</span>
                       </div>
                       <p className="text-xs text-slate-500 mt-1.5">
-                        {fmt(l.capacity.filled)} bırakılan + {fmt(l.capacity.reserved)} ayrılan / {fmt(l.capacity.total)}
+                        {fmt(l.capacity.filled)} ifa edilen satış + {fmt(l.capacity.reserved)} ayrılan / {fmt(l.capacity.total)}
                       </p>
                     </div>
 
@@ -516,7 +518,7 @@ function SiteModal({
           {mode === "add" ? "Yeni Saha Ekle" : "Sahayı Düzenle"}
         </h2>
         <p className="text-sm text-slate-600 mb-6">
-          Buradaki bilgiler vitrindeki saha kartında ve saha sayfasında görünür. Boş bıraktığınız alan vitrinde gizlenir.
+          Tanıtım bilgileri vitrine yansır; satış limiti ve adetler yalnız yönetimde görünür. Müşteriye yalnız satış yüzdesi gönderilir.
         </p>
 
         <fieldset disabled={saving || blocked} className="space-y-7">
@@ -569,13 +571,14 @@ function SiteModal({
           <Section disabled={!caps.edit} title="Saha bilgisi">
             <div className="grid sm:grid-cols-2 gap-4">
               <Input
-                label="Alan (hektar)"
+                label="Bu dönemde tohumlanacak alan (hektar)"
+                disabled={!caps.capacity}
                 inputMode="decimal"
                 placeholder="örn. 42,5"
                 value={form.area_hectares}
                 onChange={(e) => set("area_hectares", e.target.value)}
                 error={fieldErrors.area_hectares}
-                helperText="1 hektar = 10 dekar = 10.000 m². Vitrinde gösterilir."
+                helperText="Genel yangın alanı değildir. Satış limiti bu alan × 5.000 olarak hesaplanır; alan vitrinde gösterilir."
               />
               <Select
                 label="Çalışma türü"
@@ -588,11 +591,11 @@ function SiteModal({
                 ))}
               </Select>
               <Select
-                label="Bırakılan ürün"
+                label="Ekilen ürün"
                 value={form.product_type}
                 onChange={(e) => set("product_type", e.target.value as ProductType)}
                 error={fieldErrors.product_type}
-                helperText="Birim bedeli ve sözleşmedeki hizmet tanımını belirler. Değiştirmek yayın yetkisi ister."
+                helperText="Sözleşmedeki hizmet tanımını belirler. Her iki ürün aynı birim bedeli kullanır. Değiştirmek yayın yetkisi ister."
               >
                 {PRODUCT_TYPES.map((p) => (
                   <option key={p} value={p}>{PRODUCT_TYPE_LABELS[p]}</option>
@@ -620,11 +623,11 @@ function SiteModal({
             </div>
 
             <div>
-              <p className="block text-sm font-medium text-slate-700 mb-1.5">Sahaya bırakılan tür(ler)</p>
+              <p className="block text-sm font-medium text-slate-700 mb-1.5">Sahaya ekilen tür(ler)</p>
               {species.length === 0 ? (
                 <p className="text-xs text-slate-500">Katalogda tür bulunamadı; önce Katalog ekranından tür ekleyin.</p>
               ) : (
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Sahaya bırakılan türler">
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Sahaya ekilen türler">
                   {species.map((s) => {
                     const active = form.species_slugs.includes(s.slug);
                     return (
@@ -675,18 +678,18 @@ function SiteModal({
               ))}
             </div>
             <p className="text-xs text-slate-500 mt-1.5">
-              Sözleşmede kesin son tarih, bırakma son tarihinden (31 Mart) sonraki ilk seçilen ayın son günü olarak yazılır; örn. Haziran → 30 Haziran.
+              Sözleşmede kesin son tarih, ekim son tarihinden (31 Mart) sonraki ilk seçilen ayın son günü olarak yazılır; örn. Haziran → 30 Haziran.
               Sertifika ayı izleme ayından sonra olamaz. İki ay da seçilmeden bu sahada sipariş açılmaz. Değişiklik yalnız yeni siparişleri etkiler
               ve yayın yetkisi (iki adımlı doğrulama) ister.
             </p>
           </Section>
 
-          <Section disabled={!caps.edit && !caps.publish} title="Bırakma izni">
+          <Section disabled={!caps.edit && !caps.publish} title="Ekim izni">
             <p className="text-xs text-slate-600 mb-3">
               Durum: <strong className="text-slate-800">{original ? PERMIT_LABELS[original.permit.status] : PERMIT_LABELS.missing}</strong>
               {original?.permit.verifiedAt ? ` · doğrulama ${new Date(original.permit.verifiedAt).toLocaleDateString("tr-TR")}` : ""}.
               İzin bilgisini girmek onay değildir; yetkili kişi belgeyi inceleyip ayrıca “Doğrulandı” seçer. Bilgi değişirse doğrulama düşer.
-              Doğrulanmış ve geçerliliği bırakma son tarihini kapsayan izni olmayan sahada sipariş açılmaz.
+              Doğrulanmış ve geçerliliği ekim son tarihini kapsayan izni olmayan sahada sipariş açılmaz.
             </p>
             <div className="grid sm:grid-cols-3 gap-4">
               <Input
@@ -735,15 +738,14 @@ function SiteModal({
                 ))}
               </Select>
               <Input
-                disabled={!caps.capacity}
-                label="Kapasite (adet)"
+                readOnly
+                label="Satış limiti (adet)"
                 required
                 inputMode="numeric"
                 placeholder="örn. 50000"
-                value={form.capacity_seeds}
-                onChange={(e) => set("capacity_seeds", e.target.value.replace(/[^\d]/g, ""))}
+                value={String(salesCapacity(num(form.area_hectares)) ?? "")}
                 error={fieldErrors.capacity_seeds}
-                helperText="Vitrinde gösterilmez; doluluk denetimi içindir."
+                helperText="Tohumlanacak hektar × 5.000. Fiziksel tohum miktarı değildir. Müşteriye yalnız satış yüzdesi gönderilir."
               />
               <Input
                 disabled={!caps.edit}
@@ -817,7 +819,7 @@ function SiteModal({
               value={form.video_url}
               onChange={(e) => set("video_url", e.target.value)}
               error={fieldErrors.video_url}
-              helperText="Bırakmadan yaklaşık altı ay sonra yayımlanan herkese açık video."
+              helperText="Ekimden yaklaşık altı ay sonra yayımlanan herkese açık video."
             />
           </Section>
 
@@ -868,7 +870,7 @@ function SiteModal({
           <Button variant="ghost" disabled={saving} onClick={onClose} className="flex-1">
             İptal
           </Button>
-          <Button variant="primary" onClick={onSave} disabled={saving || blocked || !form.name.trim() || !form.capacity_seeds} className="flex-1">
+          <Button variant="primary" onClick={onSave} disabled={saving || blocked || !form.name.trim() || !salesCapacity(num(form.area_hectares))} className="flex-1">
             {saving ? "Kaydediliyor…" : mode === "add" ? "Sahayı Ekle" : "Değişiklikleri Kaydet"}
           </Button>
         </div>
@@ -953,7 +955,7 @@ function DeleteModal({
             </p>
 
             {hasRecords && (
-              <div className="mt-3 p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-xs text-red-700">Bu sahada {fmt(land.capacity.filled)} bırakılmış ve {fmt(land.capacity.reserved)} ayrılmış adet kaydı var; silinemez.
+              <div className="mt-3 p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-xs text-red-700">Bu sahada {fmt(land.capacity.filled)} ekilmiş ve {fmt(land.capacity.reserved)} ayrılmış adet kaydı var; silinemez.
                 Bunun yerine “Yayından al” düğmesini kullanın.
               </div>
             )}

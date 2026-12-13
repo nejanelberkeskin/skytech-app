@@ -1,0 +1,415 @@
+{
+  "title": "Arazi Sahibine Yönelik Dron ile Tohum Ekimi Hizmet Sözleşmesi",
+  "blocks": [
+    {
+      "text": "MADDE 1 – TARAFLAR",
+      "heading": true
+    },
+    {
+      "text": "Hizmet Sağlayıcı (\"Skytech\"): SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET ANONİM ŞİRKETİ – Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara – MERSİS: 0772166121800001 – OSTİM V.D. 7721661218 – KEP: skytechhavacilik@hs01.kep.tr – E-posta: info@skytechgreen.com"
+    },
+    {
+      "text": "Arazi Sahibi / Yetkili (\"Müşteri\"): [Ad Soyad / Unvan] – T.C. Kimlik No / VKN: [________] – Adres: [________] – Telefon: [________] – E-posta: [________] – KEP (varsa): [________]"
+    },
+    {
+      "text": "MADDE 2 – KONU",
+      "heading": true
+    },
+    {
+      "text": "2.1. İşbu Sözleşmenin konusu, Madde 3'te belirtilen arazide (\"Arazi\") Skytech tarafından Dron ile Ekim yapılmasıdır. Sözleşme, buna bağlı ön değerlendirme, planlama, Ekim ve izleme hizmetlerinin (\"Hizmet\") koşullarını ve Tarafların hak ve yükümlülüklerini belirler."
+    },
+    {
+      "text": "2.2. Bu Sözleşmede;"
+    },
+    {
+      "text": "Ekim: Orman Genel Müdürlüğünün ağaçlandırma ve gençleştirme tamim ve teknik esaslarındaki anlamıyla; fidan dikiminden farklı olarak, doğrudan tohum kullanılarak orman kurma veya gençleştirme yöntemini ifade eder. Ekim; özellikle toprak derinliğinin sığ olduğu, taşlı veya karstik yapısı nedeniyle fidan dikimine elverişli olmayan arazilerde tercih edilir. Maliyeti fidan dikimine göre düşüktür ve tohumdan gelişen bitkinin kök sistemi doğal biçimde gelişir."
+    },
+    {
+      "text": "Dron ile Ekim (Havadan Ekim): Ekim yönteminin insansız hava aracı (dron) kullanılarak uygulanmasıdır. Tohumlar, önceden planlanmış ve GPS ile yönlendirilen uçuş rotaları üzerinden, belirlenen yükseklikten ve belirlenen miktarda Araziye havadan bırakılır (serpme ekim). Toprağın işlenmesini, tohumun toprağa gömülmesini veya tek tek elle yerleştirilmesini kapsamaz. Tohumun toprakla temasını ve korunmasını sağlamak için yosun ekstraktı karışımıyla kaplanmış tohum veya kil ve besin içerikli tohum topu kullanılır. Bu Sözleşmede \"Ekim\" ifadesi, aksi belirtilmedikçe Dron ile Ekim anlamında kullanılır."
+    },
+    {
+      "text": "Ekim Sezonu: Her yıl 1 Kasım ile izleyen yılın 31 Mart tarihleri arasındaki dönemi; Ekim Tarihi: Ekimin Arazide fiilen yapıldığı gün veya günleri ifade eder."
+    },
+    {
+      "text": "Büyük harfle başlayan \"Ekim\" kelimesi ve ondan türeyen terimler bu tanımları ifade eder. Takvim ayı kastedildiğinde \"Ekim ayı\" ifadesi kullanılır."
+    },
+    {
+      "text": "MADDE 3 – ARAZİ BİLGİLERİ",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "İl / İlçe / Mahalle-Köy",
+          "[________]"
+        ],
+        [
+          "Ada / Parsel",
+          "[________]"
+        ],
+        [
+          "Yüzölçümü / Ekim yapılacak alan",
+          "[________] m² / [________] hektar"
+        ],
+        [
+          "Vasfı (tapu kaydına göre)",
+          "[Tarla / Ham toprak / ________]"
+        ],
+        [
+          "Arazinin durumu",
+          "[Yanmış alan / Maden-ocak sahası / Erozyonlu alan / Atıl arazi / Diğer]"
+        ],
+        [
+          "Koordinat / harita",
+          "Ek-1"
+        ],
+        [
+          "Müşterinin hukuki durumu",
+          "[Malik / Paylı malik / Elbirliği maliki (ör. mirasçı) / Kiracı veya intifa hakkı sahibi / Kamu kurumu veya belediye / Kooperatif / Tüzel kişi malik]"
+        ]
+      ]
+    },
+    {
+      "text": "MADDE 4 – MÜŞTERİNİN BEYAN VE TAAHHÜTLERİ",
+      "heading": true
+    },
+    {
+      "text": "4.1. Müşteri, Arazinin maliki olduğunu veya Arazi üzerinde Ekim yaptırmaya yetkili olduğunu beyan eder. Bu yetkiyi gösteren belgeleri Sözleşme ekinde (Ek-2) sunar. Bu belgeler tapu kaydı, kira veya intifa sözleşmesi, paydaş muvafakatnamesi veya kurum/yönetim organı kararı olabilir. Arazi paylı mülkiyete veya elbirliği mülkiyetine tabi ise gerekli muvafakatlerin TMK hükümlerine uygun olarak alınmasından Müşteri sorumludur. Elbirliği mülkiyetinde (ör. paylaşılmamış miras) kural olarak tüm ortakların oybirliği gerekir (TMK m.702). Paylı mülkiyette, arazinin kullanım biçiminin değiştirilmesi niteliğindeki işler için paydaşların TMK m.691–692 uyarınca gerekli çoğunluğu veya oybirliği gerekir."
+    },
+    {
+      "text": "4.2. İdari izinler ve arazinin hukuki statüsü: Arazinin hukuki statüsünü belirlemek ve Ekim için gerekli izin, onay ve kararları almak münhasıran Müşterinin sorumluluğundadır. Statü kapsamında özellikle şu nitelikler değerlendirilir: tarım arazisi (5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu kapsamı), orman, mera, kıyı, sit alanı, imar planı kapsamı. Müşteri şunları kabul eder:"
+    },
+    {
+      "text": "Tapuda \"tarla\" veya başka bir tarımsal vasıfla kayıtlı bir arazinin orman ağacı türleriyle Ekim yapılması bazı riskler doğurabilir: 5403 sayılı Kanun kapsamında tarım arazisinin amaç dışı kullanımı sayılması, idari para cezası, tarımsal destek ve teşviklerin kaybı, arazinin vergi veya imar durumunun etkilenmesi."
+    },
+    {
+      "text": "Bu risklerin değerlendirilmesi ve gerekli izinlerin alınması Müşteriye aittir."
+    },
+    {
+      "text": "Skytech, Arazinin hukuki statüsü hakkında hukuki danışmanlık vermez ve bu konuda herhangi bir taahhütte bulunmaz."
+    },
+    {
+      "text": "Müşteri, izin eksikliği veya statüye aykırı kullanım nedeniyle Skytech'e yöneltilebilecek idari yaptırımlar ile üçüncü kişi taleplerinden Skytech'i ari tutar ve Skytech'in bu nedenle ödemek zorunda kaldığı tutarları ilk yazılı talepte derhal tazmin eder."
+    },
+    {
+      "text": "Taraflar, Ek-1'de Skytech'in izin süreçlerinde yalnızca teknik bilgi ve belge desteği vermesini kararlaştırabilir. Bu destek, izin sorumluluğunu Skytech'e geçirmez."
+    },
+    {
+      "text": "4.3. Müşteri, Skytech personelinin ve ekipmanlarının ön değerlendirme, Ekim ve izleme amacıyla Araziye girmesine ve Arazi üzerinde dron uçurmasına izin verir. Bu izin, Sözleşme ve izleme süresi boyunca geçerlidir."
+    },
+    {
+      "text": "4.4. Uçuş ve saha güvenliği beyanları: Müşteri, bildiği veya makul özenle öğrenebileceği aşağıdaki hususları ön değerlendirmeden önce Skytech'e yazılı olarak bildirir:"
+    },
+    {
+      "text": "Arazi üzerinde veya yakınındaki yüksek gerilim hatları, direkler, telekomünikasyon kuleleri, rüzgar türbinleri,"
+    },
+    {
+      "text": "Yeraltı veya yerüstü boru hatları ve diğer altyapı tesisleri,"
+    },
+    {
+      "text": "Arazi veya komşu parsellerde bulunan arı kovanları, hayvanlar, ahırlar, seralar, ekili alanlar ve konutlar,"
+    },
+    {
+      "text": "Arazide çalışan veya bulunan kişiler, av ve atış alanları,"
+    },
+    {
+      "text": "Arazinin bilinen sınır uyuşmazlıkları veya üçüncü kişilerin Arazi üzerindeki hakları."
+    },
+    {
+      "text": "Müşteri, Ekim Tarihinde Arazide ve yakınında kişi ve hayvan bulunmaması için Skytech'in bildireceği makul tedbirleri alır."
+    },
+    {
+      "text": "4.5. Komşu parseller: Taraflar şunu kabul eder: Dron ile Ekimde rüzgar ve arazi koşulları nedeniyle az miktarda tohumun Arazi sınırları dışına düşmesi teknik olarak tamamen önlenemez. Skytech, uygulama planında sınır tamponu bırakarak ve uygun hava koşullarında uçuş yaparak bu riski azaltmak için gerekli özeni gösterir. Müşteri, komşu parsel maliklerini uygulama hakkında önceden bilgilendirmeye özen gösterir. Skytech'in uygulama planına ve teknik özene uygun hareket etmesine rağmen rüzgar veya arazi koşulları nedeniyle komşu parsellere düşen tohumlardan kaynaklanan talepler bakımından, Skytech'in kusuru bulunmadıkça iç ilişkide sorumluluk Müşteriye aittir. Bu hüküm komşu parsel maliklerinin kanundan doğan haklarını etkilemez."
+    },
+    {
+      "text": "4.6. Müşteri, beyanlarının gerçeğe aykırı veya eksik olması nedeniyle Skytech'in maruz kalacağı idari para cezaları, üçüncü kişi talepleri ve zararlardan sorumludur."
+    },
+    {
+      "text": "MADDE 5 – HİZMETİN KAPSAMI VE AŞAMALARI",
+      "heading": true
+    },
+    {
+      "text": "5.1. Ön değerlendirme: Skytech, Araziyi yerinde ve/veya uzaktan algılama yoluyla inceler. Toprak, eğim, bakı, iklim ve mevcut bitki örtüsüne göre uygun tür ve yöntemi belirler."
+    },
+    {
+      "text": "5.2. Planlama: Skytech, Müşteriye uygulama planını (Ek-1) sunar. Plan şunları içerir: tür seçimi, tohum tipi (yosun ekstraktı kaplamalı tohum / tohum topu), hektar başına Tohum miktarı, sınır tamponları ve bırakma takvimi."
+    },
+    {
+      "text": "5.3. Ekim: Ekim, Ekim Sezonu içinde, hava ve Arazi koşullarının uygun olduğu bir tarihte yapılır. Tarih Müşteriye en az [7] gün önceden bildirilir."
+    },
+    {
+      "text": "5.4. İzleme ve raporlama: Skytech, Ekimi izleyen İzleme Döneminde (Nisan – Eylül) Araziyi [bir kez / ________ kez] dronla görüntüler ve Müşteriye bir uygulama ve izleme raporu sunar. Ek izleme hizmeti ayrıca ücretlendirilir."
+    },
+    {
+      "text": "5.5. Tür seçimi ve uygulama yöntemi, ormancılık tekniği ve ekolojik uygunluk esas alınarak Skytech tarafından belirlenir. İstilacı veya yöreye uygun olmayan türler kullanılmaz."
+    },
+    {
+      "text": "5.6. Skytech, Hizmetin ifasında alt yüklenici kullanabilir. Alt yüklenicilerin fiillerinden Müşteriye karşı kendi fiili gibi sorumludur."
+    },
+    {
+      "text": "MADDE 6 – BEDEL, FATURA VE ÖDEME",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Hizmet bedeli (KDV hariç)",
+          "[________] TL ([hektar başına ________ TL] / [götürü])"
+        ],
+        [
+          "KDV (%20)",
+          "[________] TL"
+        ],
+        [
+          "Ön değerlendirme bedeli",
+          "[Bedele dahildir / ________ TL] (Sözleşme kurulmasa da ödenecek bir ön değerlendirme bedeli, ancak ayrıca imzalanan Ön Değerlendirme Talep Formu ile kararlaştırılabilir.)"
+        ],
+        [
+          "Ödeme planı",
+          "%[________] imzada, %[________] Ekim tamamlandığında"
+        ],
+        [
+          "Banka / IBAN",
+          "[________]"
+        ]
+      ]
+    },
+    {
+      "text": "6.1. Skytech, her ödemeye ilişkin faturayı vergi mevzuatında öngörülen süre içinde elektronik ortamda düzenler."
+    },
+    {
+      "text": "6.2. Ödemenin vadesinde yapılmaması halinde Skytech, Müşteriye yazılı bildirimde bulunarak Ekimi ödeme yapılıncaya kadar erteleyebilir. Bu nedenle sezonun kaçırılması Skytech'in temerrüdü sayılmaz. Geciken tutarlara; Müşteri tacir ise 3095 sayılı Kanunun 2/2. maddesi uyarınca avans faizi (şartlarının bulunması halinde 6102 sayılı TTK m.1530 uyarınca belirlenen temerrüt faizi), diğer hallerde yasal temerrüt faizi uygulanır."
+    },
+    {
+      "text": "6.3. İşbu Sözleşmeden doğan damga vergisi Taraflarca [yarı yarıya / Müşteri tarafından] karşılanır."
+    },
+    {
+      "text": "MADDE 7 – SONUÇ GARANTİSİ OLMAMASI",
+      "heading": true
+    },
+    {
+      "text": "Müşteri şunu kabul eder: tohumların çimlenmesi ve gelişimi iklim, yağış, toprak, yaban hayatı, otlatma ve diğer doğal etkenlere bağlıdır. Skytech belirli bir çimlenme, yaşama veya ağaçlandırma oranını garanti etmez. Skytech'in yükümlülüğü, Hizmeti ormancılık tekniğine ve uygulama planına uygun olarak, gereken özenle yerine getirmektir."
+    },
+    {
+      "text": "MADDE 8 – ARAZİNİN KORUNMASI",
+      "heading": true
+    },
+    {
+      "text": "8.1. Ekimden sonra Ekim yapılan alanın korunması Müşterinin sorumluluğundadır. Bu kapsamda otlatma, sürme, yakma, inşaat, kimyasal kullanımı gibi faaliyetlerden kaçınılmalıdır. Skytech, koruma tavsiyelerini uygulama raporunda bildirir."
+    },
+    {
+      "text": "8.2. Müşteri, izleme süresi boyunca Arazide Ekimi olumsuz etkileyecek bir değişiklik yapacaksa Skytech'e önceden bildirir."
+    },
+    {
+      "text": "MADDE 9 – SKYTECH'İN YÜKÜMLÜLÜKLERİ VE SORUMLULUĞU",
+      "heading": true
+    },
+    {
+      "text": "9.1. Skytech, uçuşları Sivil Havacılık Genel Müdürlüğünün insansız hava aracı mevzuatına uygun olarak, lisanslı pilotlarla ve gerekli uçuş izinlerini alarak yapar. Skytech, ilgili mevzuat uyarınca zorunlu olan üçüncü şahıs mali sorumluluk sigortasını Sözleşme süresince geçerli olarak bulundurur. Müşterinin talebi halinde sigorta poliçesinin bir örneğini sunar."
+    },
+    {
+      "text": "9.2. Skytech, Hizmetin ifası sırasında kusuruyla Araziye, Arazideki veya komşu parsellerdeki mallara ya da kişilere verdiği zararlardan genel hükümlere göre sorumludur. 6098 sayılı TBK m.115 uyarınca, izne tabi uzmanlık hizmeti niteliğindeki uçuş faaliyetlerinde Skytech'in hafif kusur dahil sorumluluğu önceden sınırlandırılamaz veya kaldırılamaz. Müşteri tüketici ise 6502 sayılı Kanunun haksız şartlara ilişkin hükümleri saklıdır. 2920 sayılı Türk Sivil Havacılık Kanununun sivil hava aracı işletenin üçüncü kişilere karşı sorumluluğuna ilişkin emredici hükümleri saklıdır."
+    },
+    {
+      "text": "9.3. Taraflar, dolaylı zararlardan ve kâr kaybından birbirlerine karşı sorumlu değildir. Bu hüküm şu hallerde uygulanmaz:"
+    },
+    {
+      "text": "Kast ve ağır kusur,"
+    },
+    {
+      "text": "TBK m.115/3 kapsamında sınırlandırılamayan hafif kusur sorumluluğu,"
+    },
+    {
+      "text": "Kişilerin hayatına veya sağlığına verilen zararlar."
+    },
+    {
+      "text": "9.4. Skytech, Müşterinin talep etmesi ve bedelini ödemesi halinde Müşteri adına [________] adet katılım sertifikası düzenleyebilir. Sertifika; belirtilen alanda Dron ile Ekim yapıldığını gösterir. Sertifika yalnızca elektronik ortamda düzenlenir. Karbon kredisi, karbon ofset veya karbon nötr belgesi ya da bağış makbuzu değildir."
+    },
+    {
+      "text": "9.5. Müşteri, Hizmete ilişkin kamuya yönelik iletişimlerinde gerçeğe aykırı, abartılı veya yanıltıcı çevresel beyanda bulunmaz. Bu beyanlara örnek: \"X adet ağaç diktik\", \"karbon nötr olduk\", \"emisyonumuzu dengeledik\". Müşteri bu yükümlülüğe aykırılıktan doğan sonuçlardan sorumludur."
+    },
+    {
+      "text": "MADDE 10 – GÖRÜNTÜ VE VERİLERİN KULLANIMI",
+      "heading": true
+    },
+    {
+      "text": "10.1. Skytech'in Arazi üzerinde elde ettiği dron görüntüleri, ortofoto ve uçuş verileri Skytech'e aittir. Müşteri, kendisine teslim edilen rapor ve görüntüleri kendi amaçları için serbestçe kullanabilir."
+    },
+    {
+      "text": "10.2. Skytech, Arazinin görüntülerini ve proje bilgilerini referans ve tanıtım amacıyla kullanabilir. Bu kullanımda Müşterinin kimliği açıklanmaz; ada/parsel bilgisi de verilmez. Müşterinin adının veya unvanının kullanılması yazılı onaya bağlıdır."
+    },
+    {
+      "text": "10.3. Görüntülerde tesadüfen yer alan kişi, araç plakası ve benzeri kişisel veriler, görüntüler yayımlanmadan önce bulanıklaştırılır."
+    },
+    {
+      "text": "MADDE 11 – SÜRE",
+      "heading": true
+    },
+    {
+      "text": "Sözleşme imza tarihinde yürürlüğe girer. İzleme raporunun teslimiyle sona erer; ek izleme hizmeti kararlaştırılmışsa son izleme raporunun teslimiyle sona erer."
+    },
+    {
+      "text": "MADDE 12 – MÜCBİR SEBEP VE ERTELEME",
+      "heading": true
+    },
+    {
+      "text": "12.1. Bazı haller mücbir sebep sayılır: olağanüstü hava koşulları, orman yangını, afet, uçuş yasağı, yetkili makam kararları ve Tarafların kontrolü dışındaki benzeri olaylar. Ekim mücbir sebeple ilgili sezonda yapılamazsa bir sonraki sezona ertelenir. Müşteri erteleme yerine, yapılmamış hizmete ilişkin bedelin iadesini talep edebilir. Bu durumda iade, talepten itibaren [30] gün içinde yapılır."
+    },
+    {
+      "text": "12.2. Mücbir sebep Hizmetin ifasını [12] aydan uzun süre engellerse Taraflardan her biri Sözleşmeyi feshedebilir. Bu halde ifa edilmeyen kısma ilişkin bedel, ön değerlendirme ve fiilen yapılmış işlerin bedeli mahsup edilerek [30] gün içinde iade edilir."
+    },
+    {
+      "text": "MADDE 13 – FESİH",
+      "heading": true
+    },
+    {
+      "text": "13.1. Müşterinin feshi: Müşteri, Ekim Tarihinden önce Sözleşmeyi yazılı bildirimle feshedebilir. Bu durumda bedelden şunlar mahsup edilerek kalan tutar fesih bildiriminden itibaren [30] gün içinde iade edilir:"
+    },
+    {
+      "text": "Ön değerlendirme bedeli,"
+    },
+    {
+      "text": "O tarihe kadar fiilen yapılmış işlerin bedeli,"
+    },
+    {
+      "text": "Müşteriye özgü olarak tedarik edilmiş veya hazırlanmış tohumların belgelendirilmiş maliyeti."
+    },
+    {
+      "text": "Ekimin planlanan tarihine [15] günden az süre kala yapılan fesihlerde, bunlara ek olarak operasyon hazırlık giderleri de mahsup edilir. Ekim gerçekleştikten sonra yapılan fesihlerde bedel iadesi yapılmaz. Müşterinin tüketici olması halinde kanundan doğan cayma hakkı saklıdır."
+    },
+    {
+      "text": "13.2. Skytech'in feshi: Skytech şu hallerde Sözleşmeyi feshedebilir: Müşterinin Madde 4'teki beyanlarının gerçeğe aykırı çıkması, gerekli izinlerin alınamaması veya Araziye erişimin Müşteriden kaynaklanan nedenlerle sağlanamaması. Bu durumda o tarihe kadar yapılan işler ve belgelendirilmiş masraflar bedelden mahsup edilir."
+    },
+    {
+      "text": "13.3. Taraflardan biri esaslı yükümlülüğünü ihlal eder ve yazılı ihtara rağmen ihlali [15] gün içinde gidermezse, diğer Taraf Sözleşmeyi feshedebilir."
+    },
+    {
+      "text": "MADDE 14 – GİZLİLİK",
+      "heading": true
+    },
+    {
+      "text": "Madde 10.2 hükmü saklı kalmak üzere, Taraflar, Sözleşmenin müzakeresi ve ifası sırasında öğrendikleri diğer Tarafa ait ticari ve teknik bilgileri gizli tutar. Bu bilgilere fiyatlar, uygulama planı, uçuş verileri ve Müşterinin arazi ve kişisel bilgileri dahildir. Taraflar bu bilgileri Sözleşmenin ifası dışında kullanmaz; yasal zorunluluk halleri saklıdır. Bu yükümlülük, Sözleşmenin sona ermesinden itibaren [3] yıl devam eder."
+    },
+    {
+      "text": "MADDE 15 – KİŞİSEL VERİLER",
+      "heading": true
+    },
+    {
+      "text": "Kişisel veriler, Skytech'in skytechgreen.com/kvkk adresindeki Aydınlatma Metni çerçevesinde işlenir. Bu veriler Müşterinin, paydaşların ve tapu kayıtlarında yer alan kişilerin verileridir. Veriler, Sözleşmenin kurulması ve ifası ile hukuki yükümlülüklerin yerine getirilmesi amacıyla işlenir. Paydaş ve hak sahiplerine ilişkin aydınlatma notu Ek-2'de yer alır."
+    },
+    {
+      "text": "MADDE 16 – DEVİR",
+      "heading": true
+    },
+    {
+      "text": "Taraflar, diğer Tarafın önceden yazılı onayı olmaksızın Sözleşmeden doğan hak ve yükümlülüklerini devredemez. Bu hüküm Skytech'in Madde 5.6 uyarınca alt yüklenici kullanma hakkını etkilemez. Arazinin Sözleşme süresi içinde devri halinde Müşteri, yeni maliki Sözleşmeden haberdar eder ve izleme faaliyetleri için Skytech'in Araziye erişimini sağlamaya çalışır. Yeni malikin izleme amacıyla Araziye girişe izin vermemesi halinde Skytech'in kalan izleme yükümlülüğü sona erer ve bu nedenle hizmet bedelinden iade yapılmaz. Ancak ek izleme hizmeti için ayrıca ödenmiş bedelin yapılamayan kısmı iade edilir."
+    },
+    {
+      "text": "MADDE 17 – TEBLİGAT VE DELİL",
+      "heading": true
+    },
+    {
+      "text": "17.1. Taraflar, Madde 1'deki adreslerini tebligat adresi olarak kabul eder. Adres değişikliği yazılı olarak bildirilmedikçe eski adrese yapılan tebligatlar geçerlidir. Operasyonel bildirimler e-posta ile yapılabilir. Fesih ve temerrüt bildirimleri ise noter, iadeli taahhütlü posta veya KEP ile yapılır."
+    },
+    {
+      "text": "17.2. Taraflar, Sözleşmeden doğacak uyuşmazlıklarda bazı kayıtların 6100 sayılı HMK m.193 uyarınca delil teşkil edeceğini kabul eder: Tarafların kayıtları, e-posta yazışmaları ve Skytech'in uçuş kayıtları, GPS verileri ve görüntü kayıtları. Bu kayıtlar aksi ispat edilebilir delil niteliğindedir; diğer delillerin kullanımını engellemez."
+    },
+    {
+      "text": "MADDE 18 – ÇEŞİTLİ HÜKÜMLER",
+      "heading": true
+    },
+    {
+      "text": "18.1. Sözleşmede yapılacak değişiklikler ancak Tarafların yazılı mutabakatı ile geçerlidir."
+    },
+    {
+      "text": "18.2. Sözleşmenin herhangi bir hükmünün geçersiz sayılması, diğer hükümlerin geçerliliğini etkilemez. Geçersiz hükmün yerine, Tarafların amacına en yakın geçerli hüküm uygulanır."
+    },
+    {
+      "text": "18.3. İşbu Sözleşme ve ekleri Türkçe ve İngilizce olarak düzenlenebilir. İki metin arasında herhangi bir çelişki veya yorum farkı bulunması halinde Türkçe metin esas alınır."
+    },
+    {
+      "text": "MADDE 19 – UYGULANACAK HUKUK VE YETKİ",
+      "heading": true
+    },
+    {
+      "text": "19.1. Sözleşme Türk hukukuna tabidir."
+    },
+    {
+      "text": "19.2. Müşteri tüketici ise uyuşmazlıklarda 6502 sayılı Kanun uyarınca Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri yetkilidir. Müşteri tacir veya kamu tüzel kişisi ise, dava şartı arabuluculuk hükümleri saklı kalmak üzere, 6100 sayılı HMK m.17 uyarınca Ankara Merkez Mahkemeleri ve İcra Daireleri yetkilidir. Diğer hallerde yetkili mahkeme genel hükümlere göre belirlenir."
+    },
+    {
+      "text": "19.3. Sözleşme 19 madde ve 2 ekten ibarettir. [________] tarihinde Taraflarca güvenli elektronik imza ile elektronik ortamda imzalanmıştır. [Güvenli elektronik imza kullanılamaması halinde: [2] nüsha olarak ıslak imza ile imzalanmıştır.]"
+    },
+    {
+      "text": "Ekler:"
+    },
+    {
+      "text": "Ek-1: Uygulama Planı ve Arazi Haritası/Koordinatları"
+    },
+    {
+      "text": "Ek-2: Mülkiyet/Yetki Belgeleri ve Paydaş Muvafakatnamesi"
+    },
+    {
+      "rows": [
+        [
+          "SKYTECH SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET A.Ş. Ad Soyad / Unvan: [________] İmza / Kaşe:",
+          "MÜŞTERİ [________] İmza:"
+        ]
+      ]
+    },
+    {
+      "text": "EK-2 ÖRNEĞİ: MALİK / PAYDAŞ MUVAFAKATNAMESİ",
+      "heading": true
+    },
+    {
+      "text": "Uyarı: Taşınmaz paylı mülkiyete tabi ise paydaşların, kullanım biçimini değiştiren işler için TMK m.691–692'de aranan çoğunluğu veya oybirliğini sağlaması gerekir. Taşınmaz elbirliği mülkiyetine tabi ise (ör. paylaşılmamış miras) tüm ortakların imzası alınmalıdır (TMK m.702). Malik tüzel kişi ise yetkili organ kararı ve imza sirküleri eklenmelidir. Muvafakatnameyi veren her kişi aşağıdaki aydınlatma notundan haberdar edilmelidir."
+    },
+    {
+      "text": "[İl] ili, [İlçe] ilçesi, [Mahalle/Köy], [________] ada [________] parsel sayılı taşınmazın [maliki / paydaşı / ortağı] olarak aşağıdaki hususlara muvafakat ediyorum:"
+    },
+    {
+      "text": "Söz konusu taşınmaz üzerinde [Müşteri Ad Soyad / Unvan] tarafından SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET A.Ş.'ye dron ile tohum ekimi hizmeti yaptırılmasına,"
+    },
+    {
+      "text": "Şirket personelinin ve ekipmanının bu amaçla taşınmaza girmesine,"
+    },
+    {
+      "text": "Taşınmaz üzerinde dron uçuşu yapılmasına."
+    },
+    {
+      "rows": [
+        [
+          "Ad Soyad / Unvan",
+          "T.C. Kimlik No / VKN",
+          "Mülkiyet türü ve hisse oranı",
+          "Tarih",
+          "İmza"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "text": "Kişisel verilere ilişkin aydınlatma notu: Bu muvafakatnamede yer alan ad-soyad, T.C. kimlik numarası, hisse bilgisi ve imzanız, veri sorumlusu SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET A.Ş. tarafından işlenir. Veriler, tohum ekimi hizmetinin taşınmaz üzerinde yetkili kişilerin izniyle yapıldığının belgelenmesi ve olası uyuşmazlıklarda hakların korunması amacıyla işlenir. Hukuki sebepler KVKK m.5/2-(c) (sözleşmenin kurulması ve ifası) ile m.5/2-(e) (bir hakkın tesisi, kullanılması veya korunması) hükümleridir. Veriler, yalnızca yasal yükümlülükler veya uyuşmazlık halinde yetkili kamu kurumlarına ve hukuk danışmanlarına aktarılır. Sözleşmenin sona ermesinden itibaren 10 yıl saklanır. KVKK m.11'deki haklarınızı kullanmak için info@skytechgreen.com adresine veya Şirket adresine başvurabilirsiniz. Ayrıntılı bilgi skytechgreen.com/kvkk adresindedir."
+    }
+  ]
+}

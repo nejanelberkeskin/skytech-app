@@ -20,9 +20,9 @@ export const ORDER_STATUSES = [
   "payment_failed", //        ödeme reddedildi / yarıda kaldı (yeniden denenebilir)
   "expired", //               ödeme süresi doldu; ayrılan kapasite geri verildi
   "paid", //                  ödeme alındı; 14 günlük cayma süresi işliyor
-  "confirmed", //             cayma süresi doldu; bırakma partisine alınabilir
-  "scheduled", //             bir bırakma partisine atandı
-  "released", //              tohum topları sahaya bırakıldı; sertifika düzenlendi
+  "confirmed", //             cayma süresi doldu; ekim partisine alınabilir
+  "scheduled", //             bir ekim partisine atandı
+  "released", //              tohum topları sahaya ekildi; sertifika düzenlendi
   "monitoring", //            izleme dönemi (Nisan–Eylül)
   "completed", //             çalışma videosu paylaşıldı; süreç kapandı
   "withdrawal_requested", //  müşteri cayma bildirdi; iade bekliyor
@@ -103,7 +103,7 @@ export type InvoiceInfo = IndividualInvoice | CorporateInvoice;
  * Ticari ileti izni isteğe bağlıdır, satışın şartı yapılamaz ve İYS kurulmadan alınmaz (MARKETING_CONSENT_ENABLED).
  * Eski kayıtlarda `kvkkRead` bulunabilir; yeni siparişte yazılmaz.
  */
-export const CONSENT_KEYS = ["preInfo", "contract", "marketing", "corporateAuthority", "certificatePublication"] as const;
+export const CONSENT_KEYS = ["preInfo", "contract", "nextSeason", "marketing", "marketingWhatsapp", "corporateAuthority", "certificatePublication"] as const;
 export type ConsentKey = (typeof CONSENT_KEYS)[number];
 
 export interface ConsentRecord {

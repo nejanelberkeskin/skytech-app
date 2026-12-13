@@ -7,6 +7,7 @@
  * • Sayfalar ISR ile üretilir (`export const revalidate = 300`); sipariş anındaki
  *   doğrulama ayrıca API'de canlı yapılır.
  */
+import "server-only";
 import { cache } from "react";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { SEED_TYPES_FALLBACK } from "@/lib/seed-data";
@@ -163,7 +164,18 @@ export const getProjectSites = cache(async (locale: SiteLocale = "tr"): Promise<
     const { rows, legacy } = await queryRows();
     if (legacy && process.env.NODE_ENV !== "production") return SITE_FIXTURES;
     const species = await loadSpecies(rows.flatMap((r) => strings(r.species_slugs)));
-    return rows.map((r) => toSite(r, locale, species)).filter((s): s is ProjectSite => s !== null);
+    // RPC is service-role only. On failure omit progress rather than fabricate 0%.
+    const percentages = new Map<string, number>();
+    try {
+      const { data, error } = await createServiceRoleClient().rpc("site_sales_progress");
+      if (!error && Array.isArray(data)) for (const item of data) {
+        if (typeof item.land_id === "string" && Number.isInteger(item.sales_percent) && item.sales_percent >= 0 && item.sales_percent <= 100) {
+          percentages.set(item.land_id, item.sales_percent);
+        }
+      }
+    } catch { /* Site information remains available without the optional progress bar. */ }
+    return rows.map((r) => toSite(r, locale, species)).filter((s): s is ProjectSite => s !== null)
+      .map((site) => ({ ...site, salesPercent: percentages.get(site.id) ?? null }));
   } catch (e) {
     console.error("[sites] sahalar okunamadı:", e instanceof Error ? e.message : e);
     return [];

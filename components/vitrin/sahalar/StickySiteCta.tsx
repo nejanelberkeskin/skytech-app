@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 
 /**
- * Saha sayfasında ekranın altına sabitlenen satın alma çubuğu: sayfa boyunca "Bu sahaya tohum topu bıraktır" görünür
+ * Saha sayfasında ekranın altına sabitlenen satın alma çubuğu: sayfa boyunca "Bu sahaya tohum topu ektir" görünür
  * kalır. `data-sticky-cta` işareti yukarı çık düğmesini çubuğun üstüne kaldırır (ScrollToTop).
  */
 export default function StickySiteCta({

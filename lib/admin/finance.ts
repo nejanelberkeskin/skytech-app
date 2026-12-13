@@ -19,7 +19,7 @@ export function financeSummary(orders: FinanceOrder[], refunds: FinanceRefund[],
   const pendingKurus = real.filter((o) => ["draft","awaiting_payment","payment_failed"].includes(o.status)).reduce((s,o) => s + Number(o.total_kurus), 0);
   const b2bMonthlyKurus = b2b.filter((p) => p.status === "success" && istanbulMonth(p.updated_at) === month).reduce((s,p) => s + Math.round(Number(p.amount)*100), 0);
   const recentTransactions = [
-    ...real.map((o) => ({ id:o.order_no, date:o.paid_at ?? o.created_at, customer:o.buyer_email, seeds:o.quantity, amount:Number(o.total_kurus)/100, type:"Bırakma hizmeti", status:o.status === "refunded" ? "refunded" : o.paid_at ? "success" : o.status === "expired" ? "expired" : "pending" })),
+    ...real.map((o) => ({ id:o.order_no, date:o.paid_at ?? o.created_at, customer:o.buyer_email, seeds:o.quantity, amount:Number(o.total_kurus)/100, type:"Ekim hizmeti", status:o.status === "refunded" ? "refunded" : o.paid_at ? "success" : o.status === "expired" ? "expired" : "pending" })),
     ...b2b.map((p) => ({ id:p.id, date:p.updated_at ?? p.created_at, customer:p.orders?.buyer_email ?? "—", seeds:p.orders?.total_seeds ?? 0, amount:Number(p.amount), type:"B2B — ayrı kaynak", status:p.status })),
   ].sort((a,b) => b.date.localeCompare(a.date)).slice(0,20);
   return { monthlyRevenue:(monthlyGrossKurus-monthlyRefundKurus)/100, monthlyGross:monthlyGrossKurus/100, monthlyRefunds:monthlyRefundKurus/100, pendingRefundAmount:pendingRefundKurus/100, pendingAmount:pendingKurus/100, b2bMonthlyRevenue:b2bMonthlyKurus/100, recentTransactions };

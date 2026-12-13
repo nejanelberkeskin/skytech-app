@@ -26,6 +26,7 @@ export type LegalBlock =
   | { type: "fields"; labels: string[] };
 
 export interface LegalDocument {
+  language?: "tr" | "en";
   kind: DocumentKind;
   title: string;
   /** Başlığın altındaki künye satırı: sipariş no, tarih, belge sürümü. */
@@ -61,6 +62,8 @@ export interface LegalSite {
 }
 
 export interface LegalContext {
+  language?: "tr" | "en";
+  sample?: boolean;
   version: string;
   /** Önizlemede null (sipariş onaylanınca atanır). */
   orderNo: string | null;
@@ -69,6 +72,7 @@ export interface LegalContext {
   buyer: LegalBuyer;
   site: LegalSite;
   quantity: number;
+  minQuantity?: number;
   unitPriceKurus: number;
   totalKurus: number;
   vatRate: number;

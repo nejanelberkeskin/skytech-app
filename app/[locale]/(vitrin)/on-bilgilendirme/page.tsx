@@ -11,8 +11,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return buildPageMetadata(
     {
-      title: TITLE,
-      description: "Skytech Green bıraktırma hizmeti için sipariş öncesi ön bilgilendirme formunun örnek metni: hizmetin nitelikleri, toplam bedel, ifa ve cayma hakkı.",
+      title: locale === "en" ? "Preliminary Information Form" : TITLE,
+      description: locale === "en" ? "Skytech Green · Preliminary Information Form" : "Skytech Green ekim hizmeti için sipariş öncesi ön bilgilendirme formunun örnek metni: hizmetin nitelikleri, toplam bedel, ifa ve cayma hakkı.",
       path: PATH,
       // Taslak metin arama motorlarına verilmez.
       noindex: isDraftLegalVersion(),

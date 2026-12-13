@@ -79,7 +79,7 @@ export const SITE_LIST_SCOPED: SiteAdminListDto = {
 };
 
 export const SITE_MUTATION_TEXT: SiteMutationDto = {
-  site: { ...antalya, summaryI18n: { tr: "Yangından etkilenen saha; ilk bırakma Kasım'da." }, updatedAt: "2026-09-29T08:00:00.000Z" },
+  site: { ...antalya, summaryI18n: { tr: "Yangından etkilenen saha; ilk ekim Kasım'da." }, updatedAt: "2026-09-29T08:00:00.000Z" },
   changed: ["summary_i18n"],
 };
 
@@ -101,13 +101,13 @@ export const SITE_ERRORS: Record<string, ApiErrorBody> = {
   scopeUnsupported: { code: "scope_unsupported", message: "Saha yetkiniz yalnız kişiye atanmış işleri kapsıyor; sahalar için atama modeli yok.", details: { permission: "sites.read", permissions: ["sites.read"] } },
   conflict: { code: "conflict", message: "Saha arada değişti (yayın durumu ya da kapasite sayıları). Güncel kaydı yükleyip yeniden deneyin.", details: { reason: "changed_meanwhile" } },
   capacityBelowUsed: {
-    code: "invalid_body", message: "Kapasite 1.500'den az olamaz (bırakılan + ayrılan).",
-    details: { fields: { capacity_seeds: "Kapasite 1.500'den az olamaz (bırakılan + ayrılan)." } },
+    code: "invalid_body", message: "Kapasite 1.500'den az olamaz (ekilen + ayrılan).",
+    details: { fields: { capacity_seeds: "Kapasite 1.500'den az olamaz (ekilen + ayrılan)." } },
   },
   slugTaken: { code: "slug_taken", message: "Bu adres başka bir sahada kullanılıyor.", details: { fields: { slug: "Bu adres kullanılıyor." } } },
   notFound: { code: "not_found", message: "Saha bulunamadı." },
   deleteForbidden: { code: "forbidden", message: "Saha silme yalnız sahip rolüne açık.", details: { reason: "legacy_role_required", role: "SUPER_ADMIN" } },
-  notEmpty: { code: "not_empty", message: "\"Antalya Proje Uygulama Sahası\" sahasında 1000 bırakılmış ve 500 ayrılmış tohum topu kaydı var; silinemez. Yayından almak için \"Yayından al\" düğmesini kullanın.", details: { filled: 1000, reserved: 500 } },
+  notEmpty: { code: "not_empty", message: "\"Antalya Proje Uygulama Sahası\" sahasında 1000 ekilmiş ve 500 ayrılmış tohum topu kaydı var; silinemez. Yayından almak için \"Yayından al\" düğmesini kullanın.", details: { filled: 1000, reserved: 500 } },
   inUse: { code: "in_use", message: "Sahaya bağlı talep ya da sipariş kaydı var; silinemez. Yayından almak için \"Yayından al\" düğmesini kullanın." },
   unavailable: { code: "unavailable", message: "Veri alınamadı. Lütfen yeniden deneyin." },
 };

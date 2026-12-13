@@ -1,3 +1,4 @@
+import SiteSalesProgress from "@/components/vitrin/sahalar/SiteSalesProgress";
 import SiteOperation from "@/components/vitrin/sahalar/SiteOperation";
 import { siteOperation, operationMonth } from "@/lib/sites/operations";
 import { unitPriceFor } from "@/lib/orders/settings-schema";
@@ -106,6 +107,7 @@ export default async function SiteDetailPage({ params, searchParams }: Props) {
       />
       <SectionWrapper>
         <SiteBadges site={site} locale={locale} />
+        {(site.phase === "open" || site.phase === "full") && <SiteSalesProgress percent={site.salesPercent} locale={locale} />}
         <dl className="my-8 grid grid-cols-1 gap-6 rounded-xl border border-[#14261a]/12 bg-[#f6f6f1] p-6 sm:grid-cols-2 lg:grid-cols-4 lg:p-8">
           {facts.map((fact) => (
             <div key={fact.label} className="min-w-0">

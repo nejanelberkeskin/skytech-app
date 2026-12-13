@@ -1,5 +1,5 @@
 /**
- * Tohum topu bıraktırma hizmeti — fiyat ve adet kurallarının VARSAYILANLARI ve biçimlendirme.
+ * Tohum topu ekim hizmeti — fiyat ve adet kurallarının VARSAYILANLARI ve biçimlendirme.
  *
  * Geçerli değerler yönetim panelindeki "Satış Ayarları"ndan gelir (`sales_settings` tablosu,
  * `lib/orders/settings.ts`). Buradaki sabitler yalnız o tablo okunamadığında kullanılan
@@ -7,14 +7,14 @@
  * sunucuda yeniden hesaplanır — istemciden gelen tutara güvenilmez.
  */
 
-/** Yosun ekstraktı kaplamalı tohum başına hizmet bedeli — 10,00 TL, KDV dâhil (varsayılan). */
-export const UNIT_PRICE_KURUS = 1_000;
+/** Yosun ekstraktı kaplamalı tohum başına hizmet bedeli — 40,00 TL, KDV dâhil (varsayılan). */
+export const UNIT_PRICE_KURUS = 4_000;
 
-/** Tohum topu başına hizmet bedeli — 50,00 TL, KDV dâhil (varsayılan). */
-export const SEED_BALL_UNIT_PRICE_KURUS = 5_000;
+/** Tohum topu başına hizmet bedeli — 40,00 TL, KDV dâhil (varsayılan). */
+export const SEED_BALL_UNIT_PRICE_KURUS = UNIT_PRICE_KURUS;
 
 /** Bir talepte/siparişte en az ve en çok tohum topu adedi (varsayılan). */
-export const RELEASE_QTY = { min: 20, max: 100_000 } as const;
+export const RELEASE_QTY = { min: 10, max: 100_000 } as const;
 
 /** Hazır adet seçenekleri; bunların dışında serbest giriş de yapılabilir (varsayılan). */
 export const QUANTITY_PRESETS = [50, 100, 200, 500, 5_000] as const;

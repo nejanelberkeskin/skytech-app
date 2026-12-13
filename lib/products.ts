@@ -25,11 +25,11 @@ export interface ProductWords {
   noun: string;
   /** Sayılan birim: "100 tohum", "100 tohum topu". */
   unit: string;
-  /** Belirtme hâli: "… tohumu bırakması". */
+  /** Belirtme hâli: "… tohumu ekmesi". */
   acc: string;
-  /** İlgi hâli: "… tohumun bırakılması". */
+  /** İlgi hâli: "… tohumun ekilmesi". */
   gen: string;
-  /** Çoğul ilgi hâli: "… tohumların bırakılması". */
+  /** Çoğul ilgi hâli: "… tohumların ekilmesi". */
   pluralGen: string;
   /** Çoğul iyelik: "tohumlarınız", "tohum toplarınız". */
   yours: string;
@@ -51,8 +51,8 @@ export const PRODUCT_TR: Record<ProductType, ProductWords> = {
     pluralGen: "yosun ekstraktı kaplamalı tohumların",
     yours: "tohumlarınız",
     plural: "tohumlar",
-    service: "Yosun ekstraktı kaplamalı tohum bırakma hizmeti",
-    definition: "Yosun ekstraktı kaplamalı tohum: Yüzeyi yosun ekstraktı içeren karışımla kaplanan ve sahaya dronla bırakılan tohum.",
+    service: "Yosun ekstraktı kaplamalı tohum ekim hizmeti",
+    definition: "Yosun ekstraktı kaplamalı tohum: Yüzeyi yosun ekstraktı içeren karışımla kaplanan ve sahaya dronla ekilen tohum.",
   },
   seed_ball: {
     name: "Tohum Topu",
@@ -63,8 +63,8 @@ export const PRODUCT_TR: Record<ProductType, ProductWords> = {
     pluralGen: "tohum toplarının",
     yours: "tohum toplarınız",
     plural: "tohum topları",
-    service: "Tohum topu bırakma hizmeti",
-    definition: "Tohum topu: Tohumun kil ve besleyici karışımla kaplanarak hazırlandığı, sahaya dronla bırakılan küre.",
+    service: "Tohum topu ekim hizmeti",
+    definition: "Tohum topu: Tohumun kil ve besleyici karışımla kaplanarak hazırlandığı, sahaya dronla ekilen küre.",
   },
 };
 
@@ -78,7 +78,7 @@ export const PRODUCT_ANY_TR: ProductWords = {
   pluralGen: "kaplamalı tohumların ya da tohum toplarının",
   yours: "tohumlarınız",
   plural: "tohumlar",
-  service: "Bırakma hizmeti",
+  service: "Ekim hizmeti",
   definition: "",
 };
 

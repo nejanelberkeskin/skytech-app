@@ -17,7 +17,7 @@ import type { OrderActor, ReleaseOrderRow } from "./types";
 
 export type BatchError =
   | "not_found"
-  | "invalid_state" //     parti zaten bırakılmış / sipariş uygun durumda değil
+  | "invalid_state" //     parti zaten ekilmiş / sipariş uygun durumda değil
   | "mismatch" //          sipariş başka sahaya ya da sezona ait
   | "capacity_not_held" // geç ödenmiş, kapasitesi ayrılamamış sipariş partiye alınamaz
   | "invalid_date"
@@ -165,7 +165,7 @@ export async function completeRelease(batchId: string, releasedOn: string, admin
   // Cayma süresi dolmadan bırakma yapılamaz (sözleşme + mevzuat). `scheduled` olması bunu zaten
   // gerektirir; tarih de ayrıca denetlenir.
   const tooEarly = (orders as ReleaseOrderRow[]).find((o) => o.withdrawal_deadline && trToday(new Date(o.withdrawal_deadline)) >= releasedOn);
-  if (tooEarly) return { ok: false, error: "invalid_date", detail: `${tooEarly.order_no}: cayma süresi bırakma tarihinde dolmamış` };
+  if (tooEarly) return { ok: false, error: "invalid_date", detail: `${tooEarly.order_no}: cayma süresi ekim tarihinde dolmamış` };
 
   const claimed = await supabase.from("release_batches").update({ released_on: releasedOn }).eq("id", batchId).is("released_on", null).select("id").maybeSingle();
   if (claimed.error) return { ok: false, error: "unavailable" };

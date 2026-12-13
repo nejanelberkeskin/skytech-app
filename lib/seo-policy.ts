@@ -1,7 +1,7 @@
 /** Legal document bodies are published in Turkish; localized navigation is not a translation. */
 export const TURKISH_LEGAL_PATHS = [
   "/gizlilik-politikasi", "/kullanim-kosullari", "/kvkk", "/cerez-politikasi",
-  "/on-bilgilendirme", "/mesafeli-satis-sozlesmesi", "/cayma-ve-iade",
+  "/cayma-ve-iade",
   "/ifa-kosullari", "/islem-rehberi",
 ] as const;
 export function isTurkishLegalPage(path: string): boolean {
@@ -14,7 +14,7 @@ export function canonicalTurkishContentPath(pathname: string): string | null {
   if (!pathname.startsWith("/tr/")) return null;
   const path = pathname.slice(3);
   const root = "/" + path.split("/")[1];
-  const content = ["/kaplamali-tohum", "/tohum-topu", "/tohumlarimiz", "/dron-teknolojisi", "/karbon-programi", "/projeler", "/kurumsal-cozumler", "/hakkimizda", "/iletisim", "/bilgi-al", "/kendi-arazim", "/sahalar", ...TURKISH_LEGAL_PATHS];
+  const content = ["/kaplamali-tohum", "/tohum-topu", "/tohumlarimiz", "/dron-teknolojisi", "/karbon-programi", "/projeler", "/kurumsal-cozumler", "/hakkimizda", "/iletisim", "/bilgi-al", "/kendi-arazim", "/sahalar", "/on-bilgilendirme", "/mesafeli-satis-sozlesmesi", "/sozlesmeler", ...TURKISH_LEGAL_PATHS];
   return content.includes(root) ? path : null;
 }
 

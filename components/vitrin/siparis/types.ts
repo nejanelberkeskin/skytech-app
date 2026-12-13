@@ -63,9 +63,11 @@ export const EMPTY_INVOICE: InvoiceValues = {
 };
 export const EMPTY_CONSENTS = {
   preInfo: false,
+  nextSeason: false,
   contract: false,
   corporateAuthority: false,
   marketing: false,
+  marketingWhatsapp: false,
   certificatePublication: false,
 };
 export type Consents = typeof EMPTY_CONSENTS;

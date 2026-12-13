@@ -43,7 +43,7 @@ export async function startPayment(
       ip: ctx.ip,
     },
     address: { line: address.line, district: address.district, province: address.province, postalCode: address.postalCode },
-    description: `${order.site_snapshot.name} — ${order.quantity} adet ${PRODUCT_TR[productTypeOf(order.site_snapshot.productType)].noun} bırakma hizmeti`,
+    description: `${order.site_snapshot.name} — ${order.quantity} adet ${PRODUCT_TR[productTypeOf(order.site_snapshot.productType)].noun} ekim hizmeti`,
     callbackUrl: `${ctx.origin}/api/payment/donus`,
   });
 

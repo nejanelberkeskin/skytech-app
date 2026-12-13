@@ -39,7 +39,7 @@ type Form = Record<"price" | "ballPrice" | "vat" | "min" | "max" | "presets" | "
 };
 
 const TIMING_LABELS: Record<InvoiceTiming, string> = {
-  on_performance: "Bırakma yapılınca (önerilen)",
+  on_performance: "Ekim yapılınca (önerilen)",
   on_payment: "Ödeme alınınca",
 };
 
@@ -85,6 +85,7 @@ const RANGE_TEXT: Record<keyof SalesSettings, string> = {
 };
 
 const ERROR_TEXT: Record<string, string> = {
+  samePriceRequired: "İki ürün aynı birim bedeli kullanmalı. Ortak fiyatı kaydedin.",
   invalid: "Geçerli bir sayı girin.",
   presetsCount: `${L.presets.min} ile ${L.presets.max} arasında hazır seçenek yazın.`,
   presetOutOfRange: "Hazır seçenekler en az ve en çok adet arasında olmalı.",
@@ -156,7 +157,7 @@ function formErrors(fields: Record<string, string>) {
 function fromForm(f: Form): SalesSettings {
   return {
     unitPriceKurus: parsePrice(f.price),
-    seedBallUnitPriceKurus: parsePrice(f.ballPrice),
+    seedBallUnitPriceKurus: parsePrice(f.price),
     minQuantity: parseWhole(f.min),
     maxQuantity: parseWhole(f.max),
     quantityPresets: f.presets.split(/[,;]+/).map((p) => p.trim()).filter(Boolean).map(parseWhole),
@@ -209,7 +210,7 @@ function consequences(changes: SettingsChange[], openCheckouts: number | undefin
     out.push("Sipariş tarihinden sezon sonuna bu kadar gün kalmıyorsa sipariş sonraki sezona yazılır; sözleşmedeki son tarih buna göre hesaplanır.");
   }
   if (has("invoiceTiming")) {
-    out.push("Yalnız bundan sonra ödenen siparişlere uygulanır. Bırakılan her siparişin satış faturası, ayar ne olursa olsun, kuyruğa girer.");
+    out.push("Yalnız bundan sonra ödenen siparişlere uygulanır. Ekilen her siparişin satış faturası, ayar ne olursa olsun, kuyruğa girer.");
   }
   if (has("paymentTtlMinutes")) out.push("Yeni ödeme oturumlarına uygulanır.");
   return out;
@@ -396,20 +397,12 @@ export default function SalesSettingsForm() {
             <h2 className="font-semibold text-slate-900 text-sm">Fiyat</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Input
-                label="Yosun ekstraktı kaplamalı tohum — TL, KDV dâhil"
+                label="Ortak birim bedel — TL, KDV dâhil"
                 inputMode="decimal"
                 value={form.price}
                 onChange={(e) => set("price", e.target.value)}
                 error={errorFor("price")}
-                helperText="Tohum başına. Örnek: 10 ya da 10,50"
-              />
-              <Input
-                label="Tohum topu — TL, KDV dâhil"
-                inputMode="decimal"
-                value={form.ballPrice}
-                onChange={(e) => set("ballPrice", e.target.value)}
-                error={errorFor("ballPrice")}
-                helperText="Tohum topu başına. Sahanın ürün tipi saha kaydından seçilir."
+                helperText="Yosun ekstraktı kaplamalı tohum ve tohum topu için aynı adet bedeli."
               />
               <Input
                 label="KDV oranı — %"

@@ -1,5 +1,7 @@
 "use client";
 
+import { ACCOUNT_TERMS_VERSION } from "@/lib/legal/account-version";
+import { AgreementCheck } from "@/components/auth/AgreementCheck";
 import { Suspense, useEffect, useState } from "react";
 import { Link, getPathname } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -41,6 +43,7 @@ function RegisterPage() {
   const talepId = searchParams.get("talep");
 
   const [form, setForm] = useState({ fullName: "", email: "", password: "", passwordConfirm: "" });
+  const [membership, setMembership] = useState(false);
   const [terms, setTerms] = useState(false);
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -66,14 +69,14 @@ function RegisterPage() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError(t("validEmail"));
     if (!passwordValid) return setError(t("minPassword"));
     if (!passwordsMatch) return setError(t("mismatch"));
-    if (!terms) return setError(t("termsRequired"));
+    if (!terms || !membership) return setError(t("termsRequired"));
 
     setLoading(true);
     const { data, error: authError } = await supabase.auth.signUp({
       email,
       password: form.password,
       options: {
-        data: { full_name: fullName, account_type: "individual", terms_accepted_at: new Date().toISOString() },
+        data: { full_name: fullName, account_type: "individual", terms_accepted_at: new Date().toISOString(), terms_version: ACCOUNT_TERMS_VERSION, membership_version: ACCOUNT_TERMS_VERSION },
         emailRedirectTo: `${window.location.origin}/api/auth/callback?next=${encodeURIComponent(localPath("/hesabim"))}`,
       },
     });
@@ -212,22 +215,12 @@ function RegisterPage() {
             {showPass ? t("hidePasswords") : t("showPasswords")}
           </button>
 
-          <label className="flex items-start gap-3 cursor-pointer group">
-            <input
-              type="checkbox"
-              checked={terms}
-              onChange={(e) => setTerms(e.target.checked)}
-              required
-              className="mt-0.5 w-4 h-4 shrink-0 accent-emerald-500"
-            />
-            <span className="text-xs text-slate-500 group-hover:text-slate-500 transition-colors leading-relaxed">
-              {t.rich("termsNotice", {
-                terms: (text) => <Link href="/kullanim-kosullari" target="_blank" rel="noopener noreferrer" className="underline text-emerald-700">{text}</Link>,
-                privacy: (text) => <Link href="/gizlilik-politikasi" target="_blank" rel="noopener noreferrer" className="underline text-emerald-700">{text}</Link>,
-                notice: (text) => <Link href="/kvkk" target="_blank" rel="noopener noreferrer" className="underline text-emerald-700">{text}</Link>,
-              })}
-            </span>
-          </label>
+          <AgreementCheck kind="terms" checked={terms} onChange={setTerms} />
+          <AgreementCheck kind="membership" checked={membership} onChange={setMembership} />
+          <p className="text-sm">{t.rich("privacyLinks", {
+            privacy: (text) => <Link href="/gizlilik-politikasi" target="_blank" className="underline">{text}</Link>,
+            notice: (text) => <Link href="/kvkk" target="_blank" className="underline">{text}</Link>,
+          })}</p>
 
           {error && (
             <div role="alert" className="bg-rose-500/10 border border-rose-500/20 text-rose-700 text-sm px-4 py-3 rounded-2xl">{error}</div>
@@ -255,6 +248,7 @@ function RegisterPage() {
               <button
                 type="button"
                 onClick={async () => {
+                  if (!terms || !membership) { setError(t("termsRequired")); return; }
                   if (isRequestId(talepId)) savePendingClaim(talepId);
                   await supabase.auth.signInWithOAuth({
                     provider: "google",

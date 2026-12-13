@@ -41,11 +41,12 @@ const VITRIN_PAGES: SitemapEntry[] = [
   { path: OWN_LAND_HREF, changeFrequency: "monthly", priority: 0.8 },
   { path: "/gizlilik-politikasi", changeFrequency: "yearly", priority: 0.3 },
   { path: "/kullanim-kosullari", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/sozlesmeler", changeFrequency: "yearly", priority: 0.3 },
   { path: "/kvkk", changeFrequency: "yearly", priority: 0.3 },
   { path: "/cerez-politikasi", changeFrequency: "yearly", priority: 0.3 },
 ];
 
-const LOCALES = ["tr", "en", "ru"] as const;
+const LOCALES = ["tr", "en"] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sites = await getProjectSites("tr").catch(() => []);

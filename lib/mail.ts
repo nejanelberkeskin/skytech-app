@@ -23,6 +23,7 @@ import {
 // ── Resend REST wrapper ──────────────────────────────────────────────
 
 export interface SendEmailParams {
+  idempotency?: string;
   to: string;
   subject: string;
   html: string;
@@ -53,8 +54,10 @@ async function sendEmail(params: SendEmailParams): Promise<ResendResponse> {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
+      ...(params.idempotency ? {"Idempotency-Key":params.idempotency} : {}),
       "Content-Type": "application/json",
     },
+    ...(params.idempotency ? {signal:AbortSignal.timeout(6000)} : {}),
     body: JSON.stringify({
       from,
       to: [params.to],
@@ -594,7 +597,7 @@ export async function sendServiceRequestConfirmation({ request, landName, accoun
 }
 
 // ═════════════════════════════════════════════════════════════════════
-// SİPARİŞ TEYİDİ — bıraktırma siparişi (ürün: kaplamalı tohum ya da tohum topu; metinler ürün tipinden bağımsız) (satış modeli v2)
+// SİPARİŞ TEYİDİ — ekim siparişi (ürün: kaplamalı tohum ya da tohum topu; metinler ürün tipinden bağımsız) (satış modeli v2)
 // ═════════════════════════════════════════════════════════════════════
 // İşlemsel e-postadır (izin gerektirmez, tanıtım içermez). Ödeme onaylanınca gider;
 // Ön Bilgilendirme Formu, Mesafeli Hizmet Sözleşmesi ve Cayma Formu PDF olarak eklenir —
@@ -626,9 +629,9 @@ const ORDER_TEXT = {
     sub: "Ödemeniz onaylandı; sözleşmeniz kuruldu",
     hello: (n: string) => `Merhaba <strong>${n}</strong>,`,
     intro: (no: string) =>
-      `Tohum bıraktırma siparişiniz kesinleşti. Sipariş numaranız: <strong style="font-family:monospace;font-size:16px;color:#059669;">${no}</strong>.`,
-    rows: { site: "Proje Uygulama Sahası", quantity: "Adet", total: "Toplam bedel (KDV dâhil)", certificate: "Sertifikadaki ad", deadline: "En geç bırakılacağı tarih", withdrawal: "Cayma hakkının son günü" },
-    next: "Bırakma, cayma süresi dolduktan sonra ve yukarıdaki son tarihi aşmadan yapılır. Katılım Sertifikanız ve izleme içeriği sipariş belgelerinde kararlaştırılan sürelerde sunulur. Faturanız vergi mevzuatına uygun yasal sürede düzenlenir ve e-postayla gönderilir.",
+      `Tohum ekim siparişiniz kesinleşti. Sipariş numaranız: <strong style="font-family:monospace;font-size:16px;color:#059669;">${no}</strong>.`,
+    rows: { site: "Proje Uygulama Sahası", quantity: "Adet", total: "Toplam bedel (KDV dâhil)", certificate: "Sertifikadaki ad", deadline: "En geç ekileceği tarih", withdrawal: "Cayma hakkının son günü" },
+    next: "Ekim, cayma süresi dolduktan sonra ve yukarıdaki son tarihi aşmadan yapılır. Katılım Sertifikanız ve izleme içeriği sipariş belgelerinde kararlaştırılan sürelerde sunulur. Faturanız vergi mevzuatına uygun yasal sürede düzenlenir ve e-postayla gönderilir.",
     docs: "Ön Bilgilendirme Formu, Mesafeli Hizmet Sözleşmesi, Cayma Formu ve KVKK Aydınlatma Metni bu e-postanın ekindedir. Lütfen saklayın.",
     withdraw: (d: string) => `Cayma hakkınızı ${d} günü sonuna kadar, hiçbir gerekçe göstermeden kullanabilirsiniz; bedelin tamamı 14 gün içinde ödemede kullandığınız araca iade edilir.`,
     cta: "Siparişimi görüntüle",
@@ -838,7 +841,7 @@ const NOTICE_TEXT = {
       title: "Siparişiniz İptal Edildi",
       sub: "Bedelin tamamı iade edilecek",
       intro: (no: string) =>
-        `<strong style="font-family:monospace;">${no}</strong> numaralı siparişinize konu bırakma hizmetini sözleşmede belirtilen koşullarda ifa edemeyeceğimiz için siparişiniz tarafımızca iptal edilmiştir. Bu durum için özür dileriz.`,
+        `<strong style="font-family:monospace;">${no}</strong> numaralı siparişinize konu ekim hizmetini sözleşmede belirtilen koşullarda ifa edemeyeceğimiz için siparişiniz tarafımızca iptal edilmiştir. Bu durum için özür dileriz.`,
       rows: { total: "İade edilecek tutar", date: "İadenin en geç yapılacağı tarih" },
       note: "Bedelin tamamı, ödemede kullandığınız araca tek seferde ve masrafsız olarak iade edilir. Sizden herhangi bir işlem beklenmez.",
     },
@@ -959,18 +962,18 @@ export interface ReleaseCertificateInput {
 
 const RELEASE_TEXT = {
   tr: {
-    subject: (no: string) => `Tohumlarınız bırakıldı — Katılım Sertifikanız hazır (${no})`,
-    title: "Tohumlarınız Bırakıldı",
+    subject: (no: string) => `Tohumlarınız ekildi — Katılım Sertifikanız hazır (${no})`,
+    title: "Tohumlarınız Ekildi",
     sub: "Katılım Sertifikanız düzenlendi",
     hello: (n: string) => `Merhaba <strong>${n}</strong>,`,
-    intro: (no: string) => `<strong style="font-family:monospace;">${no}</strong> numaralı siparişinize konu tohumlar, seçtiğiniz Proje Uygulama Sahasına dronla bırakılmıştır.`,
-    rows: { site: "Proje Uygulama Sahası", quantity: "Bırakılan adet", date: "Bırakma tarihi", name: "Sertifikadaki ad" },
+    intro: (no: string) => `<strong style="font-family:monospace;">${no}</strong> numaralı siparişinize konu tohumlar, seçtiğiniz Proje Uygulama Sahasına dronla ekilmiştir.`,
+    rows: { site: "Proje Uygulama Sahası", quantity: "Ekilen adet", date: "Ekim tarihi", name: "Sertifikadaki ad" },
     certificate: "Katılım Sertifikanız çevrim içi olarak düzenlendi. Bağlantıyı dilediğiniz kişilerle paylaşabilirsiniz; sertifikada yalnız seçtiğiniz ad görünür.",
     cta: "Sertifikamı görüntüle",
     next: "Faturanız ayrıca e-postayla gönderilir. Saha, izleme döneminde incelenir; çalışmanın görüntüleri yayımlandığında size haber veririz.",
     order: "Sipariş ayrıntıları",
     contact: "Sorularınız için bu e-postayı yanıtlayabilir veya info@skytechgreen.com adresine yazabilirsiniz.",
-    test: "DENEME SİPARİŞİ — gerçek bir bırakma yapılmamıştır.",
+    test: "DENEME SİPARİŞİ — gerçek bir ekim yapılmamıştır.",
   },
   en: {
     subject: (no: string) => `Your seeds have been released — your certificate is ready (${no})`,
@@ -1047,9 +1050,9 @@ const VIDEO_TEXT = {
   tr: {
     subject: (site: string) => `Çalışmanın görüntüleri yayımlandı — ${site}`,
     title: "Çalışmanın Görüntüleri Yayımlandı",
-    sub: "Katıldığınız bırakma çalışmasının videosu",
+    sub: "Katıldığınız ekim çalışmasının videosu",
     hello: (n: string) => `Merhaba <strong>${n}</strong>,`,
-    intro: (site: string, d: string) => `<strong>${site}</strong> sahasında <strong>${d}</strong> tarihinde yapılan ve sizin de katıldığınız bırakma çalışmasının görüntüleri yayımlandı.`,
+    intro: (site: string, d: string) => `<strong>${site}</strong> sahasında <strong>${d}</strong> tarihinde yapılan ve sizin de katıldığınız ekim çalışmasının görüntüleri yayımlandı.`,
     cta: "Videoyu izle",
     note: "Video YouTube'da herkese açık yayımlanmıştır; bağlantıyı dilediğiniz kişilerle paylaşabilirsiniz.",
     site: "Saha sayfası",
@@ -1238,4 +1241,13 @@ export async function sendCorporateDecision(data: CorporateApplicationMail & { a
     <div class="header"><h1>${data.approved ? "Hesabınız Onaylandı" : "Başvurunuz Hakkında"}</h1><p>${esc(data.companyTitle)}</p></div>
     <div class="body"><p>Sayın <strong>${esc(data.authorizedPerson)}</strong>,</p>${body}</div>`);
   return sendLogged(data.approved ? "corporate_approved" : "corporate_rejected", data.email, subject, data.userId, html);
+}
+
+export async function sendLegalMail(input:{to:string|null;staff:boolean;subject:string;text:string;key:string;attachments?:SendEmailParams["attachments"]}) {
+  const to=input.staff?requestNotifyEmail():input.to;
+  if(!to)throw new Error("missing_recipient");
+  const sent=await sendEmail({to,subject:input.subject,html:emailLayout(esc(input.subject),"<p>"+esc(input.text)+"</p>"),
+    idempotency:"legal-"+input.key,attachments:input.attachments});
+  if(!sent.id||sent.id===SKIPPED_ID)throw new Error("not_sent");
+  return sent.id;
 }

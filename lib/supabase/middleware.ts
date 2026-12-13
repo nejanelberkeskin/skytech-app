@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 interface UpdateSessionResult {
   supabase: ReturnType<typeof createServerClient> | null;
-  user: { id: string; email?: string | null } | null;
+  user: { id: string; email?: string | null; app_metadata: { provider?: string } } | null;
   response: NextResponse;
 }
 

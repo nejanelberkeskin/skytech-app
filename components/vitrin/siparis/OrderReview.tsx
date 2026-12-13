@@ -7,7 +7,7 @@ import { formatCount, formatTry, type PriceLocale } from "@/lib/pricing";
 import { TR_ILLER_ALFABETIK } from "@/lib/tr-iller";
 import type { OrderPreview, OrderDocumentPreview } from "@/lib/orders/client";
 import { formatLongDay } from "@/lib/orders/dates";
-import { MARKETING_CONSENT_ENABLED } from "@/lib/site-config";
+import { MARKETING_CONSENT_ENABLED, WHATSAPP_CONSENT_ENABLED } from "@/lib/site-config";
 import { downloadDocument } from "./DocumentDialog";
 import type { Buyer, Consents, InvoiceValues, WizardSite } from "./types";
 
@@ -136,6 +136,7 @@ export default function OrderReview({
   ];
   const requiredKeys: (keyof Consents)[] = [
     "preInfo",
+    ...(preview.schedule.rolledToNextSeason ? ["nextSeason" as const] : []),
     "contract",
     ...(invoice.type === "corporate" ? ["corporateAuthority" as const] : []),
   ];
@@ -146,7 +147,7 @@ export default function OrderReview({
         <label className="flex min-h-11 cursor-pointer items-start gap-3 py-3 text-sm leading-relaxed">
           <input
             type="checkbox"
-            required={key !== "marketing" && key !== "certificatePublication"}
+            required={key !== "marketing" && key !== "marketingWhatsapp" && key !== "certificatePublication"}
             name={`consents.${key}`}
             checked={consents[key]}
             disabled={disabled}
@@ -264,6 +265,9 @@ export default function OrderReview({
           {isOwnCertificateName(certificateName, buyer) ? checkbox("certificatePublication") : <p className="py-3 text-sm">{t("consents.thirdPartyName")}</p>}
           {/* İYS kurulmadan ticari ileti izni alınmaz (MARKETING_CONSENT_ENABLED). */}
           {MARKETING_CONSENT_ENABLED && checkbox("marketing")}
+          {WHATSAPP_CONSENT_ENABLED && checkbox("marketingWhatsapp")}
+          {MARKETING_CONSENT_ENABLED && <Link href="/sozlesmeler/ticari-elektronik-ileti" target="_blank" className="text-sm underline">{t("marketingDetails")}</Link>}
+          {MARKETING_CONSENT_ENABLED && <Link href="/sozlesmeler/acik-riza" target="_blank" className="ml-3 text-sm underline">{t("consentDetails")}</Link>}
         </div>
       </section>
     </div>
@@ -274,7 +278,7 @@ export default function OrderReview({
 export function PrivacyNotice() {
   const t = useTranslations("orderWizard");
   return (
-    <p className="text-xs leading-relaxed text-[#3d5a3d]">
+    <p className="text-base leading-relaxed text-[#3d5a3d]">
       {t.rich("privacyNotice", {
         kvkk: (chunks) => (
           <Link href="/kvkk" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1B6B3A] underline underline-offset-4">

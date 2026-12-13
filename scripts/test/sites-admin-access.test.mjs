@@ -31,11 +31,11 @@ async function sitesDb() {
   await db.exec(`BEGIN;\n${await readFile(new URL('../../supabase/migrations/041_land_media_links.sql', import.meta.url), 'utf8')}\nCOMMIT;`);
   await db.exec(`CREATE TABLE seed_catalog(slug text PRIMARY KEY, name text NOT NULL, latin_name text, sort_order int NOT NULL DEFAULT 0);
     INSERT INTO seed_catalog VALUES ('kizilcam','Kızılçam','Pinus brutia',1), ('karacam','Karaçam','Pinus nigra',2), ('sedir','Sedir','Cedrus libani',3);
-    UPDATE lands SET region='Antalya', province='Antalya', district='Manavgat', filled_seeds=1000, reserved_seeds=500, capacity_seeds=50000,
+    UPDATE lands SET area_hectares=10, region='Antalya', province='Antalya', district='Manavgat', filled_seeds=1000, reserved_seeds=500, capacity_seeds=50000,
       is_public=true, status='open', species_slugs='{kizilcam}', summary_i18n='{"tr":"Yangından etkilenen saha."}', sort_order=1 WHERE id='${IDS.siteA}';
-    UPDATE lands SET region='Muğla', province='Muğla', filled_seeds=0, reserved_seeds=0, capacity_seeds=40000, is_public=false,
+    UPDATE lands SET area_hectares=8, region='Muğla', province='Muğla', filled_seeds=0, reserved_seeds=0, capacity_seeds=40000, is_public=false,
       status='scheduled', sort_order=2 WHERE id='${IDS.siteB}';
-    UPDATE lands SET sort_order=3 WHERE id='${IDS.land}';`);
+    UPDATE lands SET area_hectares=20, sort_order=3 WHERE id='${IDS.land}';`);
   return db;
 }
 
@@ -78,6 +78,7 @@ function formOf(item, patch = {}) {
     cover_image: item.coverImage ?? '', video_url: item.videoUrl ?? '', sort_order: item.sortOrder, status: item.status,
     is_public: item.isPublic, capacity_seeds: item.capacity.total, certificate_month: item.certificateMonth, monitoring_month: item.monitoringMonth,
     permit_reference: item.permit.reference ?? '', permit_valid_until: item.permit.validUntil, ...patch,
+    ...(patch.capacity_seeds !== undefined ? { area_hectares: patch.capacity_seeds / 5000 } : {}),
   };
 }
 const siteOf = async (db, id) => (await api(db, IDS.superAdmin, { role: 'SUPER_ADMIN' }).list()).body.data.items.find((s) => s.id === id);
@@ -222,13 +223,13 @@ test('30: kapasite — yalnız düzenleme izniyle kapasite değişmez; karma ist
 
     await engineer(db);
     const e = api(db, ENGINEER, { role: 'ENGINEER' });
-    const low = await e.put(formOf(await siteOf(db, IDS.siteA), { capacity_seeds: 1499 }));
+    const low = await e.put(formOf(await siteOf(db, IDS.siteA), { capacity_seeds: 1450 }));
     assert.equal(low.status, 400);
     assert.match(low.body.error.details.fields.capacity_seeds, /1\.500/);
     const okCap = await e.put(formOf(await siteOf(db, IDS.siteA), { capacity_seeds: 1500 }));
     assert.equal(okCap.status, 200, JSON.stringify(okCap.body));
     assert.deepEqual(okCap.body.data.site.capacity, { total: 1500, filled: 1000, reserved: 500, available: 0 });
-    assert.deepEqual(e.audits.at(-1).details, { changed: ['capacity_seeds'], capacity_seeds: { from: 50000, to: 1500 } });
+    assert.deepEqual(e.audits.at(-1).details, { changed: ['area_hectares', 'capacity_seeds'], area_hectares: { from: 10, to: 0.3 }, capacity_seeds: { from: 50000, to: 1500 } });
   } finally { await db.close(); }
 });
 
@@ -326,7 +327,7 @@ test('30: yeni saha — bütün kayıt kapsamı ister; yayında açmak publish i
   const db = await sitesDb();
   try {
     const base = {
-      name: 'Çanakkale Proje Uygulama Sahası', slug: '', province: 'Çanakkale', district: 'Eceabat', area_hectares: 12.5,
+      name: 'Çanakkale Proje Uygulama Sahası', slug: '', province: 'Çanakkale', district: 'Eceabat', area_hectares: 4,
       is_fire_affected: false, fire_year: null, work_type: 'ormanlastirma', species_slugs: ['karacam'], name_en: '', name_ru: '',
       summary_tr: '', summary_en: '', summary_ru: '', cover_image: '', video_url: '', sort_order: 5, status: 'scheduled',
       is_public: true, capacity_seeds: 20000,
@@ -378,7 +379,7 @@ test('30: silme — sınır genişlemedi (yalnız eski SUPER_ADMIN); boş olmaya
     assert.equal((await owner.remove({ id: IDS.siteB })).body.error.code, 'in_use', 'sipariş bağı (FK) silmeyi engeller');
 
     const draft = await owner.create({
-      name: 'Silinecek Saha', slug: '', province: '', district: '', area_hectares: null, is_fire_affected: false, fire_year: null,
+      name: 'Silinecek Saha', slug: '', province: '', district: '', area_hectares: 0.02, is_fire_affected: false, fire_year: null,
       work_type: 'ormanlastirma', species_slugs: [], name_en: '', name_ru: '', summary_tr: '', summary_en: '', summary_ru: '',
       cover_image: '', video_url: '', sort_order: 0, status: 'scheduled', is_public: false, capacity_seeds: 100,
     });

@@ -69,6 +69,12 @@ export const salesSettingsSchema = z
   // bu yüzden değerler burada yeniden denetlenir.
   .superRefine(
     (s, ctx) => {
+      if (Number.isInteger(s.unitPriceKurus) && Number.isInteger(s.seedBallUnitPriceKurus) &&
+          s.unitPriceKurus >= L.unitPriceKurus.min && s.unitPriceKurus <= L.unitPriceKurus.max &&
+          s.seedBallUnitPriceKurus >= L.unitPriceKurus.min && s.seedBallUnitPriceKurus <= L.unitPriceKurus.max &&
+          s.unitPriceKurus !== s.seedBallUnitPriceKurus) {
+        ctx.addIssue({ code: "custom", path: ["seedBallUnitPriceKurus"], message: "samePriceRequired" });
+      }
       const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
       const { minQuantity: min, maxQuantity: max } = s;
       const presets = Array.isArray(s.quantityPresets) && s.quantityPresets.every(num) ? s.quantityPresets : null;

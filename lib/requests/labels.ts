@@ -14,9 +14,9 @@ type Dict<K extends string> = Record<LabelLocale, Record<K, string>>;
 
 export const REQUEST_TYPE_LABELS: Dict<ServiceRequestType> = {
   // seed_purchase: 2026-09'da kaldırılan tür — yalnız eski kayıtlar için.
-  tr: { seed_purchase: "Tohum talebi (eski)", land_application: "Kendi arazim için başvuru", open_land_seeding: "Sahaya tohum bıraktırma" },
-  en: { seed_purchase: "Seed request (legacy)", land_application: "Own-land application", open_land_seeding: "Seed ball release" },
-  ru: { seed_purchase: "Заявка на семена (архив)", land_application: "Заявка для собственного участка", open_land_seeding: "Сброс семенных шаров" },
+  tr: { withdrawal_notice: "Cayma bildirimi · eşleştirme", monitoring_quote: "Dönemlik takip · teklif", monitoring_cancel: "Dönemlik takip · sonlandırma", seed_purchase: "Tohum talebi (eski)", land_application: "Kendi arazim için başvuru", open_land_seeding: "Sahaya tohum ekimi" },
+  en: { withdrawal_notice: "Withdrawal notice · review", monitoring_quote: "Monitoring · quote", monitoring_cancel: "Monitoring · cancellation", seed_purchase: "Seed request (legacy)", land_application: "Own-land application", open_land_seeding: "Drone sowing" },
+  ru: { withdrawal_notice: "Уведомление об отказе", monitoring_quote: "Мониторинг", monitoring_cancel: "Отмена мониторинга", seed_purchase: "Заявка на семена (архив)", land_application: "Заявка для собственного участка", open_land_seeding: "Сброс семенных шаров" },
 };
 
 export const REQUEST_STATUS_LABELS: Dict<ServiceRequestStatus> = {
@@ -38,7 +38,7 @@ export const OWNERSHIP_LABELS: Dict<"own" | "institution" | "cooperative" | "oth
 };
 
 export const TIMING_LABELS: Dict<"this_season" | "six_months" | "flexible"> = {
-  tr: { this_season: "Bu bırakma sezonu (Kasım–Mart)", six_months: "6 ay içinde", flexible: "Esnek" },
+  tr: { this_season: "Bu ekim sezonu (Kasım–Mart)", six_months: "6 ay içinde", flexible: "Esnek" },
   en: { this_season: "This release season (Nov–Mar)", six_months: "Within 6 months", flexible: "Flexible" },
   ru: { this_season: "В этот сезон сброса (ноябрь–март)", six_months: "В течение 6 месяцев", flexible: "Гибко" },
 };
@@ -49,7 +49,7 @@ export const AREA_UNIT_LABELS: Dict<"dekar" | "hektar"> = {
   ru: { dekar: "декар", hektar: "га" },
 };
 
-/** Sahalara bırakılan türler — ad sözlüğü `messages/*.json → ourSeeds.seeds` ile aynı tutulur. */
+/** Sahalara ekilen türler — ad sözlüğü `messages/*.json → ourSeeds.seeds` ile aynı tutulur. */
 export const SPECIES_LABELS: Record<LabelLocale, Record<string, string>> = {
   tr: { kizilcam: "Kızılçam", karacam: "Karaçam", sedir: "Sedir (Toros Sediri)", ardic: "Ardıç" },
   en: { kizilcam: "Turkish Red Pine", karacam: "Black Pine", sedir: "Cedar (Cedar of Lebanon)", ardic: "Juniper" },
@@ -61,7 +61,7 @@ const FIELD: Dict<
   | "ownership" | "timing" | "mapLink" | "accessNotes" | "land" | "species" | "quantity"
   | "certificateName" | "unitPrice" | "estimatedTotal"
 > = {
-  tr: { seeds: "Tohum türleri", totalSeeds: "Toplam tohum", province: "İl", district: "İlçe", area: "Alan", conditions: "Arazi durumu", ownership: "Mülkiyet", timing: "Zamanlama", mapLink: "Konum bağlantısı", accessNotes: "Erişim / arazi notu", land: "Proje Uygulama Sahası", species: "Bırakılacak tür", quantity: "Adet", certificateName: "Sertifikadaki ad", unitPrice: "Birim bedel (KDV dâhil)", estimatedTotal: "Tahmini tutar (KDV dâhil)" },
+  tr: { seeds: "Tohum türleri", totalSeeds: "Toplam tohum", province: "İl", district: "İlçe", area: "Alan", conditions: "Arazi durumu", ownership: "Mülkiyet", timing: "Zamanlama", mapLink: "Konum bağlantısı", accessNotes: "Erişim / arazi notu", land: "Proje Uygulama Sahası", species: "Ekilecek tür", quantity: "Adet", certificateName: "Sertifikadaki ad", unitPrice: "Birim bedel (KDV dâhil)", estimatedTotal: "Tahmini tutar (KDV dâhil)" },
   en: { seeds: "Seed species", totalSeeds: "Total seeds", province: "Province", district: "District", area: "Area", conditions: "Land condition", ownership: "Ownership", timing: "Timing", mapLink: "Map link", accessNotes: "Access / terrain notes", land: "Project Site", species: "Species released", quantity: "Seed balls", certificateName: "Name on certificate", unitPrice: "Unit price (VAT incl.)", estimatedTotal: "Estimated total (VAT incl.)" },
   ru: { seeds: "Виды семян", totalSeeds: "Всего семян", province: "Провинция", district: "Район", area: "Площадь", conditions: "Состояние участка", ownership: "Собственность", timing: "Сроки", mapLink: "Ссылка на карту", accessNotes: "Доступ / рельеф", land: "Проектный участок", species: "Древесная порода", quantity: "Семенные шары", certificateName: "Имя в сертификате", unitPrice: "Цена за шар (с НДС)", estimatedTotal: "Ориентировочная сумма (с НДС)" },
 };

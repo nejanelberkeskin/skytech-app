@@ -16,7 +16,7 @@ const groups: Record<string, string> = {
   invoices: "Faturalar",
   finance: "Finans",
   sites: "Sahalar",
-  batches: "Bırakma çalışmaları",
+  batches: "Ekim çalışmaları",
   monitoring: "İzleme",
   certificates: "Sertifikalar",
   requests: "Talepler",

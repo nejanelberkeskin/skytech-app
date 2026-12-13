@@ -93,7 +93,7 @@ function DashboardContent({ me }: { me: AdminMe }) {
   };
   add(full("finance.read"), k?.netRevenueKurus, FINANCE_DEFINITIONS.heldOrderValue.label, "", "Tüm zamanlar · iade sürecindekiler hariç", "/admin/finans", true);
   add(full("orders.read"), k?.orderCount, "Siparişler", "", "Ödenmiş ve iade sürecinde olmayan", "/admin/birakma-siparisleri");
-  add(full("orders.read"), k?.releasedQuantity, "Bırakılan Adet", "", "Bırakması tamamlanan siparişler");
+  add(full("orders.read"), k?.releasedQuantity, "Ekilen Adet", "", "Ekimi tamamlanan siparişler");
   add(full("requests.read"), k?.newRequests, "Yeni Talepler", "", numeric(k?.contactedRequests) ? `${formatCount(k.contactedRequests, "tr")} talep için iletişim kuruldu` : "", "/admin/talepler");
   add(full("finance.read"), k?.pendingRefunds, "Bekleyen Sipariş İadeleri", "↩️", "İadesi tamamlanmamış siparişler", "/admin/iadeler");
   add(full("finance.read"), k?.pendingDuplicateRefunds, "Çift Tahsilat İadeleri", "↩️", "İadesi bekleyen ikinci ödemeler", "/admin/iadeler");
@@ -120,7 +120,7 @@ function DashboardContent({ me }: { me: AdminMe }) {
       </button>
     </header>
 
-    <SalesSwitch />
+    {(["sales.pause","sales.resume","sales.pricing.manage","system.readiness.read"] as const).some(p => hasFullPermission(me, p)) && <SalesSwitch />}
     {error && <p role="alert" className="rounded-xl border border-red-400/40 p-4 text-sm text-red-700">{error}</p>}
     {loading && !data && <p role="status" className={panel + " text-sm text-slate-700"}>Yetkiniz kapsamındaki özet hazırlanıyor…</p>}
     {cards.length > 0 && <section aria-label="İş özeti" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">

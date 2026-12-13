@@ -90,7 +90,9 @@ export async function applySiteUpdate(db: Db, before: Row, changes: SiteChanges)
   let q = db.from("lands").update(changes).eq("id", String(before.id));
   q = matching(q, "is_public", before.is_public);
   q = matching(q, "status", before.status);
-  if ("capacity_seeds" in changes) {
+  if ("capacity_seeds" in changes || "area_hectares" in changes) {
+    q = matching(q, "area_hectares", before.area_hectares);
+    q = matching(q, "capacity_seeds", before.capacity_seeds);
     q = matching(q, "filled_seeds", before.filled_seeds);
     q = matching(q, "reserved_seeds", before.reserved_seeds);
   }

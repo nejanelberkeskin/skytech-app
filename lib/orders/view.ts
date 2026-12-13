@@ -143,7 +143,7 @@ export const ORDER_VIEW_FIXTURES: PublicOrderView[] = [
   },
   {
     ...base,
-    orderNo: "SG-2026-RNEK67", // bırakıldı: sertifika + fatura var, video henüz yok
+    orderNo: "SG-2026-RNEK67", // ekildi: sertifika + fatura var, video henüz yok
     status: "monitoring",
     createdOn: "2026-10-02",
     schedule: { ...base.schedule, withdrawalLastDay: "2026-10-16" },

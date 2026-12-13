@@ -176,7 +176,7 @@ export interface EmbedWidgetConfig {
  * giriş yapmış kullanıcı kendi (user_id bağlı) taleplerini RLS ile okur.
  * Şema: supabase/migrations/014_service_requests.sql
  */
-export type ServiceRequestType = "seed_purchase" | "land_application" | "open_land_seeding";
+export type ServiceRequestType = "withdrawal_notice" | "monitoring_quote" | "monitoring_cancel" | "seed_purchase" | "land_application" | "open_land_seeding";
 export type ServiceRequestStatus = "new" | "contacted" | "quoted" | "converted" | "closed" | "spam";
 
 export interface ServiceRequestSeedItem {

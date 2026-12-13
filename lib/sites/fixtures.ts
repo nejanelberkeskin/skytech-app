@@ -21,7 +21,7 @@ export const SITE_FIXTURES: ProjectSite[] = [
     species: [
       { slug: "kizilcam", name: "Kızılçam", latinName: "Pinus brutia", image: "/images/tohumlar/kizilcam.webp" },
     ],
-    summary: "Örnek metin: yangından etkilenmiş yamaçlarda kızılçam tohum topu bırakma çalışması.",
+    summary: "Örnek metin: yangından etkilenmiş yamaçlarda kızılçam tohum topu ekim çalışması.",
     coverImage: "/images/projeler/canakkale-gelibolu.webp",
     gallery: [],
     lat: 40.16,

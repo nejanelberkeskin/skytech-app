@@ -50,6 +50,7 @@ import {
   EMPTY_CONTACT,
 } from "@/components/vitrin/talep/useRequestForm";
 import BuyerInvoiceFields from "./BuyerInvoiceFields";
+import ServiceNotice from "@/components/vitrin/ServiceNotice";
 import OrderReview, { PrivacyNotice, ReviewRows } from "./OrderReview";
 import DocumentDialog from "./DocumentDialog";
 import { readPreviewResponse } from "./preview-response";
@@ -86,7 +87,7 @@ export default function OrderWizard({
   const t = useTranslations("orderWizard");
   const requestErrors = useTranslations("requestForms.common.errors");
   // "request" iletişim formunu kullanır. "order" ve "preorder" alıcı + fatura bilgisini alır; "preorder" ödeme olmadan
-  // durur ve bilgileri kayıt olarak bırakır (e-posta ya da telefondan biri yeterli).
+  // durur ve bilgileri kayıt olarak eker (e-posta ya da telefondan biri yeterli).
   const usesContact = mode === "request";
   const kvkkLink = (chunks: ReactNode) => (
     <Link
@@ -217,7 +218,7 @@ export default function OrderWizard({
     setFailure(null);
     setNotice(null);
     setSoon(false);
-    setConsents((v) => ({ ...EMPTY_CONSENTS, marketing: v.marketing }));
+    setConsents((v) => ({ ...EMPTY_CONSENTS, marketing: v.marketing, marketingWhatsapp: v.marketingWhatsapp }));
   };
   const clear = (path: string) => {
     setErrors((current) => {
@@ -327,7 +328,7 @@ export default function OrderWizard({
     setPreview(null);
     setLoading(true);
     setFailure(null);
-    setConsents((v) => ({ ...EMPTY_CONSENTS, marketing: v.marketing }));
+    setConsents((v) => ({ ...EMPTY_CONSENTS, marketing: v.marketing, marketingWhatsapp: v.marketingWhatsapp }));
     const result = await previewOrder(parsed.data);
     if (sequence !== previewSequence.current) return;
     setLoading(false);
@@ -361,7 +362,7 @@ export default function OrderWizard({
       setFailure(null);
       setNotice(null);
       setSoon(false);
-      setConsents((v) => ({ ...EMPTY_CONSENTS, marketing: v.marketing }));
+      setConsents((v) => ({ ...EMPTY_CONSENTS, marketing: v.marketing, marketingWhatsapp: v.marketingWhatsapp }));
       if (push) {
         const url = new URL(window.location.href);
         url.searchParams.set("adim", String(target));
@@ -422,7 +423,7 @@ export default function OrderWizard({
     }
     if (mode === "preorder") {
       // Ödemede dur: sipariş oluşturulmaz, ödeme başlatılmaz, sipariş ucuna istek gitmez. İlk basış bilgilendirme
-      // ekranını açar; müşteri isterse KVKK aydınlatma onayıyla bilgilerini talep olarak bırakır. Fatura adresi ve
+      // ekranını açar; müşteri isterse KVKK aydınlatma onayıyla bilgilerini talep olarak eker. Fatura adresi ve
       // kimlik/vergi no hiç istenmez.
       if (!soon) {
         setSoon(true);
@@ -481,6 +482,10 @@ export default function OrderWizard({
       ),
       sourcePath: pathname,
     };
+    if (preview.schedule.rolledToNextSeason && !consents.nextSeason) {
+      showErrors({ "consents.nextSeason": "nextSeasonRequired" });
+      return;
+    }
     const parsed = orderPayloadSchema.safeParse(payload);
     if (!parsed.success) {
       const fields = issuesToFieldErrors(parsed.error.issues);
@@ -812,6 +817,7 @@ export default function OrderWizard({
                 )}
               </fieldset>
               <p id="ow-certificate-note" className="text-sm text-[#3d5a3d]">
+                <Link href="/sozlesmeler/hediye-sertifikasi" target="_blank" className="font-semibold underline">{t("giftTerms")}</Link>{" "}
                 {t("certificate.thirdPartyNote")} {t("certificate.publicNote")}
               </p>
               <div className="rounded-xl border border-[#14261a]/12 bg-[#f6f6f1] p-5">
@@ -1097,6 +1103,7 @@ export default function OrderWizard({
             </button>
           )}
         </form>
+        {step === 4 && <ServiceNotice site={site.name} />}
         <aside
           aria-label={t("review.summaryLabel")}
           className="hidden min-w-0 space-y-5 rounded-xl border border-[#14261a]/12 bg-[#f6f6f1] p-6 lg:sticky lg:top-32 lg:block"

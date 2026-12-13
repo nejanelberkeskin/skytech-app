@@ -24,7 +24,7 @@ export const permissionLabels: Record<Permission, string> = {
   "batches.read": "Partileri görme",
   "batches.plan": "Parti planlama",
   "batches.assign": "Partiye sipariş atama",
-  "batches.release": "Bırakmayı kesinleştirme",
+  "batches.release": "Ekimi kesinleştirme",
   "monitoring.edit": "İzleme kaydı düzenleme",
   "monitoring.review": "İzleme kaydı inceleme",
   "monitoring.publish": "İzleme raporu yayımlama",

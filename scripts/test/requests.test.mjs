@@ -128,7 +128,7 @@ assert.deepEqual(
   rows.map((x) => [x.label, x.value]),
   [
     ["Proje Uygulama Sahası", "Bursa Proje Uygulama Sahası (Bursa)"],
-    ["Bırakılacak tür", "Kızılçam"],
+    ["Ekilecek tür", "Kızılçam"],
     ["Adet", "500"],
     ["Birim bedel (KDV dâhil)", "10" + NBSP + "TL"],
     ["Tahmini tutar (KDV dâhil)", "5.000" + NBSP + "TL"],

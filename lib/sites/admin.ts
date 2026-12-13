@@ -6,6 +6,7 @@
  * değil, anlaşılır bir alan iletisiyle dönsün.
  */
 import { z } from "zod";
+import { salesCapacity } from "./sales-capacity";
 import { SLUG_RE } from "./slug";
 import { WORK_TYPES } from "./types";
 import { PRODUCT_TYPES, PRODUCT_TR, type ProductType } from "@/lib/products";
@@ -18,8 +19,8 @@ export type LandStatus = (typeof LAND_STATUSES)[number];
 export const LAND_STATUS_LABELS: Record<LandStatus, string> = {
   open: "Katılıma açık",
   full: "Kontenjan doldu",
-  scheduled: "Bırakma planlandı",
-  seeded: "Bırakma tamamlandı",
+  scheduled: "Ekim planlandı",
+  seeded: "Ekim tamamlandı",
   monitoring: "İzleme sürüyor",
   closed: "Kapalı (listelenmez)",
 };
@@ -176,6 +177,13 @@ export const siteAdminSchema = z
       .max(SITE_LIMITS.capacityMax, "Kapasite çok büyük."),
   })
   .superRefine((v, ctx) => {
+    const capacity = salesCapacity(v.area_hectares);
+    if (capacity === null) {
+      ctx.addIssue({ code: "custom", path: ["area_hectares"], message: "Satış limiti için bu dönemde tohumlanacak alanı girin (en çok 20.000 hektar)." });
+    } else if (v.capacity_seeds !== capacity) {
+      ctx.addIssue({ code: "custom", path: ["capacity_seeds"], message: "Satış limiti tohumlanacak hektar × 5.000 olmalı." });
+    }
+
     if (v.certificate_month !== null && v.monitoring_month !== null && v.certificate_month > v.monitoring_month) {
       ctx.addIssue({ code: "custom", path: ["certificate_month"], message: "Sertifika ayı izleme ayından sonra olamaz." });
     }

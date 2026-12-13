@@ -15,11 +15,11 @@ import { Button, Input, Select, Textarea } from "@/components/ui";
 import { formatCount, formatTry } from "@/lib/pricing";
 
 /* ═══════════════════════════════════════════════════════════════════════
-   Admin — Bırakma Partileri
+   Admin — Ekim Partileri
    ═══════════════════════════════════════════════════════════════════════
-   Parti = bir sahada, bir sezonda, aynı gün yapılacak bırakma çalışması.
-   Kesinleşmiş (cayma süresi dolmuş) siparişler partiye alınır; bırakma
-   yapılınca parti "bırakıldı" işaretlenir → siparişler "Bırakıldı" olur,
+   Parti = bir sahada, bir sezonda, aynı gün yapılacak ekim çalışması.
+   Kesinleşmiş (cayma süresi dolmuş) siparişler partiye alınır; ekim
+   yapılınca parti "ekildi" işaretlenir → siparişler "Ekildi" olur,
    kapasite kalıcıya geçer, fatura kuyruğu dolar. Bu adım geri alınamaz.
    İşlemler sunucunun parti ve saha kapsamındaki yeteneklerine bağlıdır.
    ═══════════════════════════════════════════════════════════════════════ */
@@ -83,8 +83,8 @@ function Content() {
     <div className="p-4 md:p-8 space-y-6">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Bırakma Partileri</h1>
-          <p className="text-sm text-slate-600 mt-1">Kesinleşmiş siparişleri bırakma çalışmalarına atayın; bırakma yapılınca partiyi işaretleyin.</p>
+          <h1 className="text-2xl font-bold text-slate-900">Ekim Partileri</h1>
+          <p className="text-sm text-slate-600 mt-1">Kesinleşmiş siparişleri ekim çalışmalarına atayın; ekim yapılınca partiyi işaretleyin.</p>
         </div>
         {canCreate && <Button disabled={saving || blocked} variant="primary" onClick={() => setCreating((v) => !v)}>{creating ? "Vazgeç" : "+ Yeni parti"}</Button>}
       </div>
@@ -153,7 +153,7 @@ function Content() {
                   <p className="text-xs text-slate-500 mt-1">{b.orders} sipariş · {formatCount(b.quantity, "tr")} adet · plan {day(b.plannedOn)}</p>
                 </div>
                 <span className={`shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${b.releasedOn ? "ring-1 ring-green-500/50 bg-green-500/10 text-green-700" : "ring-1 ring-teal-500/50 bg-teal-500/10 text-teal-700"}`}>
-                  {b.releasedOn ? `Bırakıldı · ${day(b.releasedOn)}` : "Planlandı"}
+                  {b.releasedOn ? `Ekildi · ${day(b.releasedOn)}` : "Planlandı"}
                 </span>
               </div>
             </button>
@@ -223,7 +223,7 @@ function BatchDetail({ id, onClose, onChanged, onDeleted }: { id: string; onClos
   return (
     <dialog ref={dialog} aria-label="Parti ayrıntısı" aria-busy={busy||loading} onKeyDown={containDialogTab} onCancel={e=>{if(state.current.busy)e.preventDefault();else onClose();}} className="m-auto w-[calc(100%-1rem)] max-w-3xl max-h-[92dvh] overflow-y-auto rounded-2xl bg-white border border-white/15 text-white p-0 backdrop:bg-slate-900/40">
       <header className="sticky top-0 z-10 bg-white p-4 flex flex-wrap gap-3 justify-between border-b border-slate-200"><Button variant="secondary" disabled={busy||loading} onClick={()=>void load()}>Partiyi yenile</Button><Button variant="ghost" disabled={busy} onClick={onClose}>Kapat</Button></header>
-      <div className="px-4 space-y-3">{error&&<p role="alert" className="text-red-700 py-3">{error}</p>}{success&&<p role="status" className="text-emerald-800 py-3">{success}</p>}{warnings.map((w,i)=><p role="alert" key={i} className="text-amber-800">{w.message} İşlemi tekrar göndermeyin.</p>)}{blocked&&!loading&&<p className="text-sm text-amber-800">Güncel kayıt yüklenene kadar işlem kapalı. Partiyi yenileyin.</p>}{(verificationRequired || !!detail?.mfaRequiredGroups.length || (!blocked&&detail?.mfa.enforced&&!detail.mfa.satisfied&&(caps?.release||caps?.publish)))&&!loading&&<div className="my-3 text-sm text-amber-800"><p>{detail?.mfaRequiredGroups.length?"Bazı özel sipariş alanları yeniden doğrulama bekliyor.":verificationRequired?"Bu işlem yeniden doğrulama gerektirdiği için yapılmadı.":"Bırakma ve yayın işlemlerinde yeniden doğrulama gerekebilir."} Doğrulamadan sonra bu sayfaya döndüğünüzde görünüm kendiliğinden yenilenir. Partiyi yeniden açıp yapmak istediğiniz işlemi seçin; hiçbir işlem otomatik tekrarlanmaz.</p><Link href="/admin/guvenlik" target="_blank" rel="noopener noreferrer" className="underline">Hesap güvenliği (yeni sekme)</Link></div>}</div>
+      <div className="px-4 space-y-3">{error&&<p role="alert" className="text-red-700 py-3">{error}</p>}{success&&<p role="status" className="text-emerald-800 py-3">{success}</p>}{warnings.map((w,i)=><p role="alert" key={i} className="text-amber-800">{w.message} İşlemi tekrar göndermeyin.</p>)}{blocked&&!loading&&<p className="text-sm text-amber-800">Güncel kayıt yüklenene kadar işlem kapalı. Partiyi yenileyin.</p>}{(verificationRequired || !!detail?.mfaRequiredGroups.length || (!blocked&&detail?.mfa.enforced&&!detail.mfa.satisfied&&(caps?.release||caps?.publish)))&&!loading&&<div className="my-3 text-sm text-amber-800"><p>{detail?.mfaRequiredGroups.length?"Bazı özel sipariş alanları yeniden doğrulama bekliyor.":verificationRequired?"Bu işlem yeniden doğrulama gerektirdiği için yapılmadı.":"Ekim ve yayın işlemlerinde yeniden doğrulama gerekebilir."} Doğrulamadan sonra bu sayfaya döndüğünüzde görünüm kendiliğinden yenilenir. Partiyi yeniden açıp yapmak istediğiniz işlemi seçin; hiçbir işlem otomatik tekrarlanmaz.</p><Link href="/admin/guvenlik" target="_blank" rel="noopener noreferrer" className="underline">Hesap güvenliği (yeni sekme)</Link></div>}</div>
         {loading ? (
           <div className="flex items-center justify-center py-24">
             <div className="w-8 h-8 border-2 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin" />
@@ -233,7 +233,7 @@ function BatchDetail({ id, onClose, onChanged, onDeleted }: { id: string; onClos
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
               <div>
                 <h2 id="parti-baslik" className="font-bold text-slate-900 text-lg">{detail.land?.name ?? "Saha"} · {detail.batch.seasonLabel}</h2>
-                <p className="text-xs text-slate-600">{released ? `Bırakıldı · ${day(detail.batch.releasedOn)}` : `Planlandı · ${day(detail.batch.plannedOn)}`} · {totals.orders} sipariş · {formatCount(totals.quantity, "tr")} adet</p>
+                <p className="text-xs text-slate-600">{released ? `Ekildi · ${day(detail.batch.releasedOn)}` : `Planlandı · ${day(detail.batch.plannedOn)}`} · {totals.orders} sipariş · {formatCount(totals.quantity, "tr")} adet</p>
               </div>
 
             </div>
@@ -241,7 +241,7 @@ function BatchDetail({ id, onClose, onChanged, onDeleted }: { id: string; onClos
             <fieldset disabled={busy||blocked} className="p-4 sm:p-6 space-y-6">
               {detail.land?.capacity && (
                 <p className="text-xs text-slate-500">
-                  Saha kapasitesi: {formatCount(detail.land.capacity.total, "tr")} · bırakılan {formatCount(detail.land.capacity.filled, "tr")} · siparişler için ayrılan {formatCount(detail.land.capacity.reserved, "tr")}
+                  Saha kapasitesi: {formatCount(detail.land.capacity.total, "tr")} · ekilen {formatCount(detail.land.capacity.filled, "tr")} · siparişler için ayrılan {formatCount(detail.land.capacity.reserved, "tr")}
                 </p>
               )}
 
@@ -348,22 +348,22 @@ function BatchDetail({ id, onClose, onChanged, onDeleted }: { id: string; onClos
 
               {caps?.release && !released && (
                 <section className="bg-white border border-white/[0.06] rounded-2xl p-5 space-y-3">
-                  <h3 className="font-semibold text-slate-900 text-sm">Bırakma tamamlandı</h3>
+                  <h3 className="font-semibold text-slate-900 text-sm">Ekim tamamlandı</h3>
                   <p className="text-xs text-slate-500">
-                    Partideki siparişler &quot;Bırakıldı&quot; olur, sahada ayrılan kapasite kalıcıya geçer ve siparişler fatura kuyruğuna girer. <strong className="text-slate-700">Bu işlem geri alınamaz.</strong>
+                    Partideki siparişler &quot;Ekildi&quot; olur, sahada ayrılan kapasite kalıcıya geçer ve siparişler fatura kuyruğuna girer. <strong className="text-slate-700">Bu işlem geri alınamaz.</strong>
                   </p>
                   <div className="max-w-xs">
-                    <Input label="Bırakma tarihi" type="date" max={todayTr()} value={releasedOn} onChange={(e) => setReleasedOn(e.target.value)} />
+                    <Input label="Ekim tarihi" type="date" max={todayTr()} value={releasedOn} onChange={(e) => setReleasedOn(e.target.value)} />
                   </div>
                   {confirmRelease ? (
                     <div className="flex gap-3 flex-wrap">
-                      <Button variant="primary" loading={busy} onClick={async () => { const ok = await send("POST", { action: "release", releasedOn }, "Bırakma işlendi."); if (ok) setConfirmRelease(false); }}>
-                        Evet: {totals.orders} sipariş, {formatCount(totals.quantity, "tr")} adet bırakıldı
+                      <Button variant="primary" loading={busy} onClick={async () => { const ok = await send("POST", { action: "release", releasedOn }, "Ekim işlendi."); if (ok) setConfirmRelease(false); }}>
+                        Evet: {totals.orders} sipariş, {formatCount(totals.quantity, "tr")} adet ekildi
                       </Button>
                       <Button variant="secondary" disabled={busy} onClick={() => setConfirmRelease(false)}>Vazgeç</Button>
                     </div>
                   ) : (
-                    <Button variant="secondary" size="sm" disabled={totals.orders === 0 || !releasedOn} onClick={() => setConfirmRelease(true)}>Bırakmayı işaretle…</Button>
+                    <Button variant="secondary" size="sm" disabled={totals.orders === 0 || !releasedOn} onClick={() => setConfirmRelease(true)}>Ekimi işaretle…</Button>
                   )}
                 </section>
               )}

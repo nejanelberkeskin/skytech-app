@@ -102,7 +102,7 @@ function FinansContent() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Finans & Faturalar</h1>
           <Link href="/admin/finans/b2b" className="inline-flex min-h-11 items-center text-emerald-700 underline">Kurumsal ödeme incelemeleri</Link>
-          <p className="text-sm text-slate-600 mt-1">Bırakma siparişleri, tamamlanan iadeler ve ayrı B2B tahsilatları. Deneme siparişleri hariç.</p>
+          <p className="text-sm text-slate-600 mt-1">Ekim siparişleri, tamamlanan iadeler ve ayrı B2B tahsilatları. Deneme siparişleri hariç.</p>
         </div>
         <button
           onClick={loadData}

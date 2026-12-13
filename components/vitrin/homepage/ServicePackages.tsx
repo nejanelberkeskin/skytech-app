@@ -9,7 +9,7 @@ import { formatCount, type PriceLocale } from "@/lib/pricing";
 
 /*
  * İki yol + kurumsal:
- *   1. Proje Uygulama Sahasına tohum topu bıraktırma (önerilen) → saha seçimi
+ *   1. Proje Uygulama Sahasına tohum topu ekim (önerilen) → saha seçimi
  *   2. Kendi arazim için işlem yaptırmak istiyorum → başvuru formu
  *   3. Kurumsal katılım → bilgi al
  * Doğrudan tohum satışı yoktur; eski "Kendin Ek" kartı bu yüzden kaldırıldı.

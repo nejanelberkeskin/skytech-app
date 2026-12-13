@@ -7,17 +7,19 @@ import { ORG_LEGAL_NAME } from "@/lib/seo";
 /**
  * LegalLayout — yasal sayfalar (gizlilik, koşullar, KVKK, çerez) için ortak
  * kabuk: BreadCrumb başlığı + okunaklı doküman gövdesi + yürürlük tarihi.
- * İçerik Türkçe hukuk metni olduğundan tüm locale'lerde aynı gövde sunulur.
+ * Çevirisi olmayan metinlerde belgenin dili ve bilgilendirme notu korunur.
  */
 export default async function LegalLayout({
   title,
   path,
   effectiveDate,
+  language = "tr",
   children,
 }: {
   title: string;
   path: string;
-  effectiveDate: string;
+  effectiveDate?: string;
+  language?: string;
   children: React.ReactNode;
 }) {
   const locale = await getLocale();
@@ -25,12 +27,12 @@ export default async function LegalLayout({
   return (
     <>
       <BreadcrumbSchema items={[{ name: title, path }]} />
-      <BreadCrumb title={title} contentLanguage="tr" items={[{ label: title }]} />
-      {locale !== "tr" && <p className="vitrin-container mt-6 text-sm leading-relaxed text-[#3d5a3d]">{t("legalNotice")}</p>}
+      <BreadCrumb title={title} contentLanguage={language} items={[{ label: title }]} />
+      {locale !== language && <p className="vitrin-container mt-6 text-sm leading-relaxed text-[#3d5a3d]">{t("legalNotice")}</p>}
       <SectionWrapper variant="light">
-        <div lang="tr" className="max-w-3xl mx-auto">
+        <div lang={language} className="max-w-3xl mx-auto">
           <p className="text-xs uppercase tracking-[0.18em] text-[#6b8f6b] font-bold mb-8">
-            {ORG_LEGAL_NAME} · Yürürlük tarihi: {effectiveDate}
+            {ORG_LEGAL_NAME}{effectiveDate && ` · İlk yürürlük tarihi: ${effectiveDate}`}
           </p>
           <div className="space-y-10">{children}</div>
         </div>

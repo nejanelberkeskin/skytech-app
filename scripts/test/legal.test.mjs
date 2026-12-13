@@ -130,29 +130,29 @@ for (const [name, c] of Object.entries(cases)) {
   // m.5'teki zorunlu bilgiler (ön bilgilendirme)
   for (const must of [
     "SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET ANONİM ŞİRKETİ",
-    "Kahramankazan / 7721661218",
+    "OSTİM V.D. / 7721661218",
     "Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara",
     "0772166121800001", // MERSİS
     "Ankara Ticaret Sicili Müdürlüğü / 510174", // ticaret sicili
     "0850 308 2600",
     "info@skytechgreen.com",
-    "yosun ekstraktı kaplamalı tohumu insansız hava aracı (dron) ile bırakması",
-    "Toplam bedel (tüm vergiler dâhil)",
-    "Ek masraf",
+    "Dron ile Ekim (havadan serpme ekim)",
+    "Toplam bedel (tüm vergiler dahil)",
+    "Teslimat ve diğer ek masraflar",
     "3D Secure",
-    "Bırakma son tarihi (kesin süre)",
-    "14 (on dört) gün içinde, hiçbir gerekçe göstermeksizin ve cezai şart ödemeksizin",
+    "Ekim son tarihi (kesin süre)",
+    "Sözleşmenin kurulduğu günden itibaren 14 gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin",
     "skytechgreen.com/cayma",
     "tek seferde",
-    "cayma süresi dolmadan yapmaz",
-    "bağış, yardım veya yatırım değildir",
-    "karbon giderimi garanti edilmez",
+    "cayma süresi (14 gün) dolmadan yapılmaz",
+    "bağış makbuzu değildir",
+    "doğa koşullarına bağlıdır ve garanti edilmez",
   ]) {
     assert.ok(pre.includes(must), `${name}: ön bilgilendirmede eksik → ${must}`);
   }
-  assert.ok(contract.includes("Madde 14 — Yürürlük") && contract.includes("Madde 7 — Cayma hakkı"));
-  assert.ok(contract.includes("sessizlik kabul değildir"), "6.4: sessizlik kabul değil");
-  assert.ok(contract.includes("Cayma süresinin dolması; hizmetin ayıplı"), "7.5: süre sonrası haklar");
+  assert.ok(contract.includes("MADDE 13 – YÜRÜRLÜK") && contract.includes("MADDE 8 – CAYMA HAKKI"));
+  assert.ok(contract.includes("sessiz kalması kabul sayılmaz"), "5.6: sessizlik kabul değil");
+  assert.ok(contract.includes("Hizmetin ayıplı ifa edilmesi halinde"), "9.1: süre sonrası haklar");
   // UETS resmî tebligat adresidir; müşteri belgelerinde görünmez.
   docs.forEach((d) => assert.ok(!d.html.includes("25838-72218-78313"), `${name}/${d.kind}: UETS belgeye sızmış`));
   assert.ok(form.includes("cayma hakkımı kullandığımı beyan ederim"));
@@ -160,42 +160,55 @@ for (const [name, c] of Object.entries(cases)) {
   // T.C. kimlik no hiçbir belgede yer almaz; kart/ödeme ayrıntısı da
   docs.forEach((d) => assert.ok(!d.html.includes("10000000146"), `${name}/${d.kind}: TCKN belgeye sızmış`));
 
-  // yasaklı dil: ekim/dikim/demo/pilot/karbon nötr/garanti vaadi
+  // yasaklı dil: dikim/demo/pilot/karbon nötr/garanti vaadi
   docs.forEach((d) => {
     const t = norm(d.html).toLocaleLowerCase("tr");
-    for (const bad of [" ekim ", "dikim", "fidan dik", "demo", "pilot", "karbon nötr", "çimlenme oranı", "garanti eder"]) {
+    for (const bad of ["dikim", "fidan dik", "demo", "pilot", "karbon nötr", "çimlenme oranı", "garanti eder"]) {
       // "Ekim–Mart" takvim adı meşrudur
-      const cleaned = t.replace(/ekim–mart/g, "").replace(/1 ekim/g, "").replace(/ ekim 20\d\d/g, "");
+      const cleaned = t.replace(/fidan dikim(inden farklı olarak|ine elverişli olmayan|ine göre)/g, "").replace(/karbon nötr belgesi(?=[^.]*(?:değildir))/g, "").replace(/&quot;karbon nötr oldum&quot; gibi gerçeğe aykırı/g, "").replace(/ekim–mart/g, "").replace(/1 ekim/g, "").replace(/ ekim 20\d\d/g, "");
       assert.ok(!cleaned.includes(bad), `${name}/${d.kind}: yasaklı ifade → "${bad}"`);
     }
   });
 
   if (name === "bireysel") {
-    assert.ok(pre.includes("Tüketici Hakem Heyetine") && !pre.includes("Ankara Mahkemeleri"));
+    assert.ok(pre.includes("Tüketici Hakem Heyetlerine") && !pre.includes("Ankara Mahkemeleri"));
     assert.ok(pre.includes("Ayşe Örnek") && pre.includes("2.000") && pre.includes("333,33"));
-    assert.ok(pre.includes("3 Kasım 2026 olarak gösterilmiştir"), "cayma son günü: 20 Ekim + 14");
+    assert.ok(pre.includes("3 Kasım 2026"), "cayma son günü: 20 Ekim + 14");
     assert.ok(pre.includes("31 Mart 2027") && pre.includes("10 Kasım 2026"));
-    assert.ok(contract.includes("fatura seçimi tek başına bu sıfatı belirlemez"));
+    assert.ok(contract.includes("Ödenen bedel bağış veya yardım niteliğinde değildir"));
     assert.ok(form.includes("SG-2026-RNEK23"));
   }
   if (name === "kurumsal") {
-    assert.ok(!pre.includes("Ankara Mahkemeleri") && pre.includes("Tüketici Hakem Heyetine"));
+    assert.ok(!pre.includes("Ankara Mahkemeleri") && pre.includes("Tüketici Hakem Heyetlerine"));
     assert.ok(pre.includes("Örnek Lojistik Anonim Şirketi") && pre.includes("Siparişi veren yetkili") && pre.includes("50.000"));
-    assert.ok(contract.includes("Tüketici olmayan alıcıya da") && contract.includes("7.5."));
+    assert.ok(contract.includes("Tüketici olmayan alıcıya da") && contract.includes("Fatura tercihi tüketici sıfatını tek başına belirlemez"));
     assert.ok(pre.includes("Örnek Lojistik Anonim Şirketi"), "kurum unvanı sertifika adı");
   }
   if (name === "sonraki-sezon") {
-    assert.ok(pre.includes("2027-2028 sezonuna yazılmıştır") && pre.includes("31 Mart 2028"));
+    assert.ok(pre.includes("ayrı onayınıza bağlı olarak bir sonraki sezonda") && pre.includes("31 Mart 2028"));
     assert.ok(form.includes("Sipariş onaylandığında atanır"));
   }
 
+  // Sözleşme eki ile birlikte iki dilde de alıcı ve fiyat bilgileri belgeye yazılır.
+  const english = D.buildOrderDocuments({ ...ctx, language: "en" }).slice(0, 2);
+  for (const d of english) {
+    assert.match(d.html, /<html lang="en"/);
+    assert.match(d.html, /Periodic Monitoring/);
+    assert.match(d.html, /Not selected/);
+    assert.ok(d.html.includes(ctx.buyer.email));
+    assert.ok(!d.html.includes("10000000146"));
+    assert.doesNotMatch(d.html, /\{\{[a-z]|●|UYGULAMA NOTLARI|APPLICATION NOTES/);
+    assert.notEqual(d.sha256, docs.find(item => item.kind === d.kind).sha256);
+  }
+  assert.match(english[1].html, /WITHDRAWAL FORM/i);
+  assert.match(contract, /EK: CAYMA FORMU/);
   // PDF
   for (const d of docs) {
     const pdf = P.renderLegalPdf(d.document, { sha256: d.sha256, createdAt: c.now });
     assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
     assert.ok(pdf.length > 20_000 && pdf.length < 600_000, `${name}/${d.kind}: PDF boyutu ${pdf.length}`);
     const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
-    assert.ok(pages >= 1 && pages <= 8, `${name}/${d.kind}: sayfa sayısı ${pages}`);
+    assert.ok(pages >= 1 && pages <= ({ contract: 11, pre_info: 6, withdrawal_form: 3, kvkk_notice: 10 })[d.kind], `${name}/${d.kind}: sayfa sayısı ${pages}`);
     if (WRITE) {
       fs.mkdirSync(OUT, { recursive: true });
       const base = path.join(OUT, `${name}--${d.kind.replace(/_/g, "-")}`);

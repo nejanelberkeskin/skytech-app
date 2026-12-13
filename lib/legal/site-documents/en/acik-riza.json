@@ -1,0 +1,71 @@
+{
+  "title": "Explicit Consent Form",
+  "blocks": [
+    {
+      "text": "Skytech Green – Version [2026-12.2]"
+    },
+    {
+      "text": "This English version is a translation provided for information purposes. In the event of any discrepancy between the Turkish and English versions, the Turkish text shall prevail."
+    },
+    {
+      "text": "Data Controller: SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET ANONİM ŞİRKETİ (\"Skytech Green\"), Macun Mah. Batı Bulvarı ATB İş Merkezi I Blok No: 244, Yenimahalle / Ankara, Türkiye – info@skytechgreen.com"
+    },
+    {
+      "text": "I have read the KVKK Privacy Notice concerning the processing of my personal data available at skytechgreen.com/kvkk. With respect to the processing activities I have ticked below, I hereby give my explicit consent freely and with knowledge of the following:"
+    },
+    {
+      "text": "that my ability to place orders, become a member or make use of the services will not be restricted if I do not give explicit consent;"
+    },
+    {
+      "text": "that I may give or withhold consent separately for each heading;"
+    },
+    {
+      "text": "that I may withdraw my consent at any time through the account settings, the \"Cookie Preferences\" panel or by notice to info@skytechgreen.com, and that such withdrawal shall not have retroactive effect."
+    },
+    {
+      "text": "1. Processing for Marketing, Personalisation and Analytics Purposes",
+      "heading": true
+    },
+    {
+      "text": "☐  My identity, contact, order history and website usage data may be processed by Skytech Green for the following purposes. I give my explicit consent to such processing:"
+    },
+    {
+      "text": "preparation of personalised campaigns and announcements of new sites and projects;"
+    },
+    {
+      "text": "provision of personalised content based on my preferences and interests;"
+    },
+    {
+      "text": "conduct of customer satisfaction analyses."
+    },
+    {
+      "text": "Note: For the sending of commercial electronic communications (e-mail, SMS, calls), a separate \"Commercial Electronic Communication Consent\" is obtained under Law No. 6563; this consent alone does not permit the sending of communications."
+    },
+    {
+      "text": "2. Analytics Cookies",
+      "heading": true
+    },
+    {
+      "text": "☐  Analytics cookies and similar technologies are used on the Website (Google Analytics 4, Vercel Web Analytics and Speed Insights). Through these tools, the following data relating to me may be processed for the purpose of measuring and improving website performance. I give my explicit consent to such processing:"
+    },
+    {
+      "text": "my online identifiers (cookie ID, device and browser information, truncated IP address);"
+    },
+    {
+      "text": "my page view and interaction data."
+    },
+    {
+      "text": "Analytics consent does not authorise international transfers. Where required, the applicable standard contract under Article 9(4) of the KVKK must be in place before the transfer."
+    },
+    {
+      "text": "4. Use of Photographs and Images (for corporate events / site visits)",
+      "heading": true
+    },
+    {
+      "text": "☐  I give my explicit consent to the publication, for promotional purposes, of photographs and video recordings of me taken during my participation in Skytech Green site operations or events on Skytech Green's website and social media accounts."
+    },
+    {
+      "text": "Name Surname: [________]    Date: [________]    Signature / Electronic Approval: [________]"
+    }
+  ]
+}

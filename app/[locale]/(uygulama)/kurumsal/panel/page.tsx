@@ -10,7 +10,6 @@ import type { CorporateQuote } from "@/lib/types";
 import { intlLocale, uiLocale } from "@/lib/utils/locale";
 import { moneyTry, plainTl } from "@/lib/utils/money-display";
 import { seedRangeLabelKey } from "@/lib/corporate/quote-options";
-import { allocationOutcome, type AllocationOutcome } from "@/lib/corporate/api-responses";
 import { TRANSACTIONS_ENABLED } from "@/lib/site-config";
 
 // Durum adı ve açıklaması çeviriden (corporatePages.overview.status.<key>); DB durum değerleri değişmez.
@@ -82,286 +81,12 @@ function QuoteAlert({
   );
 }
 
-// ── Employee Distribution Section ─────────────────────────────────────────────
-interface Allocation {
-  id: string;
-  recipient_name: string;
-  recipient_email: string;
-  seeds_allocated: number;
-  email_sent: boolean;
-  certificate_id: string | null;
-  created_at: string;
-}
-interface PoolInfo {
-  id: string;
-  company_name: string;
-  pool_total: number;
-  pool_allocated: number;
-  pool_remaining: number;
-}
-
-function EmployeeDistributionSection({
-  quote,
-}: {
-  quote: CorporateQuote;
-  userId: string;
-}) {
-  const [pool, setPool] = useState<PoolInfo | null>(null);
-  const [allocations, setAllocations] = useState<Allocation[]>([]);
-  const [loadingData, setLoadingData] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", seeds: "1" });
-  const [toast, setToast] = useState<{ type: "success" | "error"; msg: string } | null>(null);
-  const t = useTranslations("corporatePages.employees");
-  const tc = useTranslations("corporatePages");
-  const lang = uiLocale(useLocale());
-  const num = (n: number) => n.toLocaleString(intlLocale(lang));
-
-  const load = useCallback(async () => {
-    setLoadingData(true);
-    try {
-      const res = await fetch(`/api/kurumsal/employees?quote_id=${quote.id}`);
-      if (res.ok) {
-        const data = await res.json();
-        setPool(data.quote);
-        setAllocations(data.allocations ?? []);
-      }
-    } finally {
-      setLoadingData(false);
-    }
-  }, [quote.id]);
-
-  useEffect(() => { load(); }, [load]);
-
-  const showToast = (type: "success" | "error", msg: string, ms = 3500) => {
-    setToast({ type, msg });
-    setTimeout(() => setToast(null), ms);
-  };
-
-  const handleAdd = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name || !form.email || !form.seeds) return;
-    const seeds = parseInt(form.seeds);
-    if (isNaN(seeds) || seeds < 1) return;
-
-    setSubmitting(true);
-    let outcome: AllocationOutcome;
-    try {
-      const res = await fetch("/api/kurumsal/employees", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          quote_id: quote.id,
-          recipient_name: form.name,
-          recipient_email: form.email,
-          seeds_allocated: seeds,
-          send_email: true,
-        }),
-      });
-      // Gövde okunamazsa (kesik/bozuk JSON) sonuç doğrulanmamış sayılır. Ham sunucu iletisi gösterilmez.
-      const body: unknown = await res.json().catch(() => null);
-      outcome = allocationOutcome(res.status, body);
-    } catch {
-      // İstek sunucuya ulaşmış olabilir: başarı ya da kesin hata denmez.
-      outcome = { kind: "uncertain" };
-    } finally {
-      setSubmitting(false);
-    }
-    if (outcome.kind === "success") {
-      const key = outcome.emailSent === true ? "allocatedEmailSent" : outcome.emailSent === false ? "allocatedEmailNotSent" : "allocatedNoEmailInfo";
-      showToast("success", t(key, { name: form.name, count: seeds }));
-      setForm({ name: "", email: "", seeds: "1" });
-      load();
-    } else if (outcome.kind === "uncertain") {
-      // Form korunur ve istek kendiliğinden yinelenmez. Liste yalnız okunarak yenilenir; kullanıcı tahsisin
-      // kaydedilip kaydedilmediğini görmeden yeniden göndermesin.
-      showToast("error", t("allocateUncertain"), 10000);
-      load();
-    } else {
-      showToast("error", t("allocateError"));
-    }
-  };
-
-  const poolPct = pool ? Math.round((pool.pool_allocated / Math.max(pool.pool_total, 1)) * 100) : 0;
-
-  return (
-    <div
-      className="rounded-2xl overflow-hidden"
-      
-    >
-      {/* Header */}
-      <div
-        className="px-6 py-4 border-b flex items-center justify-between"
-        
-      >
-        <div>
-          <h2 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-            {t("title")}
-            <span
-              className="text-xs font-normal px-2 py-0.5 rounded-full"
-              
-            >
-              {quote.company_name}
-            </span>
-          </h2>
-          <p className="text-xs text-slate-500 mt-0.5">{t("subtitle")}</p>
-        </div>
-      </div>
-
-      <div className="p-6 space-y-6">
-        {/* Pool progress */}
-        {pool && (
-          <div>
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-xs text-slate-600">{t("poolUsage")}</span>
-              <span className="text-xs font-bold text-slate-900">
-                {num(pool.pool_allocated)} / {num(pool.pool_total)}
-                <span className="text-slate-500 font-normal ml-1">{t("remaining", { count: pool.pool_remaining })}</span>
-              </span>
-            </div>
-            <div className="h-3 rounded-full overflow-hidden">
-              <div
-                className="h-full rounded-full transition-all duration-700"
-                
-              />
-            </div>
-            <div className="flex justify-between mt-1">
-              <span className="text-xs" style={{ color: poolPct > 90 ? "#f59e0b" : "rgb(52,211,153)" }}>
-                {t("used", { pct: poolPct })}
-              </span>
-              {pool.pool_remaining === 0 && (
-                <span className="text-xs text-red-700">{t("full")}</span>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Add employee form */}
-        {pool && pool.pool_remaining > 0 && (
-          <form onSubmit={handleAdd} className="space-y-3">
-            <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider">{t("add")}</p>
-            <div className="grid sm:grid-cols-3 gap-3">
-              <input
-                type="text"
-                placeholder={t("name")}
-                aria-label={t("name")}
-                value={form.name}
-                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                required
-                className="px-3 py-2.5 rounded-xl text-sm text-slate-900 outline-none transition-all"
-                
-              />
-              <input
-                type="email"
-                placeholder={t("email")}
-                aria-label={t("email")}
-                value={form.email}
-                onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                required
-                className="px-3 py-2.5 rounded-xl text-sm text-slate-900 outline-none transition-all"
-                
-              />
-              <div className="flex gap-2">
-                <input
-                  type="number"
-                  placeholder={t("seeds")}
-                  aria-label={t("seeds")}
-                  min={1}
-                  max={pool.pool_remaining}
-                  value={form.seeds}
-                  onChange={(e) => setForm((f) => ({ ...f, seeds: e.target.value }))}
-                  required
-                  className="w-24 px-3 py-2.5 rounded-xl text-sm text-slate-900 outline-none"
-                  
-                />
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="flex-1 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-900 transition-all disabled:opacity-50"
-                  
-                >
-                  {submitting ? "…" : t("allocate")}
-                </button>
-              </div>
-            </div>
-          </form>
-        )}
-
-        {/* Toast */}
-        {toast && (
-          <div
-            role={toast.type === "error" ? "alert" : "status"}
-            className="px-4 py-3 rounded-xl text-sm"
-            
-          >
-            {toast.msg}
-          </div>
-        )}
-
-        {/* Allocations table */}
-        {loadingData ? (
-          <div className="flex justify-center py-4">
-            <div role="status" aria-label={tc("loading")} className="w-6 h-6 border-2 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin" />
-          </div>
-        ) : allocations.length > 0 ? (
-          <div>
-            <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-3">
-              {t("distributed", { count: allocations.length })}
-            </p>
-            <div className="space-y-2">
-              {allocations.map((a) => (
-                <div
-                  key={a.id}
-                  className="flex items-center gap-4 px-4 py-3 rounded-xl"
-                  
-                >
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold shrink-0"
-                    
-                  >
-                    {a.recipient_name.charAt(0).toUpperCase()}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-slate-900 truncate">{a.recipient_name}</p>
-                    <p className="text-xs text-slate-500 truncate">{a.recipient_email}</p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <p className="text-sm font-bold" style={{ color: "rgb(52,211,153)" }}>{num(a.seeds_allocated)}
-                    </p>
-                    <p className="text-xs" style={{ color: a.email_sent ? "rgb(52,211,153)" : "#94a3b8" }}>
-                      {a.email_sent ? t("emailSent") : t("emailPending")}
-                    </p>
-                  </div>
-                  {a.certificate_id && (
-                    <a
-                      href={`/sertifika/${a.certificate_id}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium transition-all"
-                      
-                    >
-                      {t("certificate")}
-                    </a>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="text-center py-6">
-            <p className="text-sm text-slate-500">{t("empty")}</p>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
 // ── Ana Sayfa ──────────────────────────────────────────────────────────────────
 export default function CorporateDashboard() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [quotes, setQuotes] = useState<CorporateQuote[]>([]);
+  const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(true);
   // Kurumsal ödeme kapalıyken "Öde" düğmesi ödeme sayfasına gitmez, bilgi notu gösterir.
   const [payNotice, setPayNotice] = useState(false);
@@ -369,24 +94,23 @@ export default function CorporateDashboard() {
   const tc = useTranslations("corporatePages");
   const lang = uiLocale(useLocale());
 
-  useEffect(() => {
-    const load = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+  const load = useCallback(async () => {
+    setLoading(true);setLoadError(false);
+    try {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error) throw error;
       if (!session) { router.push("/kurumsal/giris"); return; }
       setUser(session.user);
-      try {
-        const res = await fetch(`/api/kurumsal/quotes?user_id=${session.user.id}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data)) setQuotes(data);
-        }
-      } catch (e) {
-        console.error("Quotes fetch error:", e);
-      }
-      setLoading(false);
-    };
-    load();
+      const res = await fetch("/api/kurumsal/quotes", { cache: "no-store" });
+      if (!res.ok) throw new Error("quotes");
+      const data = await res.json();
+      if (!Array.isArray(data) || data.some(q => !q || typeof q.id !== "string" || typeof q.status !== "string")) throw new Error("invalid_quotes");
+      setQuotes(data);
+    } catch { setQuotes([]);setLoadError(true); }
+    finally { setLoading(false); }
   }, [router]);
+  useEffect(() => { void load(); }, [load]);
+  if (loadError) return <div className="p-6 space-y-3"><p role="alert">{t("loadError")}</p><button className="min-h-11 underline" onClick={() => void load()}>{t("retry")}</button></div>;
 
   if (!user || loading) {
     return (
@@ -507,9 +231,7 @@ export default function CorporateDashboard() {
           )}
         </Card>
 
-        {/* Çalışan sertifikası dağıtımı ödenmiş teklifte ve kurumsal satış açıkken (uçları TRANSACTIONS_ENABLED'da). */}
-        {TRANSACTIONS_ENABLED &&
-          paidQuotes.map((q) => <EmployeeDistributionSection key={q.id} quote={q} userId={user.id} />)}
+        {/* Toplu dağıtım, atomik kapasite ve belge teslimi tamamlanana kadar kapalıdır. */}
       </div>
     </>
   );

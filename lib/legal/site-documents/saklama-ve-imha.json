@@ -1,0 +1,300 @@
+{
+  "title": "Kişisel Veri Saklama ve İmha Politikası",
+  "blocks": [
+    {
+      "text": "1. AMAÇ VE KAPSAM",
+      "heading": true
+    },
+    {
+      "text": "1.1. Bu Politika; SKYTECH HAVACILIK VE TEKNOLOJİ SANAYİ TİCARET A.Ş. (\"Şirket\") tarafından \"Skytech Green\" markası altında yürütülen faaliyetler kapsamında işlenen kişisel verilerin saklanması ve imhasına ilişkin usul ve esasları belirlemek amacıyla, 6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") m.7 ve Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik (\"Yönetmelik\") uyarınca hazırlanmıştır."
+    },
+    {
+      "text": "1.2. Politika; müşteriler, hediye sertifikası alıcıları, üyeler, sponsorlar ve kurumsal müşteri çalışanları, arazi sahipleri, internet sitesi ziyaretçileri, iletişim formu kullanıcıları, tedarikçi ve iş ortağı çalışanları, çalışan adayları ve çalışanlara ait, otomatik olan veya bir veri kayıt sisteminin parçası olmak kaydıyla otomatik olmayan yollarla işlenen tüm kişisel verileri kapsar."
+    },
+    {
+      "text": "1.3. Şirket, çalışanlarına ilişkin olarak sağlık verileri (işe giriş ve periyodik muayene sonuçları, sağlık raporları) ve gerektiğinde ceza mahkûmiyeti ve güvenlik tedbirlerine ilişkin veriler gibi özel nitelikli kişisel verileri işleyebilir. Bu veriler bakımından Madde 5'te yer alan özel nitelikli verilere ilişkin ek tedbirler uygulanır."
+    },
+    {
+      "text": "2. TANIMLAR",
+      "heading": true
+    },
+    {
+      "text": "İmha: Kişisel verilerin silinmesi, yok edilmesi veya anonim hale getirilmesi."
+    },
+    {
+      "text": "Silme: Kişisel verilerin ilgili kullanıcılar için hiçbir şekilde erişilemez ve tekrar kullanılamaz hale getirilmesi."
+    },
+    {
+      "text": "Yok etme: Kişisel verilerin hiç kimse tarafından hiçbir şekilde erişilemez, geri getirilemez ve tekrar kullanılamaz hale getirilmesi."
+    },
+    {
+      "text": "Anonim hale getirme: Kişisel verilerin başka verilerle eşleştirilse dahi kimliği belirli veya belirlenebilir bir gerçek kişiyle ilişkilendirilemeyecek hale getirilmesi."
+    },
+    {
+      "text": "Periyodik imha: Kanunda yer alan işleme şartlarının tamamının ortadan kalkması durumunda bu Politikada belirlenen ve tekrar eden aralıklarla re'sen gerçekleştirilecek imha işlemi."
+    },
+    {
+      "text": "3. KAYIT ORTAMLARI",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Ortam",
+          "Açıklama"
+        ],
+        [
+          "Elektronik – Bulut",
+          "Barındırma (Vercel), veritabanı ve üyelik (Supabase), işlemsel e-posta (Resend), kurumsal e-posta ve dosyalar (Google Workspace), ödeme kayıtları (iyzico paneli), e-fatura sistemi"
+        ],
+        [
+          "Elektronik – Yerel",
+          "Şirket bilgisayarları, harici diskler, dron uçuş kayıt cihazları ve görüntü arşivleri"
+        ],
+        [
+          "Fiziki",
+          "Sözleşmeler, sponsor dosyaları, arazi sahibi belgeleri, personel özlük dosyaları, kilitli dolap ve arşiv odası"
+        ]
+      ]
+    },
+    {
+      "text": "4. SAKLAMA VE İMHAYI GEREKTİREN SEBEPLER",
+      "heading": true
+    },
+    {
+      "text": "4.1. Kişisel veriler; KVKK m.5 ve m.6'da sayılan işleme şartlarından en az birinin varlığı halinde ve işleme amacının gerektirdiği süre boyunca saklanır. Saklama süreleri belirlenirken ilgili mevzuatta öngörülen süreler (6102 sayılı TTK m.82 uyarınca 10 yıl, 213 sayılı VUK m.253 uyarınca 5 yıl, 6331 sayılı İş Sağlığı ve Güvenliği Kanunu ve İş Sağlığı ve Güvenliği Hizmetleri Yönetmeliği, 6502 sayılı Kanun ve Mesafeli Sözleşmeler Yönetmeliği, 6563 sayılı Kanun ve ilgili yönetmelikler, 5651 sayılı Kanun vb.) ile zamanaşımı süreleri dikkate alınır."
+    },
+    {
+      "text": "4.2. Aşağıdaki hallerde kişisel veriler Şirket tarafından re'sen veya ilgili kişinin talebi üzerine imha edilir: işlemeye esas mevzuat hükmünün değişmesi veya kaldırılması; işleme amacının ortadan kalkması; açık rızanın geri alınması; ilgili kişinin KVKK m.11 kapsamındaki başvurusunun Şirketçe kabul edilmesi; azami saklama süresinin dolması."
+    },
+    {
+      "text": "5. TEKNİK VE İDARİ TEDBİRLER",
+      "heading": true
+    },
+    {
+      "text": "Teknik tedbirler: Erişim yetkilendirmesi ve rol bazlı yetki matrisi; iki faktörlü kimlik doğrulama; aktarımda TLS şifreleme; veritabanı satır düzeyi güvenlik (RLS); kart verilerinin Şirkette saklanmaması (ödemeler iyzico üzerinden); log kayıtlarının tutulması; düzenli yedekleme ve yedeklerin şifrelenmesi; güvenlik güncellemelerinin takibi."
+    },
+    {
+      "text": "İdari tedbirler: Çalışanlara KVKK eğitimi; gizlilik taahhütnameleri; veri işleyenlerle KVKK m.12 hükümlerini içeren sözleşmeler; yurt dışı aktarımlar için standart sözleşmeler ve bunların Kuruma bildirimi; periyodik iç denetim; veri ihlali müdahale prosedürü (Kurula 72 saat içinde bildirim)."
+    },
+    {
+      "text": "Özel nitelikli kişisel veriler için ek tedbirler: Kişisel Verileri Koruma Kurulunun 31.01.2018 tarihli ve 2018/10 sayılı \"Özel Nitelikli Kişisel Verilerin İşlenmesinde Veri Sorumlularınca Alınması Gereken Yeterli Önlemler\" kararı uyarınca aşağıdaki tedbirler alınır:"
+    },
+    {
+      "text": "Özel nitelikli verilerin işlenmesine ilişkin ayrı bir politika ve prosedür belirlenir."
+    },
+    {
+      "text": "Bu verilere erişen çalışanlara düzenli eğitim verilir ve gizlilik sözleşmesi imzalatılır."
+    },
+    {
+      "text": "Erişim yetkisi olan kullanıcıların yetki kapsamı ve süresi net olarak tanımlanır, periyodik yetki kontrolü yapılır ve görev değişikliğinde yetkiler derhal kaldırılır."
+    },
+    {
+      "text": "Elektronik ortamda veriler kriptografik yöntemlerle saklanır, kriptografik anahtarlar ayrı ortamda tutulur ve verilere erişim işlemleri loglanır."
+    },
+    {
+      "text": "Veriler e-posta ile aktarılacaksa şifreli olarak ve KEP ile aktarılır; taşınabilir belleklerle aktarılacaksa şifrelenir."
+    },
+    {
+      "text": "Fiziki ortamdaki veriler (ör. kişisel sağlık dosyaları) kilitli, yetkisiz girişlere kapalı ve uygun güvenlik önlemleri alınmış ortamlarda saklanır."
+    },
+    {
+      "text": "Kişisel sağlık dosyaları işyeri hekimi veya yetkili sağlık personeli dışındaki kişilerin erişimine kapalı tutulur."
+    },
+    {
+      "text": "6. İMHA YÖNTEMLERİ",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Ortam",
+          "Yöntem"
+        ],
+        [
+          "Bulut ve veritabanı kayıtları",
+          "Yetkili kullanıcı tarafından kalıcı silme komutu; yedeklerden yedekleme döngüsü sonunda silinme; gerektiğinde anonimleştirme (istatistiksel amaçlı sipariş verileri için)"
+        ],
+        [
+          "E-posta kutuları",
+          "Kalıcı silme, çöp kutusunun boşaltılması"
+        ],
+        [
+          "Yerel diskler ve dron kayıt kartları",
+          "Güvenli silme yazılımı ile üzerine yazma; arızalı cihazlarda fiziksel imha"
+        ],
+        [
+          "Kağıt belgeler",
+          "Evrak imha makinesi ile kırpma veya yetkili imha firması aracılığıyla yok etme (tutanak düzenlenir)"
+        ],
+        [
+          "Dron görüntüleri",
+          "Görüntülerde tesadüfen yer alan kişi, plaka vb. unsurların bulanıklaştırılması (anonimleştirme) veya ilgili kayıtların silinmesi"
+        ]
+      ]
+    },
+    {
+      "text": "7. SAKLAMA VE İMHA SÜRELERİ",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Veri Kategorisi / Süreç",
+          "Saklama Süresi",
+          "İmha Süresi"
+        ],
+        [
+          "Mesafeli hizmet sözleşmesi, ön bilgilendirme formu, sipariş ve ödeme kayıtları",
+          "Sözleşmenin sona ermesinden itibaren 10 yıl (TTK m.82 ve TBK m.146 genel zamanaşımı; vergi mevzuatı bakımından VUK m.253 uyarınca asgari 5 yıl)",
+          "Saklama süresi sonunu izleyen ilk periyodik imha döneminde"
+        ],
+        [
+          "Mesafeli sözleşmelere ilişkin bilgi ve belgeler (Yönetmelik uyarınca)",
+          "Asgari 3 yıl (saklama yukarıdaki 10 yıllık süre içinde yapılır)",
+          "Aynı"
+        ],
+        [
+          "Fatura ve muhasebe kayıtları",
+          "10 yıl (TTK m.82; VUK m.253 uyarınca izleyen takvim yılından başlayarak asgari 5 yıl)",
+          "Aynı"
+        ],
+        [
+          "Sertifika kayıtları (isim, sertifika no, doğrulama kodu)",
+          "Sertifika doğrulama hizmeti süresince ve her halde düzenlemeden itibaren 10 yıl",
+          "Aynı"
+        ],
+        [
+          "Hediye sertifikası alıcısının ad-soyad ve e-posta bilgisi",
+          "Sertifika teslimi ve doğrulama hizmeti süresince, en fazla 10 yıl",
+          "Aynı"
+        ],
+        [
+          "Üyelik hesap bilgileri",
+          "Üyelik süresince; sona ermeden itibaren 2 yıl (sözleşmesel kayıtlar saklı)",
+          "Aynı"
+        ],
+        [
+          "Sponsorluk ve kurumsal sözleşmeler, yetkili/irtibat kişisi bilgileri",
+          "Sözleşmenin sona ermesinden itibaren 10 yıl",
+          "Aynı"
+        ],
+        [
+          "Kurumsal müşteri çalışanlarına ait bireysel sertifika verileri",
+          "Sponsor ile kararlaştırılan süre",
+          "Sponsor talebi veya süre sonunda"
+        ],
+        [
+          "Arazi sahibi başvuru ve sözleşme bilgileri",
+          "Başvuru sonuçlanmazsa 1 yıl; sözleşme kurulursa sona ermeden itibaren 10 yıl",
+          "Aynı"
+        ],
+        [
+          "Bilgi Al / İletişim formu kayıtları",
+          "Talebin sonuçlandırılmasından itibaren 2 yıl",
+          "Aynı"
+        ],
+        [
+          "Müşteri şikayetleri ve cayma bildirimleri",
+          "10 yıl",
+          "Aynı"
+        ],
+        [
+          "Ticari elektronik ileti onay kayıtları",
+          "Onayın geçerliliğinin sona ermesinden itibaren 3 yıl (Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelik m.13/2)",
+          "Aynı"
+        ],
+        [
+          "Ticari elektronik iletilere ilişkin diğer kayıtlar",
+          "Kayıt tarihinden itibaren 3 yıl (aynı Yönetmelik m.13/2)",
+          "Aynı"
+        ],
+        [
+          "Analitik çerez verileri",
+          "Rıza süresince, Çerez Politikasında belirtilen süreler (ör. _ga 2 yıl)",
+          "Süre sonunda otomatik"
+        ],
+        [
+          "Site sunucu ve uygulama log kayıtları (Vercel, Supabase)",
+          "Barındırma ve veritabanı hizmet sağlayıcısının sunduğu saklama süresi",
+          "Süre sonunda otomatik"
+        ],
+        [
+          "İşyeri internet erişim kayıtları (5651 sayılı Kanun kapsamında toplu kullanım sağlayıcı sıfatıyla, varsa)",
+          "2 yıl",
+          "Aynı"
+        ],
+        [
+          "KVKK başvuruları ve yanıtları",
+          "10 yıl",
+          "Aynı"
+        ],
+        [
+          "Çalışan özlük dosyası",
+          "İş ilişkisinin sona ermesinden itibaren 10 yıl",
+          "Aynı"
+        ],
+        [
+          "Çalışanların kişisel sağlık dosyaları ve iş sağlığı ve güvenliği kayıtları",
+          "İşten ayrılma tarihinden itibaren en az 15 yıl (İş Sağlığı ve Güvenliği Hizmetleri Yönetmeliği m.7/1-b)",
+          "Saklama süresi sonunu izleyen ilk periyodik imha döneminde"
+        ],
+        [
+          "Çalışan adayı özgeçmişleri",
+          "Başvurudan itibaren 1 yıl (açık rıza ile 2 yıl)",
+          "Aynı"
+        ],
+        [
+          "Uyuşmazlık konusu veriler",
+          "Uyuşmazlık kesinleşene kadar + zamanaşımı süresi",
+          "Aynı"
+        ]
+      ]
+    },
+    {
+      "text": "8. PERİYODİK İMHA SÜRESİ",
+      "heading": true
+    },
+    {
+      "text": "Yönetmelik m.11 uyarınca Şirket, periyodik imha süresini 6 (altı) ay olarak belirlemiştir. Periyodik imha işlemleri her yıl Haziran ve Aralık aylarında gerçekleştirilir. İlgili kişinin imha talebi en geç 30 gün içinde sonuçlandırılır."
+    },
+    {
+      "text": "9. GÖREV VE SORUMLULUKLAR",
+      "heading": true
+    },
+    {
+      "rows": [
+        [
+          "Unvan / Birim",
+          "Görev"
+        ],
+        [
+          "Genel Müdür",
+          "Politikanın onaylanması ve uygulanmasının gözetimi"
+        ],
+        [
+          "KVKK Sorumlusu / İrtibat Kişisi",
+          "Politikanın güncellenmesi, periyodik imhanın koordinasyonu, VERBİS işlemleri"
+        ],
+        [
+          "Yazılım / Bilgi Teknolojileri",
+          "Elektronik ortamlarda teknik tedbirlerin ve imhanın uygulanması"
+        ],
+        [
+          "Muhasebe / İdari İşler",
+          "Fiziki belgelerin saklanması ve imhası"
+        ]
+      ]
+    },
+    {
+      "text": "Tüm imha işlemleri kayıt altına alınır ve bu kayıtlar diğer hukuki yükümlülükler hariç olmak üzere en az 3 yıl saklanır."
+    },
+    {
+      "text": "10. YÜRÜRLÜK VE GÜNCELLEME",
+      "heading": true
+    },
+    {
+      "text": "Politika gerektiğinde güncellenir; güncel sürüm Şirket içinde ilgili çalışanların erişimine açık tutulur. Politikanın güncellenmesi halinde yürürlükten kaldırılan her sürüm, kaldırıldığı tarihten itibaren 5 yıl saklanır."
+    }
+  ]
+}

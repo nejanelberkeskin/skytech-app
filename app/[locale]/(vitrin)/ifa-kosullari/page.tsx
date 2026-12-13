@@ -1,3 +1,4 @@
+import ServiceNotice from "@/components/vitrin/ServiceNotice";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     {
       title: TITLE,
       description:
-        "Skytech Green bıraktırma hizmetinin nasıl ve ne zaman ifa edildiği: bırakma sezonu, kesin son tarih, bildirimler, Katılım Sertifikası ve çalışma görüntüleri.",
+        "Skytech Green ekim hizmetinin nasıl ve ne zaman ifa edildiği: ekim sezonu, kesin son tarih, bildirimler, Katılım Sertifikası ve çalışma görüntüleri.",
       path: PATH,
       noindex: isDraftLegalVersion(),
     },
@@ -38,7 +39,7 @@ export default async function IfaKosullariPage({ params }: { params: Promise<{ l
       <LegalSection no="1" title="Hizmetin konusu">
         <LegalP>
           Skytech Green&apos;den satın alınan hizmet; seçtiğiniz Proje Uygulama Sahasına, sipariş ettiğiniz adette kaplamalı
-          tohumun ya da tohum topunun insansız hava aracı (dron) ile bırakılması, bırakma tamamlandığında adınıza bir Katılım Sertifikası
+          tohumun ya da tohum topunun insansız hava aracı (dron) ile ekilmesi, ekim tamamlandığında adınıza bir Katılım Sertifikası
           düzenlenmesi ve izleme döneminde çalışmaya ilişkin görüntülerin sizinle paylaşılmasıdır.
         </LegalP>
         <LegalP>
@@ -52,17 +53,17 @@ export default async function IfaKosullariPage({ params }: { params: Promise<{ l
         <LegalList
           items={[
             <>
-              <strong>Kesin son tarih:</strong> Her siparişte bırakmanın son tarihi, siparişi onaylamadan önce
+              <strong>Kesin son tarih:</strong> Her siparişte ekimin son tarihi, siparişi onaylamadan önce
               ekranda gösterilir; Ön Bilgilendirme Formu&apos;na ve sözleşmeye tarih olarak yazılır. Bu tarih, siparişin
-              yazıldığı bırakma sezonunun son günüdür (31 Mart). Katılım Sertifikası ve izleme içeriği için her sahaya göre ayrı bir teslim ayı belirlenir ve sipariş belgesine yazılır; kesin son tarih o ayın son günüdür. Bırakma tarihi bu edimlerin son tarihi sayılmaz.
+              yazıldığı ekim sezonunun son günüdür (31 Mart). Katılım Sertifikası ekimden itibaren en geç 30 gün içinde PDF olarak e-postayla gönderilir. İzleme görüntüleri ekimi izleyen Nisan–Eylül döneminde veya dönem sonunda elektronik olarak paylaşılır.
             </>,
             <>
               <strong>Sezona yetişmeyen siparişler:</strong> Sipariş tarihi ile sezon sonu arasında cayma süresi ve hazırlık
-              için yeterli zaman kalmıyorsa sipariş izleyen bırakma sezonuna yazılır; bu durum onaydan önce açıkça
-              belirtilir.
+              için yeterli zaman kalmıyorsa sipariş izleyen ekim sezonuna yazılır; bu durum onaydan önce açıkça
+              belirtilir ve yeni sezon için ayrıca onayınız alınır.
             </>,
             <>
-              <strong>Bırakma günü:</strong> Hava koşulları, uçuş izinleri ve saha koşulları gözetilerek Skytech Green
+              <strong>Ekim günü:</strong> Hava koşulları, uçuş izinleri ve saha koşulları gözetilerek Skytech Green
               tarafından, kesin son tarihi aşmamak üzere belirlenir.
             </>,
           ]}
@@ -72,7 +73,7 @@ export default async function IfaKosullariPage({ params }: { params: Promise<{ l
       <LegalSection no="3" title="Bildirimler, sertifika ve görüntüler">
         <LegalP>{TEXT.completionNotice}</LegalP>
         <LegalP>
-          Görüntüler, aynı sahada ve aynı dönemde yapılan bırakma çalışmasının tamamına ilişkindir; tek bir siparişe özgü
+          Görüntüler, aynı sahada ve aynı dönemde yapılan ekim çalışmasının tamamına ilişkindir; tek bir siparişe özgü
           ayrı bir çekim yapılmaz.
         </LegalP>
       </LegalSection>
@@ -90,6 +91,7 @@ export default async function IfaKosullariPage({ params }: { params: Promise<{ l
       <LegalSection no="6" title="Fatura">
         <LegalP>{TEXT.invoice}</LegalP>
       </LegalSection>
+      <ServiceNotice />
     </LegalLayout>
   );
 }

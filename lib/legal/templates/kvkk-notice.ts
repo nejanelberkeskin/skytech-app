@@ -1,3 +1,5 @@
+import { websiteRetentionRows } from "./site-retention";
+import { providerPurposes, transferSafeguard } from "./providers";
 /**
  * KVKK AYDINLATMA METNİ — 6698 sayılı Kanun m.10 ve Aydınlatma Yükümlülüğünün Yerine
  * Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ'e göre.
@@ -18,20 +20,9 @@
  */
 import { COMPANY, companyAddressLine } from "@/lib/company";
 import type { LegalBlock, LegalContext, LegalDocument } from "../types";
-import { draftNotes, metaLines, sellerTable } from "./shared";
+import { metaLines, sellerTable } from "./shared";
 
 export const KVKK_NOTICE_TITLE = "Kişisel Verilerin İşlenmesine İlişkin Aydınlatma Metni";
-
-/** Veri işleyen altyapı sağlayıcıları — değişirse yalnız burası güncellenir (ve sürüm artırılır). */
-const PROCESSORS = [
-  "Site barındırma ve sunucu hizmetleri: Vercel Inc.",
-  "Veritabanı ve üyelik altyapısı: Supabase",
-  "İşlem e-postalarının gönderimi: Resend",
-  "Şirket e-postası ve yazışmalar: Google Workspace",
-  "Google ile giriş yapmayı seçerseniz: Google kimlik doğrulama hizmeti",
-  "İsteğinizle açılan saha videoları: YouTube (Google)",
-  "Ayrıca izin vermeniz hâlinde analitik ölçüm: Google Analytics, Vercel Web Analytics ve Speed Insights",
-];
 
 export function kvkkNoticeBlocks(): LegalBlock[] {
   const site = COMPANY.website.replace(/^https?:\/\//, "");
@@ -45,7 +36,7 @@ export function kvkkNoticeBlocks(): LegalBlock[] {
   return [
     {
       type: "note",
-      text: `Bu metin, ${site} adresli internet sitesini ziyaret ettiğinizde, bize talep ilettiğinizde, üye olduğunuzda ve tohum ya da tohum topu bıraktırma siparişi verdiğinizde kişisel verilerinizin nasıl işlendiğini açıklar. Aydınlatma metni bir sözleşme ya da rıza beyanı değildir: okuduğunuzu beyan etmeniz, verilerinizin işlenmesine rıza gösterdiğiniz anlamına gelmez. Aydınlatma, bilgi verme yükümlülüğüdür; rızaya dayanmayan gerekli işlemeler için genel bir açık rıza istenmez.`,
+      text: `Bu metin, ${site} adresli internet sitesini ziyaret ettiğinizde, bize talep ilettiğinizde, üye olduğunuzda ve tohum ya da tohum topu ekim siparişi verdiğinizde kişisel verilerinizin nasıl işlendiğini açıklar. Aydınlatma metni bir sözleşme ya da rıza beyanı değildir: okuduğunuzu beyan etmeniz, verilerinizin işlenmesine rıza gösterdiğiniz anlamına gelmez. Aydınlatma, bilgi verme yükümlülüğüdür; rızaya dayanmayan gerekli işlemeler için genel bir açık rıza istenmez.`,
     },
 
     { type: "heading", text: "1. Veri sorumlusu" },
@@ -87,12 +78,12 @@ export function kvkkNoticeBlocks(): LegalBlock[] {
       ],
     },
 
-    { type: "subheading", text: "2.4. Bıraktırma siparişi verdiğinizde" },
+    { type: "subheading", text: "2.4. Ekim siparişi verdiğinizde" },
     {
       type: "list",
       items: [
         "Kimlik ve iletişim: ad, soyad, e-posta, cep telefonu, fatura adresi. Kurumsal siparişte ticaret unvanı, vergi dairesi ve vergi numarası, siparişi veren yetkilinin adı; verdiyseniz MERSİS numarası, KEP adresi ve satın alma numarası. Bireysel siparişte T.C. kimlik numarası isteğe bağlıdır ve yalnız faturaya yazılmak üzere alınır.",
-        "Sipariş ve işlem: sipariş numarası, seçtiğiniz Proje Uygulama Sahası, ürün tipi ve adedi, bedel, sertifikada yer almasını istediğiniz ad; sipariş, ödeme ve bırakma tarihleri; cayma bildirimi ve iade kayıtları; size gönderilen sipariş bildirimleri.",
+        "Sipariş ve işlem: sipariş numarası, seçtiğiniz Proje Uygulama Sahası, ürün tipi ve adedi, bedel, sertifikada yer almasını istediğiniz ad; sipariş, ödeme ve ekim tarihleri; cayma bildirimi ve iade kayıtları; size gönderilen sipariş bildirimleri.",
         "Ödeme: ödeme kuruluşunun bildirdiği işlem numarası ve sonucu, kartın türü, bankayı tanımlayan ilk haneleri (BIN) ve son dört hanesi, taksit bilgisi. Kart numaranızın tamamı, son kullanma tarihi ve güvenlik kodu tarafımıza ulaşmaz; ödeme kuruluşunun güvenli ödeme sayfasında işlenir.",
         "Hukuki işlem kayıtları: Ön Bilgilendirme Formu'nu teyit ettiğinize, sözleşmeyi kabul ettiğinize ve bu metni okuduğunuza ilişkin beyanların anı ve size gösterilen metnin sürümü; siparişinize özel belgelerin kopyası; IP adresinizin tuzlu özeti ve tarayıcı bilgisi. Özetleme tek başına anonimleştirme değildir; barındırma veya ödeme sağlayıcısı ham IP işleyebilir.",
       ],
@@ -102,7 +93,7 @@ export function kvkkNoticeBlocks(): LegalBlock[] {
       rows: [
         [
           "Sözleşmenin kurulması ve ifası (KVKK m.5/2-c)",
-          "Siparişin alınması, bedelin tahsili, hizmetin planlanması ve ifası, Katılım Sertifikası’nın hazırlanması, sipariş ve bırakma bildirimlerinin gönderilmesi. Cayma ve iade işlemleri ayrıca hukuki yükümlülük ve hakların korunması kapsamında yürütülür; kişisel adın kamuya açıklanması bu sözleşme dayanağına bağlanmaz.",
+          "Siparişin alınması, bedelin tahsili, hizmetin planlanması ve ifası, Katılım Sertifikası’nın hazırlanması, sipariş ve ekim bildirimlerinin gönderilmesi. Cayma ve iade işlemleri ayrıca hukuki yükümlülük ve hakların korunması kapsamında yürütülür; kişisel adın kamuya açıklanması bu sözleşme dayanağına bağlanmaz.",
         ],
         [
           "Hukuki yükümlülüklerin yerine getirilmesi (KVKK m.5/2-ç)",
@@ -137,7 +128,7 @@ export function kvkkNoticeBlocks(): LegalBlock[] {
     { type: "subheading", text: "2.6. Ticari elektronik ileti" },
     {
       type: "paragraph",
-      text: "Duyuru ve kampanya iletileri yalnız bunun için ayrıca onay vermeniz hâlinde gönderilir. Bu durumda e-posta adresiniz, açık rızanıza (KVKK m.5/1) ve 6563 sayılı Kanun uyarınca verdiğiniz onaya dayanılarak işlenir; onay ve ret bildirimleri uygulanabilir İYS yükümlülükleri çerçevesinde üç iş günü içinde kayda alınır. İYS kaydı ve ret süreçleri tamamlanmadan kampanya gönderimi başlatılmaz. Bu izin siparişin şartı değildir; dilediğiniz an, hiçbir gerekçe göstermeden ve ücretsiz olarak geri alabilirsiniz. Ret bildiriminizin ulaşmasını izleyen en geç üç iş günü içinde ticari elektronik ileti gönderimi durdurulur. İYS dışından alınan onay ve ret kayıtları da mevzuattaki sürelerle İYS’ye işlenir. Sadece mevcut işlemin yürütülmesine ilişkin sipariş, cayma, bırakma ve fatura bildirimleri, içine tanıtım eklenmeksizin pazarlama izninden bağımsız gönderilir. Bu istisna kampanya göndermeye yetki vermez.",
+      text: "Duyuru ve kampanya iletileri yalnız bunun için ayrıca onay vermeniz hâlinde gönderilir. Bu durumda e-posta adresiniz, açık rızanıza (KVKK m.5/1) ve 6563 sayılı Kanun uyarınca verdiğiniz onaya dayanılarak işlenir; onay ve ret bildirimleri uygulanabilir İYS yükümlülükleri çerçevesinde üç iş günü içinde kayda alınır. İYS kaydı ve ret süreçleri tamamlanmadan kampanya gönderimi başlatılmaz. Bu izin siparişin şartı değildir; dilediğiniz an, hiçbir gerekçe göstermeden ve ücretsiz olarak geri alabilirsiniz. Ret bildiriminizin ulaşmasını izleyen en geç üç iş günü içinde ticari elektronik ileti gönderimi durdurulur. İYS dışından alınan onay ve ret kayıtları da mevzuattaki sürelerle İYS’ye işlenir. Sadece mevcut işlemin yürütülmesine ilişkin sipariş, cayma, ekim ve fatura bildirimleri, içine tanıtım eklenmeksizin pazarlama izninden bağımsız gönderilir. Bu istisna kampanya göndermeye yetki vermez.",
     },
 
     { type: "heading", text: "3. Verilerinizi kimlere, hangi amaçla aktarıyoruz" },
@@ -155,7 +146,7 @@ export function kvkkNoticeBlocks(): LegalBlock[] {
       type: "paragraph",
       text: "Kullanılan bilişim hizmetleri ve ilgili alıcı grupları aşağıdadır. Hizmetin niteliğine göre alıcı, veri işleyen veya kendi amaçları bakımından ayrı veri sorumlusu olabilir; tüm sağlayıcılar otomatik olarak veri işleyen sayılmaz:",
     },
-    { type: "list", items: PROCESSORS },
+    { type: "list", items: providerPurposes },
     { type: "subheading", text: "3.1. Yurt dışına aktarım" },
     {
       type: "paragraph",
@@ -163,7 +154,7 @@ export function kvkkNoticeBlocks(): LegalBlock[] {
     },
     {
       type: "paragraph",
-      text: "Yurt dışına aktarım, KVKK m.9 uyarınca; aktarımın yapılacağı ülke için yeterlilik kararı bulunması, Kişisel Verileri Koruma Kurulunca ilan edilen standart sözleşme gibi uygun güvencelerden birinin sağlanması veya Kanun'da sayılan arızi aktarım hâllerinden birinin bulunması durumunda gerçekleştirilir.",
+      text: transferSafeguard,
     },
     {
       type: "paragraph",
@@ -179,14 +170,7 @@ export function kvkkNoticeBlocks(): LegalBlock[] {
     { type: "heading", text: "5. Verilerinizi ne kadar süre saklıyoruz" },
     {
       type: "table",
-      rows: [
-        ["Sipariş, sözleşme, fatura, ödeme ve iade kayıtları", "TTK m.82 kapsamındaki ticari belgeler için ilgili takvim yılı sonundan itibaren 10 yıl; VUK m.253 kapsamındaki defter ve belgeler için ilgili yılı izleyen takvim yılından itibaren 5 yıl. Aynı belgeye birden çok yükümlülük uygulanırsa uzun olan süre dikkate alınır; tüm ham teknik kayıtlar bu kapsamda sayılmaz."],
-        ["Ön bilgilendirme, cayma ve ifaya ilişkin bilgi ve belgeler", "En az 3 yıl (Mesafeli Sözleşmeler Yönetmeliği); ticari kayıt niteliğinde olanlar 10 yıl."],
-        ["Ticari elektronik ileti onay kayıtları", "Onayın geçerliliğinin sona erdiği tarihten itibaren 3 yıl; ticari elektronik iletilere ilişkin diğer kayıtlar, kayıt tarihinden itibaren 3 yıl. Daha uzun somut kanuni yükümlülük varsa yalnız ilgili belgeye uygulanır."],
-        ["Talep ve iletişim kayıtları", "Talebinizin değerlendirilmesi ve sonuçlandırılması için gereken süre; sonrasında ilgili mevzuattaki saklama yükümlülükleri saklı kalmak üzere silinir veya anonim hâle getirilir."],
-        ["Üyelik bilgileri", "Üyeliğiniz devam ettiği sürece; üyelik sona erdiğinde, saklanması kanunen gereken sipariş ve fatura kayıtları dışında silinir."],
-        ["Sunucu ve işlem güvenliği kayıtları", "Güvenlik amacının gerektirdiği süre boyunca; ilgili mevzuattaki yükümlülükler saklıdır."],
-      ],
+      rows: websiteRetentionRows(),
     },
     {
       type: "paragraph",

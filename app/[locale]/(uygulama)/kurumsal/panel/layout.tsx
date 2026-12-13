@@ -2,6 +2,7 @@
 
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { usePanelDrawer } from "@/lib/hooks/use-panel-drawer";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/browser";
@@ -27,6 +28,7 @@ export default function CorporatePanelLayout({ children }: { children: React.Rea
   const [checking, setChecking] = useState(true);
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const drawerRef = usePanelDrawer(sidebarOpen, () => setSidebarOpen(false));
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -122,11 +124,11 @@ export default function CorporatePanelLayout({ children }: { children: React.Rea
           {t("menu")}
         </button>
       </div>
-      {sidebarOpen && <div className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden" onClick={() => setSidebarOpen(false)} />}
-      <aside
+      {sidebarOpen && <div data-panel-backdrop className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden" onClick={() => setSidebarOpen(false)} />}
+      <aside ref={drawerRef} tabIndex={-1} role={sidebarOpen ? "dialog" : undefined} aria-modal={sidebarOpen || undefined} aria-label={t("navLabel")}
         className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[88vw] flex-col border-r border-slate-200 bg-white transition-transform duration-200 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } lg:w-64 lg:translate-x-0`}
+          sidebarOpen ? "visible translate-x-0" : "invisible -translate-x-full"
+        } lg:visible lg:w-64 lg:translate-x-0`}
       >
         <div className="flex items-center justify-between px-5 py-5">
           {logo}

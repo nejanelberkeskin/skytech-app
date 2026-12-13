@@ -24,7 +24,7 @@ const base = {
   sort_order: 10,
   status: "open",
   is_public: true,
-  capacity_seeds: 50000,
+  capacity_seeds: 212300,
 };
 const parse = (patch = {}) => A.siteAdminSchema.safeParse({ ...base, ...patch });
 const errs = (r) => (r.success ? {} : A.siteFieldErrors(r.error.issues));
@@ -54,7 +54,7 @@ assert.ok(parse({ slug: "canakkale-eceabat-2" }).success);
 assert.equal(parse({ slug: "  Canakkale-Saha " }).data.slug, "canakkale-saha");
 assert.deepEqual(errs(parse({ area_hectares: 0 })), { area_hectares: "Hektar 0'dan büyük olmalı." });
 assert.deepEqual(errs(parse({ area_hectares: NaN })), { area_hectares: "Hektar sayı olmalı." });
-assert.equal(parse({ area_hectares: null }).data.area_hectares, null);
+assert.ok(errs(parse({ area_hectares: null })).area_hectares);
 assert.deepEqual(errs(parse({ fire_year: 1979 })), { fire_year: "Yangın yılı 1980 ve sonrası olmalı." });
 assert.deepEqual(errs(parse({ fire_year: new Date().getFullYear() + 1 })), { fire_year: "Yangın yılı gelecekte olamaz." });
 assert.deepEqual(errs(parse({ is_fire_affected: false, fire_year: 2023 })), { fire_year: "Yangın yılı yalnız yangın sahalarında girilir." });

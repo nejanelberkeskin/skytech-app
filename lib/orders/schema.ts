@@ -155,7 +155,9 @@ export const consentsSchema = z.object({
   preInfo: z.literal(true, "preInfoRequired"),
   contract: z.literal(true, "contractRequired"),
   kvkkRead: z.boolean().optional(),
+  nextSeason: z.boolean().default(false),
   marketing: z.boolean().default(false),
+  marketingWhatsapp: z.boolean().default(false),
   certificatePublication: z.boolean().default(false),
   corporateAuthority: z.boolean().default(false),
 });

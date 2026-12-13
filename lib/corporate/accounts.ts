@@ -3,7 +3,7 @@
  * yalnız onaylı hesap kurumsal panelde teklif ekleyebilir (veritabanı politikası da aynı kuralı uygular).
  */
 import { z } from "zod";
-import { isValidTaxId } from "@/lib/orders/tax-ids";
+import { isValidTaxId, isValidVkn } from "@/lib/orders/tax-ids";
 import { normalizePhone } from "@/lib/requests/schema";
 
 export const CORPORATE_STATUSES = ["pending", "approved", "rejected"] as const;
@@ -14,10 +14,11 @@ const text = (min: number, max: number, key: string) =>
 
 /** Başvuru gövdesi. Şifre yalnız oturum yoksa (yeni hesap) zorunludur; bunu uç denetler. */
 export const corporateApplicationSchema = z.object({
+  soleTrader: z.boolean().default(false),
   companyTitle: text(2, 200, "companyTitleRequired"),
   taxId: z
     .string("taxIdRequired")
-    .transform((v) => v.replace(/\D/g, ""))
+    .trim()
     .pipe(z.string().min(1, "taxIdRequired").refine(isValidTaxId, "taxIdInvalid")),
   taxOffice: text(2, 80, "taxOfficeRequired"),
   address: text(10, 400, "addressShort"),
@@ -39,8 +40,10 @@ export const corporateApplicationSchema = z.object({
   password: z.string().max(200, "tooLong").optional(),
   /** Kurum adına başvurmaya yetkili olduğunu onaylar. */
   authority: z.literal(true, "authorityRequired"),
+  terms: z.literal(true, "agreementRequired"),
+  membership: z.literal(true, "agreementRequired"),
   website: z.string().max(200).optional(),
-});
+}).refine(v => v.soleTrader || isValidVkn(v.taxId), {path: ["taxId"], message: "taxIdInvalid"});
 export type CorporateApplication = z.output<typeof corporateApplicationSchema>;
 
 export const PASSWORD_MIN = 8;

@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import {followUpSchema} from "@/lib/requests/notices";
 import { z } from "zod";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { getClientIP } from "@/lib/admin-auth";
@@ -58,10 +59,11 @@ const patchSchema = z
   .object({
     id: z.string().trim().regex(/^[0-9a-f-]{36}$/i),
     status: z.enum(REQUEST_STATUSES).optional(),
+    followUp: followUpSchema.optional(),
     adminNote: z.string().max(4000).optional(),
   })
   .strict()
-  .refine((b) => b.status !== undefined || b.adminNote !== undefined, { message: "nothing_to_update", path: ["body"] });
+  .refine((b) => b.status !== undefined || b.followUp !== undefined || b.adminNote !== undefined, { message: "nothing_to_update", path: ["body"] });
 
 export async function PATCH(request: NextRequest) {
   const guard = await requirePermission(request, "requests.update", { scope: "any" });
@@ -83,6 +85,7 @@ export async function PATCH(request: NextRequest) {
     });
   }
   const patch = {
+    ...(body.data.followUp?{follow_up:body.data.followUp}:{}),
     ...(body.data.status !== undefined ? { status: body.data.status } : {}),
     ...(body.data.adminNote !== undefined ? { admin_note: body.data.adminNote.trim() || null } : {}),
   };
@@ -103,7 +106,7 @@ export async function PATCH(request: NextRequest) {
     action: "UPDATE",
     entity: "service_request",
     entityId: body.data.id,
-    details: { status: body.data.status ?? null, adminNoteChanged: body.data.adminNote !== undefined },
+    details: { ...(body.data.followUp?{monitoringUpdated:true,delivered:body.data.followUp.delivered.length,ended:body.data.followUp.ended}:{}), status: body.data.status ?? null, adminNoteChanged: body.data.adminNote !== undefined },
     ip: getClientIP(request),
   });
   if (!result.item) {

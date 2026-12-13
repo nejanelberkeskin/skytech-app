@@ -236,7 +236,7 @@ export function QuantityInput({
               type="button"
               disabled={disabled}
               onClick={() => onChange(q)}
-              className={`min-h-11 sm:min-h-0 px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors ${
+              className={`min-h-11 min-w-11 lg:min-h-0 lg:min-w-0 px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors ${
                 value === q
                   ? "bg-[#1B6B3A]/10 border-[#1B6B3A] text-[#1B6B3A]"
                   : "bg-white border-[#14261a]/20 text-[#3d5a3d] hover:border-[#1B6B3A]"

@@ -84,7 +84,7 @@ export default function SuccessCard({
           <button
             type="button"
             onClick={copy}
-            className="min-h-11 sm:min-h-0 px-3 py-1.5 rounded-md text-xs font-semibold border border-[#14261a]/20 bg-white text-[#14261a] hover:border-[#1B6B3A] hover:text-[#1B6B3A] transition-colors"
+            className="min-h-11 min-w-11 lg:min-h-0 lg:min-w-0 px-3 py-1.5 rounded-md text-xs font-semibold border border-[#14261a]/20 bg-white text-[#14261a] hover:border-[#1B6B3A] hover:text-[#1B6B3A] transition-colors"
           >
             {copied ? t("copied") : t("copy")}
           </button>

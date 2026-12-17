@@ -1,6 +1,5 @@
 "use client";
 
-import { operationClosesParticipation } from "@/lib/sites/operations";
 import { salesCapacity } from "@/lib/sites/sales-capacity";
 
 import { useAdmin } from "@/lib/admin-context";
@@ -208,9 +207,6 @@ function StatusBadge({ land }: { land: Land }) {
       </span>
     );
   }
-  if (land.status !== "closed" && land.status !== "monitoring" && operationClosesParticipation(land.slug ?? "")) {
-    return <span className="rounded-full bg-lime-50 px-2.5 py-1 text-xs font-medium text-lime-800">Ekim tamamlandı</span>;
-  }
   const tone: Record<LandStatus, string> = {
     open: "ring-emerald-500/40 bg-emerald-500/10 text-emerald-700",
     full: "ring-amber-500/40 bg-amber-500/10 text-amber-800",
@@ -293,7 +289,7 @@ function SahalarContent() {
   // ── Metrikler ─────────────────────────────────────────────────────────────
   const needsVerification = verificationRequired || (!blocked && data?.mfa.enforced && !data.mfa.satisfied && (data.capabilities.create || data.items.some(s => s.capabilities.publish || s.capabilities.capacity)));
   const published = lands.filter((l) => l.isPublic && l.status !== "closed");
-  const openCount = published.filter((l) => l.status === "open" && !operationClosesParticipation(l.slug ?? "")).length;
+  const openCount = published.filter((l) => l.status === "open").length;
   const totalHectares = published.reduce((s, l) => s + (hectares(l) ?? 0), 0);
   const totalFilled = lands.reduce((s, l) => s + l.capacity.filled, 0);
   const missingInfo = published.filter((l) => hectares(l) === null || !(l.speciesSlugs ?? []).length).length;
@@ -425,6 +421,14 @@ function SahalarContent() {
                       <p className="text-xs text-slate-500 mt-1.5">
                         {fmt(l.capacity.filled)} ifa edilen satış + {fmt(l.capacity.reserved)} ayrılan / {fmt(l.capacity.total)}
                       </p>
+                      {l.seedReport && (
+                        <div className="mt-2 text-xs leading-relaxed text-slate-600">
+                          <p className="font-medium">{l.seedReport.season} · Ekim tamamlandı</p>
+                          <p>Planlanan alan {l.seedReport.plannedHectares} ha</p>
+                          <p>Tahmini tohum adedi {l.seedReport.estimated === null ? "girilmedi" : fmt(l.seedReport.estimated)}</p>
+                          <p>Ekilen tohum adedi {l.seedReport.actual === null ? "henüz bildirilmedi" : fmt(l.seedReport.actual)}</p>
+                        </div>
+                      )}
                     </div>
 
                     {/* İşlemler */}
@@ -735,7 +739,7 @@ function SiteModal({
                 value={form.status}
                 onChange={(e) => set("status", e.target.value as LandStatus)}
                 error={fieldErrors.status}
-                helperText={operationClosesParticipation(original?.slug ?? "") ? "Bu projenin ekimi tamamlandı. Kayıt evresi açık olsa da sitede yeni katılım alınmaz." : "Yalnız “Katılıma açık” sahalar talep alır."}
+                helperText="Geçmiş ekimler kayıtlı kalır. Yeni katılım için sahayı yayında ve katılıma açık tutun."
               >
                 {LAND_STATUSES.map((s) => (
                   <option key={s} value={s} disabled={!!original && !statusAllowed(original, s)}>{LAND_STATUS_LABELS[s]}</option>

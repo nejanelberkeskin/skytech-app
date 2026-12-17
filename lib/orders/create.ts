@@ -19,6 +19,7 @@ import { LEGAL_DOCUMENTS_VERSION } from "@/lib/legal/version";
 import { MARKETING_CONSENT_ENABLED, WHATSAPP_CONSENT_ENABLED } from "@/lib/site-config";
 import { generateOrderNo } from "./identifiers";
 import { checkSite, offerVersion, siteTermsProblem } from "./preview";
+import { siteOperation } from "@/lib/sites/operations";
 import { scheduleFor, trToday } from "./schedule";
 import { resolveCertificateName, type OrderPayload } from "./schema";
 import { quantityRangeError } from "@/lib/pricing";
@@ -107,7 +108,7 @@ export async function createOrder(payload: OrderPayload, meta: CreateOrderMeta, 
 
   const now = new Date();
   const totals = orderTotals(payload.quantity, settings, productTypeOf(site.site.productType));
-  const schedule = scheduleFor(now, settings.prepDays);
+  const schedule = scheduleFor(now, settings.prepDays, siteOperation(site.site.slug, site.site.id)?.season);
   // Saha koşulları (teslim ayları, doğrulanmış izin) ve müşterinin onayladığı teklifle aynı sezon/aylar.
   if (siteTermsProblem(site.site, schedule)) return { ok: false, error: "site_unavailable" };
   if (payload.documentsVersion !== offerVersion(settings, site.site, schedule)) return { ok: false, error: "documents_stale" };

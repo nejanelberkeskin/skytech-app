@@ -138,7 +138,7 @@ test('35: bırakmada satış faturası kuyruğa girer (kesim elle); ikinci kez e
     const client = adminClient(db, { rpc: jobRpc(db) });
     const confirmed = async () => {
       const id = await orderAt(db, IDS.land);
-      await db.query(`UPDATE release_orders SET status='confirmed', confirmed_at=now() - interval '1 day', withdrawal_deadline=now() - interval '20 days' WHERE id=$1`, [id]);
+      await db.query(`UPDATE release_orders SET status='confirmed', confirmed_at=now() - interval '1 day', withdrawal_deadline='2026-11-01' WHERE id=$1`, [id]);
       return id;
     };
     const order = await confirmed();
@@ -147,7 +147,7 @@ test('35: bırakmada satış faturası kuyruğa girer (kesim elle); ikinci kez e
     await db.query(`INSERT INTO order_invoices(order_id, kind, provider, status, created_by) VALUES ($1, 'sale', 'manual', 'pending', 'payment')`, [paidMode]);
     const batch = (await db.query(`INSERT INTO release_batches(land_id, season_label) VALUES ($1, '2026-2027') RETURNING id`, [IDS.land])).rows[0].id;
     assert.deepEqual(await batches.assignOrders(batch, [order, paidMode], IDS.superAdmin, client), { ok: true, assigned: 2 });
-    const released = await batches.completeRelease(batch, new Date().toISOString().slice(0, 10), IDS.superAdmin, client);
+    const released = await batches.completeRelease(batch, '2026-12-01', IDS.superAdmin, client);
     assert.deepEqual(released, { ok: true, released: 2, skipped: [] });
     const invoicesOf = async (id) => (await db.query(`SELECT kind, provider, status, created_by FROM order_invoices WHERE order_id = $1`, [id])).rows;
     assert.deepEqual(await invoicesOf(order), [{ kind: 'sale', provider: 'manual', status: 'pending', created_by: 'system' }]);

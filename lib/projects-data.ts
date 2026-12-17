@@ -1,7 +1,8 @@
+import { siteOperation } from "./sites/operations";
 import type { ProjectSite } from "./sites/types";
 
 export function isCompletedSite(site: ProjectSite) {
-  return site.phase === "released" || site.phase === "monitoring";
+  return siteOperation(site.slug, site.id)?.completed === true || site.phase === "released" || site.phase === "monitoring";
 }
 
 export function projectMapEntries(sites: ProjectSite[]) {

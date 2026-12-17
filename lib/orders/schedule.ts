@@ -35,7 +35,7 @@ export interface OrderSchedule {
   earliestReleaseOn: string;
   /** Sözleşmede yazan kesin son tarih — YYYY-MM-DD */
   performanceDeadline: string;
-  /** Sipariş içinde bulunulan sezona yetişmediği için sonraki sezona yazıldı mı? */
+  /** Hazırlık süresi veya tamamlanmış saha çalışması nedeniyle sezon değişti mi? */
   rolledToNextSeason: boolean;
 }
 
@@ -112,7 +112,7 @@ export function monthDeadlineAfter(day: string, month: number | null | undefined
  * Siparişin takvimini hesaplar. `paidAt`: sözleşmenin kurulduğu an (ödeme onayı);
  * sihirbazda önizleme için "şimdi" verilir.
  */
-export function scheduleFor(paidAt: Date = new Date(), prepDays: number = DEFAULT_PREP_DAYS): OrderSchedule {
+export function scheduleFor(paidAt: Date = new Date(), prepDays: number = DEFAULT_PREP_DAYS, completedSeason?: string): OrderSchedule {
   const orderDay = trToday(paidAt);
   const lead = Math.max(prepDays, WITHDRAWAL_DAYS + 1);
 
@@ -123,7 +123,10 @@ export function scheduleFor(paidAt: Date = new Date(), prepDays: number = DEFAUL
   const readyOn = addDays(orderDay, lead);
   let season = seasonFor(paidAt);
   let rolled = false;
-  if (readyOn > season.endsOn) {
+  // Never allocate a new purchase to a completed operation. Both reasons for
+  // rolling forward can coincide in March. Advance only as far as required.
+  const completedUntil = completedSeason ? seasonEndOf(completedSeason) : null;
+  while (readyOn > season.endsOn || (completedUntil && season.endsOn <= completedUntil)) {
     season = nextSeason(season);
     rolled = true;
   }

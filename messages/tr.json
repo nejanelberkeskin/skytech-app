@@ -1110,13 +1110,13 @@
       "description": "Çanakkale, İzmir ve Bursa'daki Proje Uygulama Sahalarımız. Etkileşimli Türkiye haritası ve il bazında saha bilgileri."
     },
     "breadcrumbTitle": "Proje Uygulama Sahaları",
-    "breadcrumbSubtitle": "İzmir Aliağa ve Çanakkale Saraycık’ta ekimi tamamladık. Saha kayıtlarını ve Bursa Dışkaya’daki çalışma alanını inceleyin.",
+    "breadcrumbSubtitle": "İzmir Aliağa, Çanakkale Saraycık ve Bursa Dışkaya’da 2026–2027 sezonu ekimlerini tamamladık.",
     "breadcrumbSchemaName": "Projeler",
     "stats": {
       "pilotRegions": "Proje Sahası",
       "provinces": "İl",
       "legalCompliance": "Yasal Uyum",
-      "completed": "Tamamlanan proje"
+      "completed": "Ekim yapılan saha"
     },
     "map": {
       "badge": "İnteraktif Harita",
@@ -1130,7 +1130,7 @@
       "badge": "Proje Uygulama Sahaları",
       "titleLine": "Sahada",
       "titleAccent": "Aktif Olduğumuz Bölgeler",
-      "subtitle": "İzmir Aliağa ve Çanakkale Saraycık’ta ekimi tamamladık. Saha kayıtlarını ve Bursa Dışkaya’daki çalışma alanını inceleyin.",
+      "subtitle": "İzmir Aliağa, Çanakkale Saraycık ve Bursa Dışkaya’da 2026–2027 sezonu ekimlerini tamamladık.",
       "sitesCta": "Sahaları İnceleyin"
     },
     "cta": {
@@ -1385,24 +1385,18 @@
   "siteOperation": {
     "title": "Bu sahadaki çalışmalar",
     "completed": "{month} — ekim tamamlandı",
-    "planned": "{month} — planlanan ekim",
-    "closed": "Bu dönem için satış ve katılım kapanmıştır.",
-    "releasedSeeds": "Ekilen tohum sayısı",
-    "seedNote": "Bu sayı ekilen tohumları ifade eder; çimlenen tohum veya yetişen ağaç sayısı değildir.",
     "certificates": "Katılım sertifikaları",
     "delivered": "Teslim edildi",
     "monitoring": "İlk izleme çekimi",
     "monitoringPlan": "{from} – {through} · Yakında",
     "monitoringNote": "Çimlenmenin değerlendirilmesi için ilk saha çekimi planlanıyor. Henüz bir çimlenme oranı yayımlanmadı.",
-    "schedule": "Çalışma takvimi",
-    "planNote": "Bu tarih saha çalışma planını gösterir. Siparişe ilişkin teslim koşulları satın alma sırasında ayrıca sunulur.",
     "video": "Aliağa uygulama videosu",
     "play": "Videoyu oynat",
     "gallery": "Kasım 2026 uygulamasından görüntüler",
     "galleryNote": "Görüntüler saha incelemesi, tohum hazırlığı ve havadan ekim çalışmasına aittir. Çimlenme sonucu olarak sunulmaz.",
     "totalArea": "Genel saha alanı",
-    "plannedArea": "{month} tohumlanacak alan",
-    "releasedArea": "{month} tohumlanan alan",
+    "plannedArea": "{season} planı",
+    "releasedArea": "Ekimi tamamlanan alan",
     "photos": {
       "inspection": "Aliağa sahasında uygulama öncesi inceleme",
       "team": "Saha ekibi ve çalışma planlaması",
@@ -1417,15 +1411,15 @@
       "flight": "Saraycık yamacı üzerinde ekim uçuşu",
       "ridge": "Saraycık sırtlarının havadan görünümü"
     },
-    "estimatedSeeds": "Tahmini ekilecek tohum sayısı",
-    "approximately": "Yaklaşık {count}",
-    "estimateNote": "Planlama hesabı: hektar başına 7 kg ve kilogram başına ortalama 20.000 tohum. Bu değer satış adedi, tohum topu adedi veya çimlenme sonucu değildir.",
     "fireArea": "Yangından etkilenen orman alanı: {hectares} ha",
     "izmirFire": "25 Haziran 2025 · Aliağa–Bozköy / Foça–Ilıpınar",
     "canakkaleFire": "8 Ağustos 2025 · Çanakkale Merkez–Sarıcaeli yangını",
     "fireNote": "Kaynakta belirtilen bölgesel yangın alanıdır; Skytech Green uygulama sahasının tamamını göstermez.",
     "fieldGallery": "{month} · Sahadan görüntüler",
-    "flightCover": "{name} üzerinde uçan ekim dronu"
+    "flightCover": "{name} üzerinde uçan ekim dronu",
+    "seasonComplete": "{season} sezonu ekimi tamamlandı",
+    "participation": "Katılım durumu",
+    "nextSowing": "Yeni siparişiniz, satın alma tarihinden sonra aynı sahada yapılacak ilk uygun ekime dahil edilir."
   },
   "seoContent": {
     "legalNotice": "Bu belgeler Türkçe yayımlanır. Dil seçimi gezinme arayüzünü değiştirir; aşağıdaki belge Türkçedir.",
@@ -2510,7 +2504,7 @@
       "description": "Katılıma açılacak Proje Uygulama Sahalarını burada paylaşacağız. Kendi araziniz için başvurabilir veya çalışmalarımız hakkında bilgi alabilirsiniz."
     },
     "phases": {
-      "open": "Satışta",
+      "open": "Katılıma açık",
       "full": "Kontenjan doldu",
       "scheduled": "Ekim planlandı",
       "released": "Ekim tamamlandı",
@@ -2562,7 +2556,9 @@
     "boundary": {
       "title": "Saha sınırı",
       "caption": "Sarı çizgi uygulama sahasının sınırını gösterir. Uydu görüntüsü: {date}.",
-      "alt": "{name}: uydu görüntüsü üzerinde saha sınırı"
+      "alt": "{name}: uydu görüntüsü üzerinde saha sınırı",
+      "seeded": "Sarı çizgi 2026–2027 sezonunda ekim yapılan kısmı gösterir. Uydu görüntüsü {date} tarihinde çekildi.",
+      "regional": "Sarı çizgi bölgenin genel sınırını gösterir. Uydu görüntüsü {date} tarihinde çekildi."
     }
   },
   "seasonTimeline": {
@@ -2778,7 +2774,7 @@
       "deadline": "En geç {date} tarihine kadar ekilir.",
       "certificateDeadline": "Katılım Sertifikası en geç {date} tarihine kadar gönderilir.",
       "monitoringDeadline": "İzleme içeriği en geç {date} tarihine kadar paylaşılır.",
-      "rolled": "Bu sezonun hazırlık süresi dolduğu için siparişiniz {season} sezonuna yazılır.",
+      "rolled": "Siparişiniz {season} ekim sezonuna dahil edilecektir.",
       "withdrawalTitle": "Cayma hakkı",
       "withdrawal": "Sözleşmenin kurulduğu günden itibaren 14 gün içinde hiçbir gerekçe göstermeden cayabilirsiniz. Bedelin tamamı, bildiriminizden itibaren 14 gün içinde ödemeyi yaptığınız araca iade edilir. Ekim, cayma süresi dolmadan yapılmaz.",
       "loading": "Tutar ve belgeler hazırlanıyor…",

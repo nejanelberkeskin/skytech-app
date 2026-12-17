@@ -16,6 +16,7 @@ const antalya: SiteAdminItem = {
   province: "Antalya",
   district: "Manavgat",
   areaHectares: 42.5,
+  seedReport: null,
   isFireAffected: true,
   fireYear: 2021,
   certificateMonth: 4,

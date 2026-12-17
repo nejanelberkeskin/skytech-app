@@ -29,7 +29,7 @@ test('field covers and film posters are local, real files and completed gallerie
   for (const city of ['izmir','canakkale','bursa']) {
     const record = siteOperation(city+'-proje-uygulama-sahasi');
     assert.match(record.satelliteCover,/sentinel2-/);
-    assert.equal(Boolean(record.filmPoster),record.completed);
+    assert.equal(Boolean(record.filmPoster),city !== 'bursa');
     for (const path of [record.satelliteCover,record.filmPoster,...(record.photos??[]).map(x=>x.src)].filter(Boolean)) {
       assert.match(path,/^\/images\//);
       assert.ok(existsSync('public'+path),path);

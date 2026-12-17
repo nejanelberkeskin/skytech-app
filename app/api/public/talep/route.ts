@@ -1,4 +1,3 @@
-import { operationClosesParticipation } from "@/lib/sites/operations";
 import { unitPriceFor } from "@/lib/orders/settings-schema";
 import { productTypeOf } from "@/lib/products";
 import { NextRequest, NextResponse } from "next/server";
@@ -143,7 +142,7 @@ export async function POST(req: NextRequest) {
       .eq("id", details.landId)
       .maybeSingle();
     if (error) return dbError("land");
-    if (!land || !land.is_public || land.status !== "open" || operationClosesParticipation(land.slug ?? "")) {
+    if (!land || !land.is_public || land.status !== "open") {
       return NextResponse.json(
         { error: "validation", fields: { "details.landId": "landInvalid" } },
         { status: 400 }

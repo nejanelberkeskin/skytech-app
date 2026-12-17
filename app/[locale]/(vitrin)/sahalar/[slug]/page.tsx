@@ -2,7 +2,7 @@ import YouTubeLite from "@/components/vitrin/shared/YouTubeLite";
 import { youtubeIdFrom } from "@/lib/sites/releases";
 import SiteSalesProgress from "@/components/vitrin/sahalar/SiteSalesProgress";
 import SiteOperation from "@/components/vitrin/sahalar/SiteOperation";
-import { siteOperation, operationMonth } from "@/lib/sites/operations";
+import { siteOperation, areaFacts } from "@/lib/sites/operations";
 import { unitPriceFor } from "@/lib/orders/settings-schema";
 import Image from "next/image";
 import { coverImageCredit } from "@/lib/sites/image-credit";
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const site = await getProjectSiteBySlug(slug, locale);
   if (!site) notFound();
   const t = await getTranslations({ locale, namespace: "siteDetail" });
-  const poster = siteOperation(site.slug)?.filmPoster;
+  const poster = siteOperation(site.slug, site.id)?.filmPoster;
   return buildPageMetadata(
     {
       title: site.name,
@@ -79,7 +79,7 @@ export default async function SiteDetailPage({ params, searchParams }: Props) {
     getTranslations({ locale, namespace: "products" }),
   ]);
   const seo = await getTranslations({ locale, namespace: "seoContent" });
-  const operation = siteOperation(site.slug);
+  const operation = siteOperation(site.slug, site.id);
   const operationT = await getTranslations({ locale, namespace: "siteOperation" });
   const film = operation?.completed ? operation.filmPoster : undefined;
   const filmId = film && youtubeIdFrom(site.videoUrl);
@@ -87,20 +87,17 @@ export default async function SiteDetailPage({ params, searchParams }: Props) {
   const location = [site.district, site.province].filter(Boolean).join(", ");
   const facts = [
     ...(location ? [{ label: t("location"), value: location }] : []),
-    ...(site.areaHectares !== null
-      ? [
-          {
-            label: operation ? operationT(operation.completed ? "releasedArea" : "plannedArea", { month: operationMonth(operation.releaseMonth, locale) }) : t("area"),
-            value: shared("hectares", {
-              value: new Intl.NumberFormat(locale).format(site.areaHectares),
-            }),
-          },
-        ]
-      : []),
-    ...(operation?.totalAreaHectares ? [{ label: operationT("totalArea"), value: shared("hectares", { value: new Intl.NumberFormat(locale).format(operation.totalAreaHectares) }) }] : []),
+    ...(operation
+      ? areaFacts(operation, locale).map(({ key, value }) => ({
+          label: operationT(key, { season: operation.season }), value,
+        }))
+      : site.areaHectares === null ? [] : [{
+          label: t("area"),
+          value: shared("hectares", { value: new Intl.NumberFormat(locale).format(site.areaHectares) }),
+        }]),
     { label: t("workType"), value: shared(`workTypes.${site.workType}`) },
     { label: products("label"), value: products(`${site.productType}.name`) },
-    { label: t("phase"), value: shared(`phases.${site.phase}`) },
+    { label: operation ? operationT("participation") : t("phase"), value: shared(`phases.${site.phase}`) },
   ];
   return (
     <div className="[&_nav]:flex-wrap [&_nav>span]:min-w-0 [&_h1]:break-words [&_h1]:[overflow-wrap:anywhere]">
@@ -109,7 +106,7 @@ export default async function SiteDetailPage({ params, searchParams }: Props) {
         <header className="vitrin-container pt-6 sm:pt-9">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-[#1B6B3A]">
             <Link href={SITES_HREF} className="hover:underline">← {shared("title")}</Link>
-            <span>{operationT("completed", {month: operationMonth(operation.releaseMonth, locale)})}</span>
+            <span>{operationT("seasonComplete", { season: operation.season })}</span>
           </div>
           <h1 className="display-headline mb-6 text-3xl font-semibold text-[#14261a] sm:text-5xl">{site.name}</h1>
           {filmId ? (
@@ -132,6 +129,12 @@ export default async function SiteDetailPage({ params, searchParams }: Props) {
       />}
       <SectionWrapper className={film ? "!pt-8" : ""}>
         <SiteBadges site={site} locale={locale} />
+        {operation && (
+          <div className="mt-5 space-y-1 text-[#1B6B3A]">
+            {!film && <p className="font-semibold">{operationT("seasonComplete", { season: operation.season })}</p>}
+            {site.acceptsOrders && <p>{operationT("nextSowing")}</p>}
+          </div>
+        )}
         {(site.phase === "open" || site.phase === "full") && <SiteSalesProgress percent={site.salesPercent} locale={locale} />}
         <dl className="my-8 grid grid-cols-1 gap-6 rounded-xl border border-[#14261a]/12 bg-[#f6f6f1] p-6 sm:grid-cols-2 lg:grid-cols-4 lg:p-8">
           {facts.map((fact) => (
@@ -285,7 +288,7 @@ export default async function SiteDetailPage({ params, searchParams }: Props) {
               {t("boundary.title")}
             </h2>
             <p className="mb-5 text-sm text-[#3d5a3d]">
-              {t("boundary.caption", { date: formatLongDay(boundary.capturedOn, locale) })}
+              {t(operation ? (operation.regionalBoundary ? "boundary.regional" : "boundary.seeded") : "boundary.caption", { date: formatLongDay(boundary.capturedOn, locale) })}
             </p>
             <figure>
               <a href={boundary.src} target="_blank" rel="noopener" className="block overflow-hidden rounded-xl border border-[#14261a]/12">

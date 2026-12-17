@@ -13,7 +13,7 @@ const slugMod = await import('../../lib/sites/slug.ts');
 const scopeMod = load('lib/admin/record-scope.ts', { '@/lib/admin/permissions': permissionKeys });
 const rules = load('lib/sites/admin-access.ts');
 const mediaMod = await import('../../lib/sites/media-links.ts');
-const dto = load('lib/sites/admin-dto.ts', { './admin-access': rules, './media-links': mediaMod });
+const dto = load('lib/sites/admin-dto.ts', { './operations': await import('../../lib/sites/operations.ts'), './admin-access': rules, './media-links': mediaMod });
 const service = load('lib/sites/admin-service.ts', { '@/lib/admin/record-scope': scopeMod, './admin-dto': dto });
 
 async function sitesDb() {

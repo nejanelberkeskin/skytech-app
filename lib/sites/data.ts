@@ -23,7 +23,7 @@ import {
 } from "./types";
 import { readMediaLinks } from "./media-links";
 import { localizeSiteName } from "./localization";
-import { operationClosesParticipation, siteOperation } from "./operations";
+import { siteOperation } from "./operations";
 import { productTypeOf } from "@/lib/products";
 
 const SITE_COLUMNS =
@@ -123,12 +123,12 @@ function toSite(row: Row, locale: SiteLocale, species: Map<string, SiteSpecies>)
       .map((s) => species.get(s))
       .filter((s): s is SiteSpecies => Boolean(s)),
     summary: pickI18n(row.summary_i18n, locale),
-    coverImage: typeof row.cover_image === "string" && row.cover_image ? row.cover_image : siteOperation(slug)?.satelliteCover ?? null,
+    coverImage: typeof row.cover_image === "string" && row.cover_image ? row.cover_image : siteOperation(slug, String(row.id))?.satelliteCover ?? null,
     gallery: strings(row.gallery),
     lat: approx(row.lat),
     lng: approx(row.lng),
-    phase: operationClosesParticipation(slug) && phase !== "monitoring" ? "released" : phase,
-    acceptsOrders: phase === "open" && !operationClosesParticipation(slug),
+    phase,
+    acceptsOrders: phase === "open",
     videoUrl: typeof row.video_url === "string" && row.video_url ? row.video_url : null,
     mediaLinks: readMediaLinks(row.media_links),
   };

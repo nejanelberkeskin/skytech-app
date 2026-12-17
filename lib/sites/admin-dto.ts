@@ -4,6 +4,7 @@
  * Her alan açık kolon listesinden gelir (`*` yok). Konum koordinatı, galeri ve eski kurumsal bayrak panelde
  * kullanılmadığı için dönmez. Kapasite sayıları yalnız yönetim uçlarında; vitrine hiçbir yoldan çıkmaz.
  */
+import { siteOperation } from "./operations";
 import type { RecordScope } from "@/lib/admin/record-scope";
 import type { LandStatus } from "./admin";
 import { siteVisibility, type SiteColumn } from "./admin-access";
@@ -46,7 +47,8 @@ export interface SiteAdminItem {
   isPublic: boolean;
   /** Vitrin etkisi: listelenir mi, sipariş alır mı. */
   visibility: { listed: boolean; acceptsOrders: boolean };
-  /** Tohum topu adetleri (yalnız yönetim). `available` = toplam − bırakılan − ayrılan (en az 0). */
+  seedReport: { season: string; plannedHectares: number; estimated: number | null; actual: number | null } | null;
+  /** Satış kapasitesi ve fiilen kullanılan adetler. */
   capacity: { total: number; filled: number; reserved: number; available: number };
   createdAt: string | null;
   updatedAt: string | null;
@@ -110,13 +112,34 @@ function i18n<K extends string>(value: unknown, keys: readonly K[]): Partial<Rec
   return out;
 }
 
+// Server configuration is keyed by immutable land ID and completed season.
+// Never forward this dictionary, even to an admin with access to other sites.
+function seedCounts(id: string, season: string) {
+  const count = (value: unknown) =>
+    typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : null;
+  try {
+    const values = JSON.parse(process.env.SITE_SEED_REPORTS_JSON || "{}")?.[id + ":" + season];
+    return { estimated: count(values?.estimated), actual: count(values?.actual) };
+  } catch {
+    return { estimated: null, actual: null };
+  }
+}
+
 export function siteItemOf(row: Row, capabilities: SiteAdminItem["capabilities"]): SiteAdminItem {
+  const slug = text(row.slug);
+  const operation = siteOperation(slug ?? "", String(row.id));
   const total = int(row.capacity_seeds);
   const filled = int(row.filled_seeds);
   const reserved = int(row.reserved_seeds);
   return {
     id: String(row.id),
-    slug: text(row.slug),
+    slug,
+    // Planning estimate only. Neither a measured result nor a sales allocation.
+    seedReport: operation ? {
+      season: operation.season,
+      plannedHectares: operation.plannedAreaHectares,
+      ...seedCounts(String(row.id), operation.season),
+    } : null,
     name: typeof row.name === "string" ? row.name : "",
     region: text(row.region),
     province: text(row.province),

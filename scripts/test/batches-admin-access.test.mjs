@@ -292,10 +292,11 @@ test('31: bırakma — batches.release + taze MFA; ret durumunda iş, e-posta ve
   try {
     const b = await batchAt(db, IDS.land);
     const o = await confirmedAt(db, IDS.land);
+    await db.query("UPDATE release_orders SET withdrawal_deadline='2026-11-01' WHERE id=$1", [o]);
     await scheduleInto(db, o, b);
     await withMfaEnforced(async () => {
       const aal1 = api(db, IDS.operations, OPS);
-      const today = new Date().toISOString().slice(0, 10);
+      const today = '2026-12-01';
       const denied = await aal1.act(b, { action: 'release', releasedOn: today });
       assert.equal(denied.status, 403);
       assert.equal(denied.body.error.code, 'mfa_required');
@@ -373,4 +374,21 @@ test('31: hatalar — veri kaynağı 503 (sahte boş liste yok); geçersiz kimli
     assert.equal((await ops.create({ landId: IDS.land, seasonLabel: '2026' })).status, 400);
     assert.deepEqual(ops.serviceCalls(), []);
   } finally { await db.close(); }
+});
+
+test('bir sonraki sezona ait parti geçmiş ekim tarihiyle planlanamaz ve tamamlanamaz', async () => {
+  const db=await createDb();
+  try {
+    const id=await batchAt(db,IDS.land,'2027-2028');
+    const calls=[];
+    const batches=batchService(calls);
+    const client=adminClient(db);
+    for(const day of ['2026-12-17','2027-10-31','2028-02-30','2028-04-01']) {
+      assert.equal((await batches.updateBatch(id,{plannedOn:day},client)).error,'invalid_date');
+    }
+    assert.equal((await batches.completeRelease(id,'2026-12-17',IDS.superAdmin,client)).error,'invalid_date');
+    assert.equal((await db.query('SELECT released_on FROM release_batches WHERE id=$1',[id])).rows[0].released_on,null);
+    assert.ok(!calls.some(c=>c[0]==='issueCertificate'));
+    assert.ok((await batches.updateBatch(id,{plannedOn:'2028-02-29'},client)).ok);
+  } finally {await db.close()}
 });

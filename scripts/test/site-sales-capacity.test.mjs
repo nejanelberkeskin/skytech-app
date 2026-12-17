@@ -97,8 +97,8 @@ const slug=await import('../../lib/sites/slug.ts');
 const media=await import('../../lib/sites/media-links.ts');
 const localization=await import('../../lib/sites/localization.ts');
 const operations=await import('../../lib/sites/operations.ts');
-function sitesModule(rpcResult) {
-  const row={id:IDS.land,slug:'test-saha',name:'Test Saha',area_hectares:100,status:'open',is_public:true,species_slugs:[],capacity_seeds:500000,filled_seeds:98765,reserved_seeds:43210};
+function sitesModule(rpcResult, overrides={}) {
+  const row={id:IDS.land,slug:'test-saha',name:'Test Saha',area_hectares:100,status:'open',is_public:true,species_slugs:[],capacity_seeds:500000,filled_seeds:98765,reserved_seeds:43210,...overrides};
   const q={};for(const m of ['select','eq','in','order'])q[m]=()=>q;
   q.then=(a,b)=>Promise.resolve({data:[row],error:null}).then(a,b);
   return loadSource('lib/sites/data.ts',{'server-only':{},react:{cache:f=>f},'@/lib/supabase/server':{createServiceRoleClient:()=>({from:()=>q,rpc:async()=>rpcResult})},'@/lib/seed-data':{SEED_TYPES_FALLBACK:[]},'./fixtures':{SITE_FIXTURES:[]},'./slug':slug,'./types':types,'./media-links':media,'./localization':localization,'./operations':operations});
@@ -130,4 +130,14 @@ test('price change is blocked while a live checkout is open', async () => {
     await db.exec("ROLLBACK");
     assert.equal((await db.query("SELECT count(*)::int AS n FROM release_orders WHERE status='awaiting_payment'")).rows[0].n,1);
   } finally {await db.close()}
+});
+
+test('completed operations respect the current listing state independently',async()=>{
+  for(const city of ['izmir','canakkale','bursa']) {
+    for(const status of ['open','full','monitoring','seeded','scheduled']) {
+      const [site] = await sitesModule({data:[]},{slug:city+'-proje-uygulama-sahasi',status}).getProjectSites();
+      assert.equal(site.acceptsOrders,status==='open');
+      assert.ok(!('seedReport' in site));
+    }
+  }
 });

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { OrderPayloadInput } from "@/lib/orders/schema";
-import type { OrderSchedule } from "@/lib/orders/schedule";
 import type { PriceLocale, PublicPricing } from "@/lib/pricing";
 
 export interface WizardSite {
@@ -21,7 +20,6 @@ export interface WizardProps {
   locale: PriceLocale;
   /** preorder: sipariş görünümü, ödeme adımında durur (PAYMENT_SOON); sipariş ya da ödeme yok. */
   mode: "order" | "request" | "preorder";
-  schedule: OrderSchedule;
   dateLabels: Record<string, string>;
   timeline: ReactNode;
   /** Satış ayarlarından: birim bedel, en az / en çok adet, hazır seçenekler. */

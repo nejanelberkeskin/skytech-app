@@ -11,7 +11,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { issueCertificate } from "./certificates";
-import { trToday } from "./schedule";
+import { seasonEndOf, trToday } from "./schedule";
 import { addOrderEvent, db, transitionOrder } from "./store";
 import type { OrderActor, ReleaseOrderRow } from "./types";
 
@@ -27,8 +27,15 @@ export type BatchError =
 export type BatchResult<T = object> = ({ ok: true } & T) | { ok: false; error: BatchError; detail?: string };
 
 const actorOf = (adminUserId: string): OrderActor => `admin:${adminUserId}`;
-const SEASON_RE = /^\d{4}-\d{4}$/;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+// A batch label alone must not allow a previous season's date.
+function inSeason(day: string, label: string): boolean {
+  const end = seasonEndOf(label);
+  if (!end || !DAY_RE.test(day) || day < label.slice(0, 4) + "-11-01" || day > end) return false;
+  const date = new Date(day + "T12:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === day;
+}
 
 export interface BatchInput {
   landId: string;
@@ -59,7 +66,7 @@ async function getBatch(supabase: SupabaseClient, id: string): Promise<BatchRow 
 }
 
 export async function createBatch(input: BatchInput, adminUserId: string, supabase: SupabaseClient = db()): Promise<BatchResult<{ batch: BatchRow }>> {
-  if (!SEASON_RE.test(input.seasonLabel) || (input.plannedOn && !DAY_RE.test(input.plannedOn))) return { ok: false, error: "invalid_date" };
+  if (!seasonEndOf(input.seasonLabel) || (input.plannedOn && !inSeason(input.plannedOn, input.seasonLabel))) return { ok: false, error: "invalid_date" };
   const land = await supabase.from("lands").select("id").eq("id", input.landId).maybeSingle();
   if (land.error) return { ok: false, error: "unavailable" };
   if (!land.data) return { ok: false, error: "not_found" };
@@ -79,7 +86,7 @@ export async function updateBatch(
 ): Promise<BatchResult<{ batch: BatchRow }>> {
   const batch = await getBatch(supabase, id);
   if (!batch) return { ok: false, error: "not_found" };
-  if (patch.plannedOn && !DAY_RE.test(patch.plannedOn)) return { ok: false, error: "invalid_date" };
+  if (patch.plannedOn && !inSeason(patch.plannedOn, batch.season_label)) return { ok: false, error: "invalid_date" };
   // Bırakılmış partinin planı değişmez; başlık ve not düzeltilebilir.
   if (batch.released_on && patch.plannedOn !== undefined && patch.plannedOn !== batch.planned_on) return { ok: false, error: "invalid_state" };
   const update: Record<string, unknown> = {};
@@ -159,6 +166,7 @@ export async function completeRelease(batchId: string, releasedOn: string, admin
   if (!batch) return { ok: false, error: "not_found" };
   if (batch.released_on) return { ok: false, error: "invalid_state" };
 
+  if (!inSeason(releasedOn, batch.season_label)) return { ok: false, error: "invalid_date", detail: "Ekim tarihi parti sezonunun dışında." };
   const { data: orders, error } = await supabase.from("release_orders").select("*").eq("batch_id", batchId).eq("status", "scheduled");
   if (error) return { ok: false, error: "unavailable" };
   if (!orders?.length) return { ok: false, error: "empty" };

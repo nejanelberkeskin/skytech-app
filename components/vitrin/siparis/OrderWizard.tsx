@@ -79,7 +79,6 @@ export default function OrderWizard({
   site,
   locale,
   mode,
-  schedule,
   dateLabels,
   timeline,
   pricing,
@@ -1134,14 +1133,13 @@ export default function OrderWizard({
               </p>
             </div>
           )}
-          <p className="text-xs leading-relaxed text-[#3d5a3d]">
-            {t("review.deadline", {
-              date:
-                dateLabels[
-                  (preview?.schedule ?? schedule).performanceDeadline
-                ] ?? (preview?.schedule ?? schedule).performanceDeadline,
-            })}
-          </p>
+          {mode === "order" && preview && (
+            <p className="text-xs leading-relaxed text-[#3d5a3d]">
+              {t("review.deadline", {
+                date: dateLabels[preview.schedule.performanceDeadline] ?? preview.schedule.performanceDeadline,
+              })}
+            </p>
+          )}
           {mode !== "order" && (
             <p className="text-xs leading-relaxed text-[#3d5a3d]">
               {t(mode === "preorder" ? "preorder.sideNote" : "request.note")}

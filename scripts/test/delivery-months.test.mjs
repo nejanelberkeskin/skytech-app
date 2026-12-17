@@ -64,6 +64,7 @@ test("yönetim şeması: ay Nisan–Eylül ya da boş; sertifika izlemeden sonra
 const { loadSource: load } = await import("./load-source.mjs");
 const server = { "@/lib/supabase/server": { createServiceRoleClient: () => { throw new Error("veritabanı yok"); } } };
 const real = {
+  "@/lib/sites/operations": await import(ROOT + "/lib/sites/operations.ts"),
   "@/lib/legal/version": await import(ROOT + "/lib/legal/version.ts"),
   "@/lib/pricing": await import(ROOT + "/lib/pricing.ts"),
   "./schedule": Sc,
@@ -95,4 +96,53 @@ test("teklif sürümü: fiyat ayarları + sezon + teslim ayları; biri değişir
   assert.notEqual(Pv.offerVersion(settings, { ...s1, monitoringMonth: 9 }, schedule), v);
   assert.notEqual(Pv.offerVersion(settings, s1, Sc.scheduleFor(new Date("2027-03-20T09:00:00Z"))), v, "sezon değişince");
   assert.ok(v.length <= 80);
+});
+
+test("yeni teklif geçmiş ekime yazılmaz, eski izin ve eski teklif reddedilir", () => {
+  const when = new Date('2026-12-17T09:00:00Z');
+  const settings = {unitPriceKurus:4000,seedBallUnitPriceKurus:4000,minQuantity:10,vatRate:20,prepDays:21};
+  const land = {...site,slug:'bursa-proje-uygulama-sahasi',certificateMonth:4,monitoringMonth:8,
+    permit:{reference:'TEST',validUntil:'2027-03-31',verifiedAt:'2026-12-01T08:00:00Z'}};
+  const preview = Pv.buildPreview(input,land,settings,when);
+  assert.equal(preview.schedule.performanceDeadline,'2028-03-31');
+  assert.notEqual(preview.version,Pv.offerVersion(settings,land,Sc.scheduleFor(when)));
+  assert.equal(Pv.siteTermsProblem(land,preview.schedule),'permit');
+  assert.equal(Pv.siteTermsProblem({...land,permit:{...land.permit,validUntil:'2028-03-31'}},preview.schedule),null);
+  assert.match(preview.documents.map(d=>d.html).join(' '),/31\sMart\s2028/);
+});
+
+test('sipariş kaydı ve sözleşme önizlemesi aynı yeni sezona bağlı, ayrı onay gerekli', async t => {
+  const when = new Date('2026-12-17T09:00:00Z');
+  t.mock.timers.enable({apis:['Date'],now:when.getTime()});
+  const settings = {unitPriceKurus:4000,seedBallUnitPriceKurus:4000,minQuantity:10,maxQuantity:100000,vatRate:20,prepDays:21,paymentTtlMinutes:45};
+  const land = {...site,slug:'izmir-proje-uygulama-sahasi',certificateMonth:4,monitoringMonth:8,
+    permit:{reference:'TEST',validUntil:'2028-03-31',verifiedAt:'2026-12-01T08:00:00Z'}};
+  const preview = Pv.buildPreview(input,land,settings,when);
+  const rows=[],docs=[],calls=[];
+  const db = {
+    from(table) {
+      if(table==='order_documents')return {insert:async d=>{docs.push(...d);return {error:null}}};
+      assert.equal(table,'release_orders');
+      return {select(){return this},eq(){return this},in(){return this},lt(){return this},limit(){return this},
+        maybeSingle:async()=>({data:null}),insert(row){rows.push(row);return this},
+        single:async()=>({data:{...rows[0],id:'order'}})};
+    },
+    async rpc(name){calls.push(name);return {data:true}}
+  };
+  const service=load('lib/orders/create.ts',{...real,'./schema':S,'./settings':St,'@/lib/site-config':{},
+    './store':{db:()=>db,addOrderEvent:async()=>{}},'./identifiers':{generateOrderNo:()=> 'TEST'},
+    './preview':{...Pv,checkSite:async()=>({ok:true,site:land})}});
+  const payload={...input,documentsVersion:preview.version,consents:{contract:true,preInfo:true,marketing:false}};
+  const create=p=>service.createOrder(p,{isTest:true},settings);
+  assert.equal((await create(payload)).error,'documents_stale');
+  payload.consents.nextSeason=true;
+  assert.equal((await create({...payload,documentsVersion:Pv.offerVersion(settings,land,Sc.scheduleFor(when))})).error,'documents_stale');
+  assert.deepEqual(calls,[]);
+  assert.ok((await create(payload)).ok);
+  assert.deepEqual(calls,['reserve_release_capacity']);
+  assert.equal(rows[0].season_label,'2027-2028');
+  assert.equal(rows[0].performance_deadline,preview.schedule.performanceDeadline);
+  assert.equal(rows[0].consents.nextSeason.granted,true);
+  assert.equal(rows[0].land_id,land.id);
+  assert.match(docs.map(d=>d.html).join(' '),/31\sMart\s2028/);
 });

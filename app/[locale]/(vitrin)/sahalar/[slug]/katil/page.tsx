@@ -9,6 +9,8 @@ import { getProjectSiteBySlug } from "@/lib/sites/data";
 import { siteDetailHref, siteOrderHref } from "@/lib/sites/links";
 import { formatHectares, formatSiteLocation } from "@/lib/sites/format";
 import type { PriceLocale } from "@/lib/pricing";
+import { siteOperation } from "@/lib/sites/operations";
+import { checkSite, siteTermsProblem } from "@/lib/orders/preview";
 import { scheduleFor } from "@/lib/orders/schedule";
 import { getSalesSettings } from "@/lib/orders/settings";
 import { publicPricing } from "@/lib/orders/settings-schema";
@@ -39,10 +41,17 @@ export default async function ParticipatePage({ params }: Props) {
   const settings = await getSalesSettings();
   // Kip, sipariş uçlarının kullandığı AYNI kapıdan okunur (bayrak + ödeme sağlayıcısı + hukuki metin
   // sürümü + yönetimden durdurma): sipariş alınamıyorsa sihirbaz çıkmaz sokağa girmez, talep kipinde açılır.
-  const canOrder = canAcceptOrders(getPaymentProvider(), settings);
+  const now = new Date();
+  const operation = siteOperation(site.slug, site.id);
+  const schedule = scheduleFor(now, settings.prepDays, operation?.season);
+  // Do not invite a checkout that the site-specific permit or terms would reject.
+  const checked = canAcceptOrders(getPaymentProvider(), settings)
+    ? await checkSite(site.id, settings.minQuantity)
+    : null;
+  const canOrder = checked?.ok && !siteTermsProblem(checked.site, schedule);
   if (!canOrder && !REQUESTS_ENABLED) redirect({ href: "/yakinda", locale });
   // "Ödemede dur" (PAYMENT_SOON): sipariş alınamıyorken sihirbaz sipariş görünümüyle açılır, ödeme adımında durur.
-  const mode = canOrder ? "order" : PAYMENT_SOON ? "preorder" : "request";
+  const mode = canOrder ? "order" : !checked && PAYMENT_SOON ? "preorder" : "request";
   // Satış açıkken sipariş alımı yönetimden durdurulduysa müşteriye kısa bir açıklama gösterilir.
   const paused = SALES_ENABLED && settings.ordersPaused;
   const [t, sites, seeds, products] = await Promise.all([
@@ -51,8 +60,7 @@ export default async function ParticipatePage({ params }: Props) {
     getTranslations({ locale, namespace: "ourSeeds" }),
     getTranslations({ locale, namespace: "products" }),
   ]);
-  const now = new Date();
-  const schedule = scheduleFor(now, settings.prepDays);
+  const operationT = await getTranslations({ locale, namespace: "siteOperation" });
   const formatter = new Intl.DateTimeFormat(
     locale === "en" ? "en-GB" : locale,
     { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
@@ -85,6 +93,7 @@ export default async function ParticipatePage({ params }: Props) {
             {t("preorder.notice")}
           </p>
         )}
+        {operation && <p className="mt-4 text-base font-medium text-[#1B6B3A]">{operationT("nextSowing")}</p>}
         {paused && (
           <p
             role="status"
@@ -103,7 +112,7 @@ export default async function ParticipatePage({ params }: Props) {
           name: site.name,
           location: formatSiteLocation(site),
           hectares:
-            site.areaHectares === null
+            operation || site.areaHectares === null
               ? null
               : sites("hectares", {
                   value: formatHectares(site.areaHectares, locale),
@@ -120,9 +129,8 @@ export default async function ParticipatePage({ params }: Props) {
           ),
           cover: site.coverImage,
         }}
-        schedule={schedule}
         pricing={publicPricing(settings, site.productType)}
-        dateLabels={dateLabels}
+        dateLabels={mode === "order" ? dateLabels : {}}
         // Çalışma takvimi saha sayfasında; satın alma ekranı sade kalır.
         timeline={null}
       />

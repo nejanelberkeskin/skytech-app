@@ -1110,13 +1110,13 @@
       "description": "Our Project Sites in Çanakkale, İzmir and Bursa. An interactive map of Türkiye with site information by province."
     },
     "breadcrumbTitle": "Project Sites",
-    "breadcrumbSubtitle": "Seeding is complete in Aliağa, İzmir and Saraycık, Çanakkale. Explore the field records and the Dışkaya site in Bursa.",
+    "breadcrumbSubtitle": "We completed sowing for the 2026–2027 season in Aliağa, İzmir, Saraycık, Çanakkale and Dışkaya, Bursa.",
     "breadcrumbSchemaName": "Projects",
     "stats": {
       "pilotRegions": "Project Sites",
       "provinces": "Provinces",
       "legalCompliance": "Legal Compliance",
-      "completed": "Completed projects"
+      "completed": "Sites seeded"
     },
     "map": {
       "badge": "Interactive Map",
@@ -1130,7 +1130,7 @@
       "badge": "Project Sites",
       "titleLine": "Regions Where We Are",
       "titleAccent": "Active in the Field",
-      "subtitle": "Seeding is complete in Aliağa, İzmir and Saraycık, Çanakkale. Explore the field records and the Dışkaya site in Bursa.",
+      "subtitle": "We completed sowing for the 2026–2027 season in Aliağa, İzmir, Saraycık, Çanakkale and Dışkaya, Bursa.",
       "sitesCta": "View the Project Sites"
     },
     "cta": {
@@ -1385,24 +1385,18 @@
   "siteOperation": {
     "title": "Work at this site",
     "completed": "{month} — seed release completed",
-    "planned": "{month} — planned seed release",
-    "closed": "Sales and participation for this period are closed.",
-    "releasedSeeds": "Seeds released",
-    "seedNote": "This is the number of seeds released, not the number of germinated seeds or established trees.",
     "certificates": "Participation certificates",
     "delivered": "Delivered",
     "monitoring": "First monitoring visit",
     "monitoringPlan": "{from} – {through} · Upcoming",
     "monitoringNote": "The first site recording is planned to assess germination. No germination rate has been published yet.",
-    "schedule": "Work schedule",
-    "planNote": "This date describes the site work plan. Order-specific delivery terms are provided separately during checkout.",
     "video": "Aliağa operation video",
     "play": "Play video",
     "gallery": "Images from the November 2026 operation",
     "galleryNote": "These images show site inspection, seed preparation and aerial seed release. They are not presented as evidence of germination.",
     "totalArea": "Total site area",
-    "plannedArea": "Area to be seeded in {month}",
-    "releasedArea": "Area seeded in {month}",
+    "plannedArea": "{season} plan",
+    "releasedArea": "Area seeded",
     "photos": {
       "inspection": "Pre-operation inspection at the Aliağa site",
       "team": "Site team and operation planning",
@@ -1417,15 +1411,15 @@
       "flight": "Seeding flight over the Saraycık hillside",
       "ridge": "Aerial view of the Saraycık ridges"
     },
-    "estimatedSeeds": "Estimated seed release target",
-    "approximately": "Approximately {count}",
-    "estimateNote": "Planning assumption: 7 kg per hectare and an average of 20,000 seeds per kilogram. This is not a sales count, seed ball count or germination result.",
     "fireArea": "Forest area affected by fire: {hectares} ha",
     "izmirFire": "25 June 2025 · Aliağa–Bozköy / Foça–Ilıpınar",
     "canakkaleFire": "8 August 2025 · Çanakkale Merkez–Sarıcaeli fire",
     "fireNote": "This is the regional fire area reported by the source, not the boundary of the Skytech Green operation.",
     "fieldGallery": "{month} · Field photographs",
-    "flightCover": "Seeding drone in flight over {name}"
+    "flightCover": "Seeding drone in flight over {name}",
+    "seasonComplete": "Sowing completed for {season}",
+    "participation": "Participation",
+    "nextSowing": "Your order will be included in the first eligible sowing at this site after your purchase."
   },
   "seoContent": {
     "legalNotice": "These legal documents are published in Turkish. Your language choice changes the navigation; the document below remains in Turkish.",
@@ -2510,7 +2504,7 @@
       "description": "Project sites will be listed here when participation opens. You can apply for work on your own land or ask about our activities."
     },
     "phases": {
-      "open": "On sale",
+      "open": "Open for participation",
       "full": "Fully subscribed",
       "scheduled": "Release scheduled",
       "released": "Release completed",
@@ -2562,7 +2556,9 @@
     "boundary": {
       "title": "Site boundary",
       "caption": "The yellow line marks the project site boundary. Satellite image: {date}.",
-      "alt": "{name}: site boundary on a satellite image"
+      "alt": "{name}: site boundary on a satellite image",
+      "seeded": "The yellow outline shows the area seeded in 2026–2027. Satellite image taken on {date}.",
+      "regional": "The yellow outline shows the wider region. Satellite image taken on {date}."
     }
   },
   "seasonTimeline": {
@@ -2778,7 +2774,7 @@
       "deadline": "Release will be completed by {date}.",
       "certificateDeadline": "The Participation Certificate is sent by {date} at the latest.",
       "monitoringDeadline": "Monitoring content is shared by {date} at the latest.",
-      "rolled": "The preparation window for this season has closed, so your order is scheduled for the {season} season.",
+      "rolled": "Your order is scheduled for the {season} sowing season.",
       "withdrawalTitle": "Right of withdrawal",
       "withdrawal": "You may withdraw without giving a reason within 14 days from the day the contract is concluded. The full amount will be refunded to your original payment method within 14 days of your notice. The release will not take place before the withdrawal period ends.",
       "loading": "Preparing total and documents…",

@@ -9,6 +9,7 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
 import { getProjectSites } from "@/lib/sites/data";
 import { buildLegalContext, buildOrderDocuments } from "@/lib/legal/documents";
 import type { OrderPreview } from "./client";
+import { siteOperation } from "@/lib/sites/operations";
 import { scheduleFor, trToday, type OrderSchedule } from "./schedule";
 import type { OrderPreviewPayload } from "./schema";
 import { orderTotals, quoteVersion, type SalesSettings } from "./settings";
@@ -103,7 +104,7 @@ export function offerVersion(settings: SalesSettings, site: SiteSnapshot, schedu
  */
 export function buildPreview(input: OrderPreviewPayload, site: SiteSnapshot, settings: SalesSettings, now: Date = new Date()): OrderPreview {
   const totals = orderTotals(input.quantity, settings, productTypeOf(site.productType));
-  const schedule = scheduleFor(now, settings.prepDays);
+  const schedule = scheduleFor(now, settings.prepDays, siteOperation(site.slug, site.id)?.season);
   const context = buildLegalContext({ input, site, totals, schedule, minQuantity: settings.minQuantity, orderDate: trToday(now) });
   return {
     version: offerVersion(settings, site, schedule),
